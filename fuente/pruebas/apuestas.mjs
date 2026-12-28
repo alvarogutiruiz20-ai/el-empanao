@@ -1,0 +1,12 @@
+/* Se puede jugar sin combinada; en la pizarra es obligatorio apostar */
+import {b,er,mk,foto,U} from './util.mjs';
+const ok=(n,c)=>console.log(c?'bien ':'MAL  ',n),P=p=>p.evaluate(()=>prueba.P()),es=(p,f)=>p.waitForFunction(f=>prueba.P()?.f===f,f);
+const H=await mk(U,360,640,'localStorage.setItem("em_o",JSON.stringify({chop:false,tapar:0}))');await H.click('[data-a="nueva:cole"]');await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const u=H.url(),ps=[H];for(const n of['Marta','Javi','Dani']){const p=await mk(u,360,640);await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
+await H.waitForFunction(()=>prueba.P().pl.length===4);await H.click('[data-a=empieza]');for(const p of ps){await es(p,'lista');await p.click('[data-a=nocompra]')}for(const p of ps)await es(p,'preg');ok('sin combinada',Object.keys((await P(H)).bo).length===0);
+const pizarra=()=>H.evaluate(()=>{const P=prueba.P(),H=prueba.H();P.pz=P.pl[1].id;H.ap={};H.no=[];H.v={};H.ob=P.pl.map(p=>p.id);P.rdir=[];P.gan=null;P.emp=[];H.q=prueba.LCOLE[0];prueba.llama('escena("apuesta",{q:{n:H.q.n,as:H.q.as}},25)');prueba.cambio()});
+const caso=async(n,ap,espera)=>{await pizarra();for(const p of ps)if(!p.isClosed())await es(p,'apuesta');await ps[2].waitForTimeout(500);if(n==='a')await foto(ps[2],'na-pizarra');const an=(await P(H)).pl.map(p=>p.pts);ok(n+': no hay botón para no apostar',!(await ps[2].$('[data-a="apuesto:2"]')));
+ for(const[i,x]of Object.entries(ap))await ps[i].click(`[data-a="apuesto:${x}"]`);if(espera){await H.waitForTimeout(espera);await H.evaluate(()=>{prueba.H().fin=Date.now()-1})}await es(ps[1],'pizarra');await ps[1].fill('#resp','xxxx');await ps[1].click('.posit .bt');await es(H,'abre');await H.waitForTimeout(2600);await H.click('[data-a=sig]');await es(H,'res');await ps[2].waitForTimeout(2600);await foto(ps[2],'na-res-'+n);console.log('      ',await ps[2].textContent('#app .t:nth-child(3)'));return(await P(H)).pl.map((p,i)=>p.pts-an[i])};
+let d=await caso('a',{0:1,2:0},600);ok('falla uno, acierta otro y otro no apuesta',d[0]===1&&d[2]===0&&d[3]===1);
+d=await caso('b',{0:0,2:0,3:0});ok('aciertan todos sin esperar al reloj',d[0]===0&&d[2]===0&&d[3]===0);
+await ps[3].close();d=await caso('c',{0:0},8600);ok('no apuesta uno y a quien se le va la conexión no se le castiga',d[0]===0&&d[2]===1&&d[3]===0);
+console.log('errores',er);await b.close();

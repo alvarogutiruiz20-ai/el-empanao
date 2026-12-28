@@ -43,9 +43,9 @@ function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=num
 function empieza(){ajustes();P.pl=P.pl.filter(p=>p.on);limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
 function ronda(){ajustes();P.r++;const x=P.x,n=vivos().length;P.av=false;
  if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
- H.resp={};H.rn={};H.va={};H.d={};H.ap={};Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
+ H.resp={};H.rn={};H.va={};H.d={};H.ap={};H.no=[];H.ob=[];Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
  const q=H.q=saca();
- if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;return escena("apuesta",{q:{n:q.n,as:q.as}},25)}
+ if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);return escena("apuesta",{q:{n:q.n,as:q.as}},25)}
   if(!cole()&&x.rev&&q.ti!=="num"&&Math.random()<.26){H.lp=P.r;P.rev=true}}
  if(!P.rev&&x.dir&&P.r>1&&Math.random()<.25)P.dir=true;
  if(P.ven&&P.r>=H.cr&&!H.cho){const l=vivos().filter(p=>p.id!==H.uch),c=uno(l.length?l:vivos()),cq=paraChopped(q);H.uch=c.id;H.cho={id:c.id,r:P.r,q:q.t,cq:cq.t,pts:0};P.pv[c.id]={ch:1,q:cq.t}}
@@ -56,7 +56,8 @@ function mira(){ // ¿han terminado ya todos?
  if(P.f==="apuesta"&&todos(vivos().filter(p=>p.id!==P.pz)))return aPizarra()}
 function vence(){H.fin=0;const f=P.f;if(f==="preg")cierra();else if(f==="directo")abre();else if(f==="apuesta")aPizarra();else if(f==="pizarra")abre();else if(f==="sarten")siguienteSarten();else if(f==="vota")cuenta();else if(f==="cuela"||f==="cobro")reparte(null)}
 function cierra(){if(P.dir)escena("directo",{},15);else abre()}
-function aPizarra(){const q=H.q;escena("pizarra",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti}},P.x.seg||30)}
+/* En la pizarra es obligatorio apostar: quien estaba y no lo ha hecho se come 1. A quien se le ha ido la conexión, no */
+function aPizarra(){const q=H.q;H.no=(H.ob||[]).filter(i=>i!==P.pz&&H.ap[i]==null&&pj(i).on&&(i===yo||Date.now()-(H.vis[i]||0)<8000));escena("pizarra",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti}},P.x.seg||30)}
 
 /* La nevera se abre: se juntan las respuestas iguales y se ve quién pringa */
 function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.resp[i]!=null||pj(i).on),R=i=>H.resp[i]||"";let g=[];
@@ -76,7 +77,7 @@ function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entri
 const base=()=>cole()&&H.q.n==="P"&&P.x.pri?2:1;
 const suma=(g,i,n)=>{g[i]=(g[i]||0)+n;pj(i).pts+=n};
 function trasAbrir(){const g=P.gan={};
- if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const ok=!!H.ap[i]===!f;P.rdir.push({de:i,a:P.pz,ok,ap:H.ap[i]});if(!ok)suma(g,i,1)}if(f){suma(g,P.pz,base());P.emp=[P.pz]}return resultado()}
+ if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const ok=!!H.ap[i]===!f;P.rdir.push({de:i,a:P.pz,ok,ap:H.ap[i]});if(!ok)suma(g,i,1)}for(const i of H.no||[])if(P.pl.some(p=>p.id===i)){P.rdir.push({de:i,a:P.pz,ok:false,no:1});suma(g,i,1)}if(f){suma(g,P.pz,base());P.emp=[P.pz]}return resultado()}
  if(!P.rev)for(const p of vivos())apunta(p.id,P.sa.includes(p.id));
  for(const de in H.d){const a=H.d[de];if(!a||!P.pl.some(p=>p.id===de))continue;const ok=P.sa.includes(a);P.rdir.push({de,a,ok});suma(g,ok?a:de,1)}
  if(P.rev){for(const i of P.sa)suma(g,i,1);return resultado()}
@@ -125,7 +126,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
   if(f==="preg"&&P.x.chu&&a.ch&&!H.chu[m.id]&&a.ch!==m.id&&H.resp[a.ch]&&cole()){H.chu[m.id]=1;p.chu=1;P.pv[m.id]={...P.pv[m.id],cu:[a.ch,H.resp[a.ch]]};P.pv[a.ch]={...P.pv[a.ch],av:[...(P.pv[a.ch]?.av||[]),m.id]};pj(a.ch).ok=false;if(H.fin)H.fin=Math.max(H.fin,Date.now()+10000);c=1}
   return c}
  if(f==="directo"&&!p.ok&&a.d!=null){if(a.d&&a.d!==m.id&&hay(a.d))H.d[m.id]=a.d;p.ok=true;return 1}
- if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(a.ap===0||a.ap===1)H.ap[m.id]=a.ap;p.ok=true;return 1} /* 2: no apuesta */
+ if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(a.ap!==0&&a.ap!==1)return;H.ap[m.id]=a.ap;p.ok=true;return 1}
  if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
