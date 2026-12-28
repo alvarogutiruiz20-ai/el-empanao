@@ -23,7 +23,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - `firma/`: la firma de la app y su contraseña. No se publica nunca, y sin ella no se puede actualizar la app instalada.
 - `fuente/`: el código. Se cambia ahí y se monta con `python3 fuente/build.py`.
   - `cole.js` y `monton.js`: las preguntas, una por línea. `textos.js`: lo que dicen la abuela y el tutor.
-  - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `escena.js`: el fondo y las migas.
+  - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
   - `android/apk.sh`: monta la app de Android (hay que subir `VERSION` cada vez).
   - `pruebas/`: partidas simuladas con varios móviles.
 

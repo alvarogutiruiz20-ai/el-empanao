@@ -11,7 +11,9 @@ const ficha=(id,c="")=>`<span class="ft ${c}">${cara(id)}<b>${N(id)}</b></span>`
 /* El filete: la carne, la cara y por encima el rebozado con un hueco que se va cerrando */
 const nivel=p=>{const x=p/(P.x?.tope||15);return x<=0?0:x<.2?1:x<.45?2:x<.7?3:x<1?4:5};
 const filete=(id,n,c="")=>`<span class="fil n${n} ${c}"><img src="${ARTE["f"+n]}" alt="">${cara(id)}<i class="reb" style="--r:url(${ARTE["f"+n]})"></i></span>`;
-const abuela=(g,t,n="")=>`<div class="abu"><img src="${ARTE["ab_"+g]}" alt=""><p>${t.replace("{n}",n)}</p></div>`;
+const abuela=(g,t,n="")=>`<div class="abu ${g}"><img src="${ARTE["ab_"+g]}" alt=""><p>${t.split(" ").map((w,i)=>`<span style="--i:${i}">${w.replace("{n}",n)}</span>`).join(" ")}</p></div>`;
+/* Texto que se va escribiendo palabra a palabra, a tiza o a lápiz */
+const escrito=t=>{let k=0;return t.split(" ").map(w=>{const h=`<span class="esc" style="--k:${k};--l:${w.length}">${esc(w)}</span>`;k+=w.length+1;return h}).join(" ")};
 const frase=k=>{const l=DICE[k];return l[(P?P.t+P.pl.length:0)%l.length]};
 function habla(){if(!sec||yendo||!gente[0].n)return;const pl=P?.pl.find(p=>p.id===yo),k=kU=Math.max(Date.now(),kU+1),pide=!host&&P?P.pl.filter(p=>p.h&&FOTOS[p.id]?.h!==p.h).map(p=>p.id):[];
  const o={id:yo,n:gente[0].n,k,t:MIO.t,a:MIO.a,fh:MIO.fh,pide};host?recibe(o):net?.di(o);
@@ -20,8 +22,8 @@ function oye(p){if(p.ft){const q=P?.pl.find(x=>x.id===p.ft);if(q&&q.h===p.h&&/^d
  if(!Array.isArray(p.pl)||P&&p.k<=P.k)return;visto=Date.now();
  if(p.adios||p.fuera?.includes(yo))$("#salida").hidden=true;
  if(p.adios){if(P?.f==="notas"){net?.fin();net=null;sec="";return} /* las notas se pueden seguir leyendo */
-  echado="adios";P=p;net?.fin();net=null;rato.pon("en",null);return pinta()}
- if(p.fuera?.includes(yo)){echado=true;P=p;return pinta()}
+  echado="adios";Son.toca("apaga");P=p;net?.fin();net=null;rato.pon("en",null);return pinta()}
+ if(p.fuera?.includes(yo)){echado=true;Son.toca("puerta");P=p;return pinta()}
  const nueva=!P||P.t!==p.t;P=p;ponReloj();pinta();if(nueva)habla()}
 function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);habla();pinta()}
 const hecho=()=>MIO.t===P?.t?MIO.a:{};
@@ -59,7 +61,7 @@ const sig=(t="Seguir",d=0)=>[pie(bt(t,"sig")),{d}];
 
 /* ── Pantallas: cada una devuelve [clase, fondo, trozos…]. Solo se cambia el trozo que es distinto ── */
 const V={
-inicio(){const g=disco.lee("mesa"),s=g&&Date.now()-g.k<216e5;return["cover","cocina",`<h1><span>El</span>Empanao</h1>`,`<div class="masc"><img src="${ARTE.empanao}" alt="Un filete empanado con cara de no enterarse de nada"></div>`,
+inicio(){const g=disco.lee("mesa"),s=g&&Date.now()-g.k<216e5;return["cover","cocina",`<h1 aria-label="El Empanao"><span>El</span>${[..."Empanao"].map((l,i)=>`<i data-l="${l}" style="--i:${i}">${l}</i>`).join("")}</h1>`,`<div class="masc"><button data-a="masc" aria-label="Tocar al empanao"><img src="${ARTE.empanao}" alt="Un filete empanado con cara de no enterarse de nada"><img class="pere" src="${ARTE.empanao}" alt=""><i class="parp"></i><i class="parp der"></i><i class="baba"></i></button><p id="dicho" hidden></p></div>`,
  pie(s?bt("Seguir la partida","sigue","","ama"):"",`<div class="dos">${bt("Versión <b>Cole</b>","nueva:cole")}${bt("Versión <b>Montón</b>","nueva:monton","","azu")}</div>`,s?`<div class="dos">${txt("Cancelar la de antes","olvida")}${txt("Cómo se juega","ve:reglas")}</div>`:txt("Cómo se juega","ve:reglas"))]},
 crear(){const f=modo==="cole";return["","cocina",cab(f?"Versión Cole":"Versión Montón"),caj(`<p>${f?"Preguntas de primaria, ESO y bachiller. A la sartén va quien falla.":"Aquí no hay respuesta buena. A la sartén va quien no pone lo mismo que nadie."}</p>`),caj(nombreIn()+retrato()),
  APP?caj(sw("wifi","Jugar sin internet","Este móvil conecta a los demás por wifi. Tenéis que estar todos en la misma, o en la zona wifi de este móvil.")):"",pie(bt("Abrir la cocina","crea"),txt("Volver","ve:inicio"))]},
@@ -79,13 +81,13 @@ sala(){return P?PASO[P.f]():["","cocina",cab("El Empanao"),caj(`<p class="c">Bus
 const PASO={
 sala(){const n=vivos().length,wf=host&&P.wifi&&APP;if(wf)ipV=APP.ip();return["","cocina",cab(cole()?"Versión Cole":"Versión Montón",plural2(P.pl.length,"filete","filetes")),
  host?`<div class="caj qrc">${wf&&!ipV?`<p>Este móvil no está en ninguna wifi. Enciende la zona wifi o conéctalo a una.</p><button class="mini" data-a="ajuswifi">Abrir los ajustes</button>`:`<div class="qr">${qr()}</div><p>${wf?"Conectaos a la misma wifi que este móvil y escaneadlo.":"Escaneadlo con la cámara para entrar."}</p>${wf?"":`<button class="mini" data-a="comparte">Mandar el enlace</button>`}`}</div>`:abuela("ok",frase("sala")),
- `<div class="crudos">${P.pl.map(p=>`<div class="${p.on?"":"off"}">${filete(p.id,0)}<b>${esc(p.n)}</b>${host&&p.id!==yo?`<button class="x" data-a="fuera:${p.id}" aria-label="Echar a ${esc(p.n)}">×</button>`:""}</div>`).join("")}</div>`,
+ `<div class="crudos">${P.pl.map((p,i)=>`<div class="${p.on?"":"off"}" data-id="${p.id}">${filete(p.id,0,"baila b"+i%4)}<b>${esc(p.n)}</b>${host&&p.id!==yo?`<button class="x" data-a="fuera:${p.id}" aria-label="Echar a ${esc(p.n)}">×</button>`:""}</div>`).join("")}</div>`,
  host?pie(bt(n<3?`Falta${(3-n)>1?"n":""} ${3-n} para empezar`:"¡A cocinar!","empieza",n<3?"disabled":""),`<div class="dos">${txt("Ajustes","ve:ajustes")}${txt("Cómo se juega","ve:reglas")}</div>`):pie(`<p class="c som">Empieza ${esc(P.pl[0]?.n||"")} cuando estéis todos.</p>`,txt("Cómo se juega","ve:reglas"))]},
 
 lista(){if(pj(yo).ok||hecho().bo){const b=P.bo[yo];return["","puerta",cab("La compra está hecha"),b?papel(b):caj(`<p class="c">Sin lista. Hoy comes de lo que haya.</p>`),espera(),host?pie(txt("Empezar sin esperar","sinesperar")):""]}
  const T=TIPOS(),t=T.find(x=>x[0]===S.k)||T[0],l=otros(),v2=vale(S.l),puede=S.id&&(S.k!=="mas"||S.id2&&S.id2!==S.id);
  return["","puerta",cab("Tu lista de la compra",S.l.length?`${S.l.length} de 4`:""),
- `<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${S.l.length?`<ul>${S.l.map((x,i)=>`<li><span>${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>Apunta de 2 a 4 cosas que crees que van a pasar. Tienen que cumplirse todas.</p>`}<p class="vale">${v2?`Vale ${ptos(v2)}: los repartes o te los comes`:S.l.length?"Falta otra por lo menos":""}</p></div>`,
+ `<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${S.l.length?`<ul>${S.l.map((x,i)=>`<li><span class="${S.nuevo===i?"boli":""}">${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>Apunta de 2 a 4 cosas que crees que van a pasar. Tienen que cumplirse todas.</p>`}<p class="vale">${v2?`Vale ${ptos(v2)}: los repartes o te los comes`:S.l.length?"Falta otra por lo menos":""}</p></div>`,
  S.l.length<4?`<div class="caj arma"><div class="tipos">${T.map(x=>`<button data-a="tipo:${x[0]}" aria-pressed="${x[0]===S.k}">${x[1]}</button>`).join("")}</div>${caras(l,S.id,"quien")}${S.k==="mas"?`<p>…acaba con más puntos que…</p>${caras(l.filter(i=>i!==S.id),S.id2,"quien2")}`:""}${t[2]?`<div class="seg">${t[2].map(n=>`<button data-a="cuantas:${n}" aria-pressed="${S.n===n}">${n}</button>`).join("")}</div>`:""}${bt("Apuntar","apuntapron",puede?"":"disabled","ama")}</div>`:"",
  pie(bt("Pegarla en la nevera","compra",S.l.length<2?"disabled":""),txt("Hoy no apuesto","nocompra"))]},
 
@@ -98,7 +100,7 @@ preg(){const m=pv(),q=P.q,ok=pj(yo).ok,ch=m.ch,c=cole(),t=ch?m.q:q.t,mia=hecho()
  :q.ti==="gente"?`<div class="posit ancho"><p class="ay">Toca a quien sea:</p>${caras(vivos().map(p=>p.id),mia,"digo")}</div>`
  :`<form class="posit" data-f="resp"><textarea id="resp" rows="2" maxlength="60" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" placeholder="${q.ti==="num"||q.ti==="año"?"Pon un número":"Tu respuesta"}" aria-label="Tu respuesta" ${q.ti==="num"||q.ti==="año"?'inputmode="text"':""}></textarea>${bt("Pegar en la nevera","pega","","ama")}</form>`,
  c&&P.x.chu&&!pj(yo).chu&&!ok?S.chu===P.t?caj(copia.length?`<p>¿A quién copias? Se va a enterar.</p>${caras(copia,"","copia")}`:`<p class="c">Todavía no ha contestado nadie.</p>`):`<button class="txt chu" data-a="chuleta"><img src="${ARTE.chuleta}" alt="">Sacar la chuleta</button>`:"",
- `<div class="pegaos">${vivos().map(p=>`<span class="${p.ok?"si":""}">${cara(p.id)}</span>`).join("")}</div>`]},
+ `<div class="pegaos">${vivos().map(p=>`<span class="${p.ok?"si":""}" data-id="${p.id}">${cara(p.id)}</span>`).join("")}</div>`]},
 
 directo(){const h=hecho();return["","puerta",cab("Apuesta rápida",reloj()),nota(P.q.t,etiq(P.q)),pj(yo).ok||h.d!=null?espera():caj(`<h3>¿Quién la ha liado?</h3><p>Si va a la sartén, se come 1 punto más. Si se libra, te lo comes tú.</p>${caras(otros(),"","directo")}`),pj(yo).ok||h.d!=null?"":pie(txt("No me la juego","directo:"))]},
 
@@ -109,7 +111,7 @@ abre(){const R=P.rows,pz=P.pz,paso=1.15,fin=R.length*paso+.9,m=pv(),tx=t=>P.q.ti
  sig(pz||P.rev?"Seguir":n>1||n&&P.ven?"¡A la sartén!":"Seguir",fin+.3)]},
 
 sarten(){const id=P.ord[P.i],r=P.rows.find(x=>x.ids.includes(id)),t=r?.t||"",yoS=id===yo;return["fri","sarten",cab(yoS?"¡A la sartén!":`${N(id)}, a la sartén`,reloj()),ventana(),
- `<div class="fuego"><div class="bur">${t?`«${esc(P.q.ti==="gente"?pj(t).n:t)}»`:"No ha puesto nada"}</div>${filete(id,nivel(pj(id).pts),"salta")}</div>`,
+ `<div class="fuego"><div class="bur grita">${t?`«${esc(P.q.ti==="gente"?pj(t).n:t)}»`:"No ha puesto nada"}</div><div class="vira">${filete(id,nivel(pj(id).pts),"salta")}</div></div>`,
  caj(`<p class="q">${esc(P.q.t)}</p><p><b>${yoS?"Defiende tu respuesta en voz alta.":`${N(id)} tiene que defenderla en voz alta.`}</b>${P.ord.length>1?` ${P.i+1} de ${P.ord.length}.`:""}</p>`),pie(bt("Fuera de la sartén","sig","","ama"))]},
 
 vota(){const h=hecho(),ya=pj(yo).ok||h.v,l=P.sa.filter(i=>i!==yo),unico=P.sa.length<2;return["","mesa",cab("A votar",reloj()),ventana(),ya?abuela("ceja",frase("espera"))+"":"",ya?espera():"",
@@ -117,9 +119,9 @@ vota(){const h=hecho(),ya=pj(yo).ok||h.v,l=P.sa.filter(i=>i!==yo),unico=P.sa.len
  !ya&&P.ven?`<div class="caj acu"><h3><img src="${ARTE.chopped}" alt="">¿Hueles a chopped?</h3><p>Acusa si lo tienes claro. Si os equivocáis la mayoría, punto para cada uno.</p>${caras(otros(),S.ac,"acuso")}</div>`:"",
  ya?"":pie(bt("Votar","vota",!unico&&!S.voto?"disabled":""))]},
 
-apuesta(){const y=P.pz===yo,h=hecho();return["","aula",cab("A la pizarra",reloj()),`<div class="piz"><div><small>${NIV[P.q.n]}</small><h3>${esc(P.q.as)}</h3></div></div>`,`<div class="sale">${filete(P.pz,nivel(pj(P.pz).pts))}<p>${y?"Te toca salir. Los demás están apostando si la fallas.":`Sale <b>${N(P.pz)}</b>. ¿Se la sabe?`}</p></div>`,
+apuesta(){const y=P.pz===yo,h=hecho();return["","aula",cab("A la pizarra",reloj()),`<div class="piz"><div><small>${escrito(NIV[P.q.n])}</small><h3>${escrito(P.q.as)}</h3></div></div>`,`<div class="sale">${filete(P.pz,nivel(pj(P.pz).pts))}<p>${y?"Te toca salir. Los demás están apostando si la fallas.":`Sale <b>${N(P.pz)}</b>. ¿Se la sabe?`}</p></div>`,
  y?espera(vivos().filter(p=>p.id!==P.pz)):pj(yo).ok||h.ap!=null?espera(vivos().filter(p=>p.id!==P.pz)):pie(`<div class="dos">${bt("Acierta","apuesto:1","","ver")}${bt("Falla","apuesto:0")}</div>`,`<p class="c som">Hay que apostar. Quien se equivoque o no apueste se come 1.</p>`)]},
-pizarra(){const y=P.pz===yo;return["","aula",cab(y?"Te toca":`${N(P.pz)} en la pizarra`,reloj()),`<div class="piz"><div><small>${etiq(P.q)}</small><p class="${largo(P.q.t)}">${esc(P.q.t)}</p></div></div>`,
+pizarra(){const y=P.pz===yo;return["","aula",cab(y?"Te toca":`${N(P.pz)} en la pizarra`,reloj()),`<div class="piz"><div><small>${etiq(P.q)}</small><p class="${largo(P.q.t)}">${escrito(P.q.t)}</p></div></div>`,
  y?`<form class="posit" data-f="resp"><textarea id="resp" rows="2" maxlength="60" enterkeyhint="send" autocomplete="off" placeholder="Tu respuesta" aria-label="Tu respuesta"></textarea>${bt("Escribirla","pega","","ama")}</form>`:abuela("ceja","Y vosotros, calladitos."),y?"":`<div class="sale">${filete(P.pz,nivel(pj(P.pz).pts),"salta")}</div>`]},
 
 res(){const l=[],e=P.emp||[],b=P.bo[yo],solo=e.length===1,g=P.gan||{};let d=.3;const pon=(h,c="")=>{l.push([h,{d,c}]);d+=.7};
@@ -144,12 +146,12 @@ cobro(){const{de,n}=P.da,b=P.bo[de],y=de===yo,s=Object.values(S.da).reduce((a,x)
  P.gana?y?[caj(`<h3>Reparte ${ptos(n)}</h3><p>Toca caras hasta gastarlos. Quedan ${n-s}.</p><div class="caras">${otros().map(i=>`<button class="ft ${S.da[i]?"si":""}" data-a="doy:${i}">${cara(i)}<b>${N(i)}</b>${S.da[i]?`<u>+${S.da[i]}</u>`:""}</button>`).join("")}</div>${bt("Repartir","reparto",s===n?"":"disabled")}${s?txt("Empezar otra vez","nodoy"):""}`),{d:1.7}]:[`<p class="c som">${N(de)} reparte ${ptos(n)}.</p>`,{d:1.7}]:[caj(`<p class="c">${y?"Te comes":`${N(de)} se come`} ${ptos(n)}.</p>`),{d:1.7}],P.gana?"":sig("Seguir",1.9)]},
 
 final(){const l=P.ordf,n=l.length,mx=pj(l[n-1]).pts,u=l.filter(i=>pj(i).pts===mx),r=l.filter(i=>pj(i).pts<mx),pa=1.3,tu=r.length*pa+2.6;return["fin","mesa",cab("Los platos"),
- ...r.map((i,k)=>[`<div class="puesto">${`<span class="plato">${filete(i,nivel(pj(i).pts))}</span>`}<div><b>${N(i)}</b><p>${k===0?"Pechuga a la plancha":["Ni frío ni calor","Vuelta y vuelta","Rebozado fino","Crujiente","Bien de pan rallado"][Math.min(4,nivel(pj(i).pts)-1)]||"Casi crudo"}</p></div><i>${pj(i).pts}</i></div>`,{d:.6+k*pa,c:"desta"}]),
- [`<div class="rey">${u.map(i=>`<div><img class="cor" src="${ARTE.corona}" alt="">${filete(i,5,"gordo")}</div>`).join("")}<h2>${lista(u.map(N))}</h2><p>${u.length>1?"Los empanaos de la noche":"El empanao de la noche"}, con ${ptos(mx)}</p></div>`,{d:tu,c:"corona"}],
+ ...r.map((i,k)=>[`<div class="puesto">${`<span class="plato">${filete(i,nivel(pj(i).pts))}<img class="alu pela" src="${ARTE.papelplata}" alt=""></span>`}<div><b>${N(i)}</b><p>${k===0?"Pechuga a la plancha":["Ni frío ni calor","Vuelta y vuelta","Rebozado fino","Crujiente","Bien de pan rallado"][Math.min(4,nivel(pj(i).pts)-1)]||"Casi crudo"}</p></div><i>${pj(i).pts}</i></div>`,{d:.6+k*pa,c:"desta"}]),
+ [`<div class="rey"><i class="rayos"></i>${u.map(i=>`<div><img class="cor" src="${ARTE.corona}" alt="">${filete(i,5,"gordo")}</div>`).join("")}<h2>${lista(u.map(N))}</h2><p>${u.length>1?"Los empanaos de la noche":"El empanao de la noche"}, con ${ptos(mx)}</p></div>`,{d:tu,c:"corona"}],
  [abuela("risa",frase("final")),{d:tu+1}],sig(cole()?"Ver las notas":"Ver las almas gemelas",tu+1.4)]},
 
 notas(){const l=[yo,...otros()].filter(i=>P.pl.some(p=>p.id===i)),li=Object.entries(P.bo),al=P.alm||[];return["","mesa",cab(cole()?"Boletín de notas":"Almas gemelas"),
- ...(cole()?l.map(i=>boletin(i)):[al.length&&al[0][2]?caj(`<div class="alm">${filete(al[0][0],3)}${filete(al[0][1],3)}</div><h3 class="c">${N(al[0][0])} y ${N(al[0][1])}</h3><p class="c">${plural2(al[0][2],"respuesta igual","respuestas iguales")}. ${ALMA.mucho[P.t%3]}</p>`):caj(`<p class="c">No habéis coincidido en nada. ¿Seguro que os conocéis?</p>`),
+ ...(cole()?l.map(i=>boletin(i)):[al.length&&al[0][2]?caj(`<div class="alm">${filete(al[0][0],3)}<i class="cora"></i>${filete(al[0][1],3)}</div><h3 class="c">${N(al[0][0])} y ${N(al[0][1])}</h3><p class="c">${plural2(al[0][2],"respuesta igual","respuestas iguales")}. ${ALMA.mucho[P.t%3]}</p>`):caj(`<p class="c">No habéis coincidido en nada. ¿Seguro que os conocéis?</p>`),
   caj(`<h3>Con quién coincides más</h3><ul class="par">${l.map(i=>{const m=al.filter(x=>x.includes(i))[0],o=m&&(m[0]===i?m[1]:m[0]);return`<li><b>${N(i)}</b><span>${m&&m[2]?`con ${N(o)}, ${plural2(m[2],"vez","veces")}`:ALMA.poco[pj(i).c%3]}</span></li>`}).join("")}</ul>`)]),
  li.length?caj(`<h3>El pique: quién apostó contra quién</h3>${li.map(([i,b])=>`<div class="piq"><b>${N(i)}</b> <small>${b.ok?b.cer?"cerró y cobró la mitad":"cobró":"se la comió"}</small><ul>${b.l.map((x,k)=>renglon(x,b.es[k])).join("")}</ul></div>`).join("")}`):"",
  P.burr?.length?caj(`<h3>Lo que se ha dicho esta noche</h3>${P.burr.slice(-10).map(b=>`<div class="bur2"><p>«${esc(b.t)}»</p><small>${N(b.id)}, a «${esc(b.q)}»</small></div>`).join("")}`):"",

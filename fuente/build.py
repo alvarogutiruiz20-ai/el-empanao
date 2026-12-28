@@ -11,7 +11,7 @@ css = ':root{' + ''.join('--%s:url(%s);' % (n, foto(n)) for n in ['cocina', 'den
 enjs = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'ab_ok', 'ab_furia', 'ab_risa', 'ab_ceja', 'taper', 'moho', 'chopped', 'papelplata', 'corona', 'fresa', 'limon', 'chuleta', 'empanao']
 # Cada imagen se convierte una vez en una dirección corta (blob:), para no repetirla entera en cada pantalla
 js = 'const ARTE={' + ','.join('%s:"%s"' % (n, foto(n)) for n in enjs) + '};for(const k in ARTE){const b=atob(ARTE[k].split(",")[1]);ARTE[k]=URL.createObjectURL(new Blob([Uint8Array.from(b,c=>c.charCodeAt(0))],{type:"image/webp"}))}\n'
-js += '\n'.join(texto(n) for n in ['base.js', 'sonido.js', 'cole.js', 'monton.js', 'textos.js', 'mesa.js', 'pantallas.js', 'escena.js', 'juego.js'])
+js += '\n'.join(texto(n) for n in ['base.js', 'sonido.js', 'musica.js', 'cole.js', 'monton.js', 'textos.js', 'mesa.js', 'pantallas.js', 'escena.js', 'juego.js'])
 html = texto('src.html')
 for k, v in {'CSS': css, 'MQTT': texto('librerias', 'mqtt.min.js'), 'QR': texto('librerias', 'qrcode.js'), 'JS': js}.items(): html = html.replace('%%' + k + '%%', v)
 salida = os.path.join(AQUI, '..', 'index.html')
