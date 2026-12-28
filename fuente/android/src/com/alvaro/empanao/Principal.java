@@ -1,0 +1,185 @@
+package com.alvaro.empanao;
+
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.util.Collections;
+
+/** La pantalla de la app: el juego web, servido por el propio móvil. */
+public class Principal extends Activity {
+    private static Servidor servidor;
+    private static int puerto;
+    private static final int GALERIA = 1, CAMARA = 2;
+    private WebView web;
+    private ValueCallback<Uri[]> espera;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        try { arranca(getApplicationContext()); } catch (IOException e) {
+            Toast.makeText(this, "No se ha podido abrir el juego. Reinicia el móvil y prueba otra vez.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        web = new WebView(this);
+        web.setBackgroundColor(0xff7a4a22);
+        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (espera != null) espera.onReceiveValue(null);
+                espera = cb;
+                try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), GALERIA); }
+                catch (RuntimeException e) { espera = null; return false; }
+                return true;
+            }
+        });
+        web.setWebViewClient(new WebViewClient() {
+            // Dentro solo vive el juego. Cualquier otro enlace se queda fuera.
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return !url.startsWith(casa()); }
+        });
+        web.addJavascriptInterface(new Puente(), "EmpanaoApp");
+        setContentView(web);
+        web.loadUrl(casa());
+    }
+
+    private static String casa() { return "http://127.0.0.1:" + puerto + "/"; }
+
+    private static synchronized void arranca(final Context c) throws IOException {
+        if (servidor != null) return;
+        Servidor s = new Servidor(new Servidor.Archivos() {
+            public byte[] lee(String nombre) throws IOException {
+                InputStream in = c.getAssets().open(nombre);
+                try {
+                    ByteArrayOutputStream o = new ByteArrayOutputStream();
+                    byte[] t = new byte[16384];
+                    int n;
+                    while ((n = in.read(t)) > 0) o.write(t, 0, n);
+                    return o.toByteArray();
+                } finally { in.close(); }
+            }
+        }, new Servidor.Base64() {
+            public String pasa(byte[] b) { return android.util.Base64.encodeToString(b, android.util.Base64.NO_WRAP); }
+        });
+        puerto = s.empieza(8765);
+        servidor = s;
+    }
+
+    private void selfie() {
+        Uri u = Uri.parse("content://com.alvaro.empanao.fotos/selfie.jpg");
+        Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, u).putExtra("android.intent.extras.CAMERA_FACING", 1)
+                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(ClipData.newRawUri("", u));
+        Fotos.archivo(this).delete();
+        try { startActivityForResult(i, CAMARA); } catch (RuntimeException e) {
+            Toast.makeText(this, "No se ha podido abrir la cámara. Prueba con una foto de la galería.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override protected void onActivityResult(int que, int res, Intent d) {
+        super.onActivityResult(que, res, d);
+        if (que == GALERIA && espera != null) {
+            espera.onReceiveValue(res == RESULT_OK && d != null && d.getData() != null ? new Uri[]{ d.getData() } : null);
+            espera = null;
+        }
+        if (que == CAMARA && res == RESULT_OK) {
+            Bitmap b = null;
+            File f = Fotos.archivo(this);
+            try {
+                if (f.length() > 0) b = derecha(f);
+                else if (d != null && d.getExtras() != null) b = (Bitmap) d.getExtras().get("data"); // algunas cámaras solo dan la miniatura
+            } catch (Exception e) { /* foto rota */ }
+            f.delete();
+            if (b == null) { Toast.makeText(this, "Esa foto no se ha guardado bien. Prueba otra vez.", Toast.LENGTH_LONG).show(); return; }
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            b.compress(Bitmap.CompressFormat.JPEG, 88, o);
+            web.evaluateJavascript("fotoApp('data:image/jpeg;base64," + android.util.Base64.encodeToString(o.toByteArray(), android.util.Base64.NO_WRAP) + "')", null);
+        }
+    }
+
+    /** La foto de la cámara, encogida y puesta del derecho. */
+    private static Bitmap derecha(File f) throws IOException {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        o.inSampleSize = Math.max(1, Integer.highestOneBit(Math.max(1, Math.min(o.outWidth, o.outHeight) / 600)));
+        o.inJustDecodeBounds = false;
+        Bitmap b = BitmapFactory.decodeFile(f.getPath(), o);
+        if (b == null) return null;
+        int g = new ExifInterface(f.getPath()).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+        int giro = g == 3 || g == 4 ? 180 : g == 6 || g == 5 ? 90 : g == 8 || g == 7 ? 270 : 0;
+        if (giro == 0) return b;
+        Matrix m = new Matrix();
+        m.postRotate(giro);
+        return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+    }
+
+    /** Atrás no cierra la partida: deja la app en segundo plano. */
+    @Override public void onBackPressed() { moveTaskToBack(true); }
+
+    @Override protected void onDestroy() {
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
+
+    /** Dirección de este móvil en la wifi. Si da zona wifi, manda esa. */
+    static String direccion() {
+        String mejor = "";
+        int nota = 0;
+        try {
+            for (NetworkInterface r : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!r.isUp() || r.isLoopback()) continue;
+                String n = r.getName();
+                int p = n.matches("(ap|swlan|softap|wifi_ap).*") ? 4 : n.matches("wlan[1-9].*") ? 3 : n.startsWith("wlan") ? 2 : n.startsWith("eth") ? 1 : 0;
+                if (p <= nota) continue;
+                for (InetAddress a : Collections.list(r.getInetAddresses()))
+                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) { mejor = a.getHostAddress(); nota = p; }
+            }
+        } catch (Exception e) { /* sin red */ }
+        return mejor;
+    }
+
+    /** Lo que el juego puede pedirle a la app. */
+    class Puente {
+        @JavascriptInterface public String ip() { String d = direccion(); return d.isEmpty() ? "" : d + ":" + puerto; }
+        @JavascriptInterface public void wifi(boolean si) { servidor.wifi(si); }
+        @JavascriptInterface public void selfie() { runOnUiThread(new Runnable() { public void run() { Principal.this.selfie(); } }); }
+        @JavascriptInterface public void ajustes() { abre(new Intent(Settings.ACTION_WIRELESS_SETTINGS)); }
+        @JavascriptInterface public void comparte(String texto) {
+            abre(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), "Mandar el enlace"));
+        }
+        private void abre(final Intent i) {
+            runOnUiThread(new Runnable() { public void run() { try { startActivity(i); } catch (RuntimeException e) { /* no hay quien lo abra */ } } });
+        }
+    }
+}

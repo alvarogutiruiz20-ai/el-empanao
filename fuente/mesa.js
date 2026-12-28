@@ -1,0 +1,149 @@
+/* ══ El móvil que lleva la partida ══
+ P: lo que ven todos. H: lo que solo sabe este móvil (respuestas antes de abrir la nevera, quién es el chopped, votos, fotos).
+ pv: lo que solo enseña el móvil de cada uno (la pregunta del chopped, la chuleta). */
+let P=null,H=null,net=null,sec="",host=false;
+const SERIE={tope:15,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,wifi:false};
+let O={...SERIE,...disco.lee("o",{})};
+const pj=id=>P?.pl.find(p=>p.id===id)||{n:"Alguien",id:"",c:0,pts:0},vivos=()=>P.pl.filter(p=>p.on),cole=()=>P?.modo==="cole";
+const limpia=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),dado=n=>Math.random()*n|0;
+let eK=0,eT=0;
+function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}
+ P.left=H.fin?Math.max(0,H.fin-Date.now()):0;eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
+let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
+function cambio(){if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
+/* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
+const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
+const mesaNueva=modo=>{P={modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
+const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]))};
+function limpiaPartida(){Object.assign(P,{r:0,ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=0;p.chu=0})}
+
+/* ── Preguntas ── */
+const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
+const packs=()=>{const l=["C","K","B","A"].filter(k=>P.x[k]);return l.length?l:["C","B"]};
+function saca(){const l=cole()?LCOLE:LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
+ if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>420)H.us=H.us.slice(-300);disco.pon("us",H.us);return x}
+/* Al chopped, casi siempre una parecida para que su respuesta cuele como fallo; a veces, una bestia del mismo tipo */
+function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(cole()?LCOLE:LMON.filter(x=>packs().includes(x.pk))).filter(x=>x.ti===q.ti&&x.t!==q.t&&x.t!==q.c&&!(cole()&&acierta(q,x.r[0])));return l.length?uno(l):{...q,t:q.c||q.t}}
+
+/* ── ¿Es lo mismo? Sin tildes, sin artículos, con alguna falta de ortografía ── */
+const PAL="cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve treinta".split(" ");
+const DEC={treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,mil:1000};
+function norma(s){s=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(\d)\.(?=\d{3}\b)/g,"$1").replace(/[«»"'“”¿?¡!()…:;_]/g," ").replace(/[.,]+(?=\s|$)/g," ").replace(/\s+/g," ").trim();
+ let a;do{a=s;s=s.replace(/^(el|la|los|las|un|una|unos|unas|lo|en|de|del|al|a) (?=\S)/,"")}while(a!==s);return s}
+const ORD="cero primer segund tercer cuart quint sext septim octav noven decim".split(" ");
+function numero(s){s=norma(s).replace(/^menos /,"-");if(/bajo cero/.test(s))s="-"+s.replace("-","");if(/^(medio|mitad)$/.test(s))return .5;const od=ORD.findIndex((o,i)=>i&&s.startsWith(o));if(od>0)return od;const d=s.match(/-?\d+(?:[.,]\d+)?(?:\/\d+)?/);if(d){const[a,b]=d[0].replace(",",".").split("/");return b?a/b:+a}
+ const n=s.startsWith("-")?-1:1,w=s.replace("-","").split(" ");let i=PAL.indexOf(w[0]);if(i>=0)return n*i;if(DEC[w[0]]){let v=DEC[w[0]];if(w[1]==="y"&&PAL.indexOf(w[2])>0)v+=PAL.indexOf(w[2]);return n*v}return NaN}
+function dista(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+const plural=s=>s.replace(/(\w{3,}?)(es|s)\b/g,"$1"),ROM=/\b[ivx]+$/;
+function mismo(a,b,falta=true){a=norma(a);b=norma(b);if(!a||!b)return false;if(a===b||plural(a)===plural(b))return true;if(!falta||/\d/.test(a+b)||ROM.test(a)||ROM.test(b))return false;const l=Math.min(a.length,b.length);return dista(a,b)<=(l>=11?2:l>=5?1:0)}
+function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=numero(s);return q.r.some(r=>{const x=numero(r);return Math.abs(x-n)<1e-6})}
+ const w=norma(s).split(" ");return q.r.some(r=>{if(mismo(r,s,q.as!=="Inglés"))return true;const t=norma(r);return t.length>3&&w.length<=6&&!w.includes("no")&&t.split(" ").every(x=>w.includes(x))})}
+
+/* ── La partida ── */
+function empieza(){ajustes();P.pl=P.pl.filter(p=>p.on);limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
+function ronda(){ajustes();P.r++;const x=P.x,n=vivos().length;P.av=false;
+ if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
+ H.resp={};H.rn={};H.va={};H.d={};H.ap={};Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
+ const q=H.q=saca();
+ if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;return escena("apuesta",{q:{n:q.n,as:q.as}},25)}
+  if(!cole()&&x.rev&&q.ti!=="num"&&Math.random()<.26){H.lp=P.r;P.rev=true}}
+ if(!P.rev&&x.dir&&P.r>1&&Math.random()<.25)P.dir=true;
+ if(P.ven&&P.r>=H.cr&&!H.cho){const l=vivos().filter(p=>p.id!==H.uch),c=uno(l.length?l:vivos()),cq=paraChopped(q);H.uch=c.id;H.cho={id:c.id,r:P.r,q:q.t,cq:cq.t,pts:0};P.pv[c.id]={ch:1,q:cq.t}}
+ escena("preg",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti,pk:q.pk}},x.seg)}
+const todos=(l=vivos())=>l.length>0&&l.every(p=>p.ok);
+function mira(){ // ¿han terminado ya todos?
+ if(P.f==="lista"&&todos())return ronda();if(P.f==="preg"&&todos())return cierra();if(P.f==="directo"&&todos())return abre();if(P.f==="vota"&&todos())return cuenta();
+ if(P.f==="apuesta"&&todos(vivos().filter(p=>p.id!==P.pz)))return aPizarra()}
+function vence(){H.fin=0;const f=P.f;if(f==="preg")cierra();else if(f==="directo")abre();else if(f==="apuesta")aPizarra();else if(f==="pizarra")abre();else if(f==="sarten")siguienteSarten();else if(f==="vota")cuenta();else if(f==="cuela"||f==="cobro")reparte(null)}
+function cierra(){if(P.dir)escena("directo",{},15);else abre()}
+function aPizarra(){const q=H.q;escena("pizarra",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti}},P.x.seg||30)}
+
+/* La nevera se abre: se juntan las respuestas iguales y se ve quién pringa */
+function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.resp[i]!=null||pj(i).on),R=i=>H.resp[i]||"";let g=[];
+ if(P.pz||cole()){const b=ids.filter(i=>acierta(q,R(i))),m=mezcla(ids.filter(i=>!b.includes(i)));if(b.length)g.push({t:q.r[0],ids:b,ok:true});for(const i of m){const x=R(i)&&g.find(y=>!y.ok&&y.t&&mismo(y.t,R(i)));x?x.ids.push(i):g.push({t:R(i),ids:[i],ok:false})}P.sol=q.r[0];P.sa=m}
+ else{const num=q.ti==="num";for(const i of ids){const t=R(i),x=t&&g.find(y=>y.t&&(q.ti==="gente"?y.t===t:num?numero(y.t)===numero(t):mismo(y.t,t)));x?x.ids.push(i):g.push({t,ids:[i]})}
+  if(P.rev){const mx=Math.max(...g.filter(y=>y.t).map(y=>y.ids.length),0);g.forEach(y=>y.ok=!(mx>1&&y.t&&y.ids.length===mx))}
+  else if(num){const v=g.map(y=>numero(y.t)),s=ids.map(i=>numero(R(i))).filter(x=>!isNaN(x)).sort((a,b)=>a-b),md=s.length?(s[s.length-1>>1]+s[s.length>>1])/2:0,ds=v.map(x=>isNaN(x)?1/0:Math.abs(x-md)),mx=Math.max(...ds);g.forEach((y,k)=>y.ok=ds[k]<mx||mx===0)}
+  else g.forEach(y=>y.ok=!!y.t&&y.ids.length>1);
+  g.sort((a,b)=>P.rev?a.ok===b.ok?a.ids.length-b.ids.length:a.ok?-1:1:(b.ok-a.ok)||b.ids.length-a.ids.length);P.sa=g.filter(y=>!y.ok).flatMap(y=>y.ids);
+  for(const y of g)for(const a of y.ids)for(const b of y.ids)if(a<b)H.coi[a+b]=(H.coi[a+b]||0)+1}
+ for(const y of g)if(!y.ok&&y.t&&!P.rev&&q.ti!=="gente"&&q.ti!=="num")P.burr=[...P.burr,{t:y.t,q:q.t,id:y.ids[0]}].slice(-24);
+ escena("abre",{rows:g,va:{}})}
+/* «Dar por buena»: con más de la mitad de los demás, se libra */
+function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entries(H.va).filter(([de,l])=>de!==i&&l.includes(i)&&pj(de).on).length}
+ for(const i of[...P.sa])if(n[i]>vivos().filter(p=>p.id!==i).length/2){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}
+ if(JSON.stringify(n)!==JSON.stringify(P.va)){P.va=n;c=true}return c}
+const base=()=>cole()&&H.q.n==="P"&&P.x.pri?2:1;
+const suma=(g,i,n)=>{g[i]=(g[i]||0)+n;pj(i).pts+=n};
+function trasAbrir(){const g=P.gan={};
+ if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const ok=!!H.ap[i]===!f;P.rdir.push({de:i,a:P.pz,ok,ap:H.ap[i]});if(!ok)suma(g,i,1)}if(f){suma(g,P.pz,base());P.emp=[P.pz]}return resultado()}
+ if(!P.rev)for(const p of vivos())apunta(p.id,P.sa.includes(p.id));
+ for(const de in H.d){const a=H.d[de];if(!a||!P.pl.some(p=>p.id===de))continue;const ok=P.sa.includes(a);P.rdir.push({de,a,ok});suma(g,ok?a:de,1)}
+ if(P.rev){for(const i of P.sa)suma(g,i,1);return resultado()}
+ if(!P.ven){if(!P.sa.length){P.nadie=true;return resultado()}if(P.sa.length===1)return empanaos(P.sa)}
+ if(!P.sa.length)return escena("vota",{},45);P.i=0;P.ord=mezcla(P.sa);escena("sarten",{},P.ord.length>4?Math.min(P.x.def,8):P.x.def)}
+function siguienteSarten(){if(P.i+1<P.ord.length){P.i++;escena("sarten",{},P.ord.length>4?Math.min(P.x.def,8):P.x.def)}else if(!P.ven&&P.sa.length===1)empanaos(P.sa);else escena("vota",{},45)}
+const apunta=(id,fallo,piz)=>(H.hist[id]??=[]).push({r:P.r,f:fallo?1:0,n:H.q.n,as:H.q.as,p:piz?1:0,c:H.cho?.r===P.r&&H.cho.id===id?1:0});
+const marca=(id,k)=>{const h=H.hist[id];if(h?.length)h.at(-1)[k]=1};
+const primeros=c=>{const m=Math.max(0,...Object.values(c));return m?Object.keys(c).filter(i=>c[i]===m):[]};
+function cuenta(){const v={},a={};H.v??={};for(const de in H.v){const[x,y]=H.v[de];if(P.sa.includes(x)&&x!==de)v[x]=(v[x]||0)+1;if(y&&y!==de&&P.pl.some(p=>p.id===y))(a[y]??=[]).push(de)}
+ const emp=P.sa.length===1?P.sa:primeros(v).length?primeros(v):P.sa,ac=Object.entries(a).sort((x,y)=>y[1].length-x[1].length)[0];
+ if(P.ven&&ac&&ac[1].length>(vivos().filter(p=>p.id!==ac[0]).length)/2)H.ac=ac;else H.ac=null;P.vo=v;empanaos(emp)}
+function empanaos(l){const g=P.gan??={},c=H.cho,b=base();P.emp=l;for(const i of l){suma(g,i,b);marca(i,"e");if(c&&c.r===P.r&&c.id===i)c.pts=b}
+ if(H.ac){const[id,de]=H.ac;H.ac=null;if(c&&c.id===id){suma(g,id,l.includes(id)?1:2);(H.hist[id]??=[]).at(-1)&&marca(id,"z");P.caz={...c,de};c.caz=1}else{P.mal={id,de};for(const i of de)suma(g,i,1)}}
+ resultado()}
+function resultado(){H.v={};boletos();tapa();escena("res")}
+const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),tapa=()=>{P.tapa=P.x.tapar===2||P.x.tapar===1&&(P.tapa||maximo()>=Math.ceil(P.x.tope*2/3))};
+function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts-=c.pts;return escena("cuela",{da:{de:c.id,n:1},re:c},30)}}}finRonda()}
+const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):ronda();
+/* Quien gana unos puntos se los endosa a los demás. r: {id:n} o null (al azar, si no contesta) */
+function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let i=0;i<n;i++){const x=uno(l);r[x]=(r[x]||0)+1}}const g={};for(const i in r)suma(g,i,r[i]);tapa();const cb=P.f==="cobro";escena("regalo",{gan:g,cb})}
+
+/* ── Las combinadas: la lista de la compra ──
+ Pronóstico: [tipo, id, n, id2]. PESO dice lo difícil que es cada uno. */
+const PESO={seg:{2:1,3:2,4:3},tot:{3:1,5:2,8:3},lim:{3:1,5:2},emp:{2:1,3:2,4:3},pri:{1:1,3:2},cho:2,mas:1,fin:2};
+const peso=([k,,n])=>typeof PESO[k]==="number"?PESO[k]:PESO[k]?.[n]||0,vale=l=>{const s=l.reduce((a,x)=>a+peso(x),0);return l.length<2?0:s<=3?2:s<=5?3:4};
+function legal(l,de){if(!Array.isArray(l)||l.length>4||l.length===1)return false;const hay=i=>i!==de&&P.pl.some(p=>p.id===i),v=new Set;return l.every(x=>{const c=Array.isArray(x)&&x.join();if(!c||v.has(x[0]+x[1]+(x[3]||""))||!peso(x)||!hay(x[1])||x[0]==="mas"&&(!hay(x[3])||x[3]===x[1])||x[0]==="pri"&&!cole()||x[0]==="cho"&&!P.x.chop)return false;v.add(x[0]+x[1]+(x[3]||""));return true})}
+function estado([k,id,n,id2],fin){const h=(H.hist[id]||[]),p=P.pl.find(x=>x.id===id);if(!p||fin&&!p.on)return[1,n||1];const o=(c,m)=>[c>=m?1:fin?-1:0,Math.min(c,m)];
+ if(k==="seg"){let m=0,c=0;for(const x of h){c=x.f?c+1:0;m=Math.max(m,c)}return[m>=n?1:fin?-1:0,m>=n?n:c]}
+ if(k==="tot")return o(h.filter(x=>x.f).length,n);if(k==="emp")return o(h.filter(x=>x.e).length,n);if(k==="pri")return o(h.filter(x=>x.f&&x.n==="P").length,n);if(k==="cho")return o(h.filter(x=>x.z).length,1);
+ if(k==="lim"){const l=h.slice(0,n);return l.some(x=>x.f)?[-1,0]:l.length>=n?[1,n]:[fin?-1:0,l.length]}
+ if(k==="mas")return[fin?p.pts>pj(id2).pts?1:-1:0,0];if(k==="fin")return[fin?p.pts===maximo()?1:-1:0,0];return[0,0]}
+function boletos(fin){for(const i in P.bo){const b=P.bo[i];if(b.roto||b.cer||!P.pl.some(p=>p.id===i))continue;b.es=b.l.map(x=>estado(x,fin));if(!fin&&b.es.some(e=>e[0]<0)){b.roto=P.r;suma(P.gan??={},i,b.v);P.rotos.push(i)}}}
+const cerrable=b=>b&&!b.roto&&!b.cer&&P.r>2&&b.es.filter(e=>e[0]>0).length>=Math.ceil(b.l.length/2);
+function cobros(){if(!H.cobr){H.cobr=true;boletos(true);H.cola=mezcla(Object.keys(P.bo).filter(i=>!P.bo[i].roto&&P.pl.some(p=>p.id===i)));P.rotos=[]}
+ const i=H.cola.shift();if(!i){H.cobr=false;return final()}const b=P.bo[i],g=b.cer||b.es.every(e=>e[0]>0),n=b.cer?b.v>>1:b.v;P.gan={};if(!g){suma(P.gan,i,n);b.roto=99}else b.ok=1;escena("cobro",{da:{de:i,n},gana:g},g?45:0)}
+function final(){P.ordf=[...P.pl].sort((a,b)=>a.pts-b.pts||a.n.localeCompare(b.n)).map(p=>p.id);P.tapa=false;notas();escena("final")}
+function notas(){P.bol={};if(cole())for(const p of P.pl){const m={};for(const h of H.hist[p.id]||[])if(!h.c){const a=m[h.as]??=[0,0];a[1]++;if(!h.f)a[0]++}P.bol[p.id]=Object.entries(m).map(([a,[b,t]])=>[a,Math.round(b/t*10),b,t])}
+ P.alm=[];if(!cole()){const l=P.pl.map(p=>p.id);for(const a of l)for(const b of l)if(a<b)P.alm.push([a,b,H.coi[a+b]||0]);P.alm.sort((a,b)=>b[2]-a[2])}}
+
+/* ── Lo que hace cada uno ── */
+function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
+ if(f==="lista"&&!p.ok&&a.bo&&legal(a.bo,m.id)){if(a.bo.length)P.bo[m.id]={l:a.bo,v:vale(a.bo),es:a.bo.map(()=>[0,0])};p.ok=true;return 1}
+ if(f==="preg"||f==="pizarra"&&m.id===P.pz){let c;
+  if(a.r&&H.rn[m.id]!==a.r[1]){H.rn[m.id]=a.r[1];const t=limpia(a.r[0],60);if(t){H.resp[m.id]=H.q.ti==="gente"&&!hay(t)?"":t;if(f==="pizarra")return abre(),1;p.ok=true;c=1}}
+  if(f==="preg"&&P.x.chu&&a.ch&&!H.chu[m.id]&&a.ch!==m.id&&H.resp[a.ch]&&cole()){H.chu[m.id]=1;p.chu=1;P.pv[m.id]={...P.pv[m.id],cu:[a.ch,H.resp[a.ch]]};P.pv[a.ch]={...P.pv[a.ch],av:[...(P.pv[a.ch]?.av||[]),m.id]};pj(a.ch).ok=false;if(H.fin)H.fin=Math.max(H.fin,Date.now()+10000);c=1}
+  return c}
+ if(f==="directo"&&!p.ok&&a.d!=null){if(a.d&&a.d!==m.id&&hay(a.d))H.d[m.id]=a.d;p.ok=true;return 1}
+ if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){H.ap[m.id]=a.ap?1:0;p.ok=true;return 1}
+ if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
+ if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
+ if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
+ if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}
+ if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:900)){
+  if(f==="abre")return trasAbrir(),1;if(f==="sarten")return siguienteSarten(),1;if(f==="res")return sigue(),1;if(f==="regalo")return P.cb?cobros():finRonda(),1;if(f==="acaba")return cobros(),1;if(f==="cobro"&&!P.gana)return cobros(),1;if(f==="final")return escena("notas"),1}}
+
+/* ── Llega lo que quiere hacer un móvil (el propio incluido) ── */
+function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
+ if(m.foto){if(typeof m.foto==="string"&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(m.foto)&&m.foto.length<90000&&P.pl.some(p=>p.id===m.id)){H.fotos[m.id]={h:m.h,d:m.foto};pj(m.id).h=m.h;ponFoto(m.id,m.h,m.foto);cambio()}return}
+ if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();
+ let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
+ if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:0,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
+ if(!p.on){p.on=true;c=true}
+ if(!m.h&&p.h&&!m.fh){p.h="";c=true}
+ for(const id of m.pide||[]){const f=H.fotos[id];if(f&&Date.now()-(H.env[id]||0)>1500){H.env[id]=Date.now();net?.di({ft:id,h:f.h,d:f.d})}}
+ if(m.t===P.t&&m.a&&jugada(m,m.a))c=true;
+ const t=P.t;mira();if(P.t!==t)c=true;
+ if(c)cambio()}
+setInterval(()=>{if(!sec)return;habla();if(host&&P){let c=false;for(const p of P.pl){const on=p.id===yo||Date.now()-(H.vis[p.id]||0)<15000;if(p.on!==on){p.on=on;c=true}}if(c){mira();cambio()}else emite()}},2500);
+setInterval(()=>{if(host&&P&&H.fin&&Date.now()>H.fin){vence();cambio()}},300);

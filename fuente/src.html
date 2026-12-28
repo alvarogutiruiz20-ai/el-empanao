@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Empanao</title>
+<meta name="description" content="Preguntas de colegio, una nevera, una sartén y un filete con tu cara. Cada uno con su móvil.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#7a4a22">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<style>
+%%CSS%%
+</style><style id="micara"></style></head><body>
+<div id="fondo" aria-hidden="true"><i class="mes"></i><i class="sar"></i><i class="den"></i><i class="coc"></i></div>
+<main id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="mudo" data-a="mudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+<button id="lista" data-a="nota" aria-label="Tu lista de la compra" hidden><i></i><b></b></button>
+<div id="hoja" role="dialog" aria-label="Tu lista de la compra" hidden></div>
+<div id="cartel" role="status" hidden></div>
+<div id="encuadre" hidden><h2>Tu cara</h2><canvas id="recorte" width="480" height="480"></canvas><p>Muévela con el dedo.</p><input type="range" id="zoom" min="1" max="4" step="0.02" value="1" aria-label="Acercar"><button class="bt" data-a="guardafoto">Esta vale</button><button class="txt" data-a="cierrafoto">Mejor otra</button></div>
+<div id="aviso" role="status" hidden></div><div id="net" role="status"></div>
+<script>%%MQTT%%</script>
+<script>%%QR%%</script>
+<script>
+{
+%%JS%%
+}
+</script></body></html>
