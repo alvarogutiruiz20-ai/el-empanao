@@ -96,5 +96,5 @@ const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null
  andalucía(){[0,.09,.15,.21,.36,.45,.51,.57,.72].forEach((t,i)=>{tono(i%4?1500:1150,i%4?1400:1080,.14,.001,.025,{t,tipo:"triangle"});ruido(2800,2,.16,.001,.02,{t})})},
  fuego(v=0){if(!ac)return;if(!v){if(frito){const f=frito;frito=null;f.g.gain.setTargetAtTime(1e-4,ac.currentTime,.15);setTimeout(()=>f.s.stop(),900)}return}
   if(!frito){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ru;s.loop=true;b.type="highpass";b.frequency.value=2600;g.gain.value=1e-4;s.connect(b).connect(g).connect(sal);s.start();frito={s,g}}frito.g.gain.setTargetAtTime(mudo||document.hidden?1e-4:.03+v*.13,ac.currentTime,.2);if(R()<.3+v*.5&&!mudo)for(let i=0;i<3;i++)ruido(2500+R()*5000,3,.06+v*.2*R(),.001,.025,{t:R()*.2,eco:0})}};
- return{abre,F,ruido,tono,cuerda,enchufa,get x(){return ac},sal:()=>sal,get mudo(){return mudo},set mudo(x){mudo=x;if(x&&ac)F.fuego(0)},
+ return{duerme(x){if(!ac)return;if(x)ac.suspend();else ac.resume()},abre,F,ruido,tono,cuerda,enchufa,get x(){return ac},sal:()=>sal,get mudo(){return mudo},set mudo(x){mudo=x;if(x&&ac)F.fuego(0)},
  toca(n,...a){if(mudo||!ac||ac.state!=="running"||document.hidden)return;if(!host&&SOLO[n]&&P)return;if(AGACHA[n])Mus.agacha(AGACHA[n]);try{F[n](...a)}catch(e){console.error(n,e)}}}})();

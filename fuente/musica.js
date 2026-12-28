@@ -1,6 +1,6 @@
 /* ══ La música: piezas propias, escritas aquí nota a nota y tocadas en directo (sin archivos de audio) ══
    Cada pieza: p = segundos por paso, n = pasos por compás, m = melodía [nota MIDI, pasos] (0 es silencio), y toca(i, c, t, k) = lo que acompaña en el paso i del compás c */
-const Mus=(()=>{const R=Math.random,h=m=>440*2**((m-69)/12);let z=null,vol=2,baja=0,bus,cal=null;
+const Mus=(()=>{const R=Math.random,h=m=>440*2**((m-69)/12);let z=null,vol=2,baja=0,bus,nivel=0;
  const A={Am:[57,60,64,69],G:[55,59,62,67],F:[53,57,60,65],E:[52,56,59,64],Dm:[50,57,62,65],E7:[52,56,62,64],C:[48,55,60,64],A:[57,61,64,69],C7:[48,58,64,67],Bb:[46,58,62,65],Gm:[43,58,62,67],Cm:[48,60,63,67],G7:[43,59,65,67],CM:[48,64,67,71],A7:[45,61,67,69],D7:[50,60,65,69],GG:[43,65,69,71]};
  const I={ /* instrumentos: (nota, cuándo, fuerza, duración) */
   cu:(m,t,v,o)=>Son.cuerda(h(m),t,v,{a:z.g,...o}),
@@ -60,7 +60,7 @@ const Mus=(()=>{const R=Math.random,h=m=>440*2**((m-69)/12);let z=null,vol=2,baj
  function tocaya(ac,hasta,k){while(z.t<hasta){const p=PZ[z.n],t=Math.max(0,z.t-ac.currentTime),e=p.e.get(z.i%p.l),w=z.i/p.l|0;p.toca(z.i%p.n,z.i/p.n|0,t,k,w);if(e)p.voz(e[0],t,e[1]*p.p*k,w);z.i++;z.t+=p.p*k}}
  function pon(n,k=1){const ac=Son.x;if(!ac||ac.state!=="running")return;if(document.hidden||!vol)n=null;
   if(!bus){bus=ac.createGain();bus.gain.value=0;Son.enchufa(bus)}
-  bus.gain.setTargetAtTime([0,.3,.62][vol]*(ac.currentTime<baja?.22:1),ac.currentTime,ac.currentTime<baja?.05:.35);
+  const g=[0,.3,.62][vol]*(ac.currentTime<baja?.22:1);if(g!==nivel){bus.gain.setTargetAtTime(g,ac.currentTime,g<nivel?.05:.35);nivel=g}
   if((z?.n||null)!==(n||null)){calla();if(n){z={n,i:0,t:ac.currentTime+.12,g:ac.createGain()};z.g.gain.value=PZ[n].v;z.g.connect(bus)}}
   if(!z)return;if(z.t<ac.currentTime-.3)z.t=ac.currentTime+.06;tocaya(ac,ac.currentTime+.36,k)}
  return{pon,calla,PZ,get vol(){return vol},set vol(x){vol=x},get suena(){return z?.n||""},agacha(s){if(Son.x)baja=Math.max(baja,Son.x.currentTime+s)}}})();
