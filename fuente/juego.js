@@ -85,7 +85,7 @@ quitapron(i){S.l=S.l.filter((_,k)=>k!=i);pinta()},compra(){Son.toca("imán");qui
 nota(){S.nota=!S.nota;Son.toca("papel");pinta()},cerrar(){Son.toca("moneda");quiero({cer:1});S.nota=false;pinta()},
 pega(){const e=$("#resp"),t=limpia(e?.value,60);if(!t){e?.focus();return aviso("Pon algo, aunque sea una burrada.")}contesta(t)},digo(i){contesta(i)},cambia(){S.edita=P.t;S.resp=[P.t,P.q.ti==="gente"?"":hecho().r?.[0]||""];pinta()},
 chuleta(){S.chu=P.t;Son.toca("susurro");pinta()},copia(i){S.chu=false;quiero({ch:i})},
-directo(i=""){Son.toca("moneda");quiero({d:i})},apuesto(x){Son.toca("moneda");quiero({ap:+x})},
+directo(i=""){if(i)Son.toca("moneda");quiero({d:i})},apuesto(x){if(x!=="2")Son.toca("moneda");quiero({ap:+x})},
 valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includes(x)):[...S.va,...l];quiero({va:S.va})},
 voto(i){S.voto=i;pinta()},acuso(i){S.ac=S.ac===i?"":i;pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
 endosa(i){Son.toca("chancla");quiero({da:{[i]:1}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("chancla");pinta()},nodoy(){S.da={};pinta()},reparto(){quiero({da:S.da})},

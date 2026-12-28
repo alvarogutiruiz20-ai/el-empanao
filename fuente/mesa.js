@@ -125,7 +125,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
   if(f==="preg"&&P.x.chu&&a.ch&&!H.chu[m.id]&&a.ch!==m.id&&H.resp[a.ch]&&cole()){H.chu[m.id]=1;p.chu=1;P.pv[m.id]={...P.pv[m.id],cu:[a.ch,H.resp[a.ch]]};P.pv[a.ch]={...P.pv[a.ch],av:[...(P.pv[a.ch]?.av||[]),m.id]};pj(a.ch).ok=false;if(H.fin)H.fin=Math.max(H.fin,Date.now()+10000);c=1}
   return c}
  if(f==="directo"&&!p.ok&&a.d!=null){if(a.d&&a.d!==m.id&&hay(a.d))H.d[m.id]=a.d;p.ok=true;return 1}
- if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){H.ap[m.id]=a.ap?1:0;p.ok=true;return 1}
+ if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(a.ap===0||a.ap===1)H.ap[m.id]=a.ap;p.ok=true;return 1} /* 2: no apuesta */
  if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}

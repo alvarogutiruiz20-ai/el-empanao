@@ -14,7 +14,7 @@ for(let g=0;g<N;g++){const modo=g%2?'cole':'monton',n=2+r(8),o={tope:al([10,15,2
   AHORA+=700;const p=al(P.pl),i=p.id,ot=P.pl.filter(x=>x!==p).map(x=>x.id),a={},f=P.f;if(r(400)===0)p.on=!p.on||P.pl.filter(x=>x.on).length<=2;
   if(p.on){if(f==='lista'){const l=[];for(let k=0;k<8&&l.length<2+(e.q??=r(3));k++){const t=al(T.TI),pe=T.PESO[t],x=[t,al(ot),typeof pe==='number'?0:+al(Object.keys(pe)),t==='mas'?al(ot):''];l.push(x)}a.bo=r(6)?l:[]}
   if(f==='preg'||f==='pizarra'){const q=T.LCOLE.find(x=>x.t===H.q.t);a.r=[H.q.ti==='gente'?al(P.pl).id:modo==='cole'&&r(100)<60?q.r[0]:al(['a','bolo','7','12','casa','perro']),P.t+'x'];if(r(6)===0)a.ch=al(ot)}
-  if(f==='directo')a.d=r(2)?al(ot):'';if(f==='apuesta')a.ap=r(2);if(f==='abre')a.va=r(4)?[]:[al(ot)];if(f==='vota')a.v=[al(P.sa.length?P.sa:ot),r(2)?al(ot):''];if((f==='cuela'||f==='cobro')&&P.da){const d={};for(let k=0;k<P.da.n;k++){const x=al(ot);d[x]=(d[x]||0)+1}a.da=d}
+  if(f==='directo')a.d=r(2)?al(ot):'';if(f==='apuesta')a.ap=r(3);if(f==='abre')a.va=r(4)?[]:[al(ot)];if(f==='vota')a.v=[al(P.sa.length?P.sa:ot),r(2)?al(ot):''];if((f==='cuela'||f==='cobro')&&P.da){const d={};for(let k=0;k<P.da.n;k++){const x=al(ot);d[x]=(d[x]||0)+1}a.da=d}
   if(f==='res'&&r(30)===0)a.cer=1;if(i===P.pl[0].id&&r(3)===0)a.sig=1;T.jugada({id:i},a);T.mira()}
   else if(i===P.pl[0].id)p.on=true;
   const Q=T.P();for(const x of Q.pl)if(!(Number.isInteger(x.pts)&&x.pts>=0)){console.log('PUNTOS RAROS',modo,Q.f,Q.r,JSON.stringify(x));process.exit(1)}

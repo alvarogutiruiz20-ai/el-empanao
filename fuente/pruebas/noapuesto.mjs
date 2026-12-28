@@ -1,0 +1,10 @@
+/* Se puede jugar sin apostar nunca: combinada, apuesta rápida y pizarra */
+import {b,er,mk,foto,U} from './util.mjs';
+const ok=(n,c)=>console.log(c?'bien ':'MAL  ',n),P=p=>p.evaluate(()=>prueba.P()),es=(p,f)=>p.waitForFunction(f=>prueba.P()?.f===f,f);
+const H=await mk(U,360,640,'localStorage.setItem("em_o",JSON.stringify({chop:false,tapar:0}))');await H.click('[data-a="nueva:cole"]');await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const u=H.url(),ps=[H];for(const n of['Marta','Javi','Dani']){const p=await mk(u,360,640);await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
+await H.waitForFunction(()=>prueba.P().pl.length===4);await H.click('[data-a=empieza]');for(const p of ps){await es(p,'lista');await p.click('[data-a=nocompra]')}for(const p of ps)await es(p,'preg');ok('sin combinada',Object.keys((await P(H)).bo).length===0);
+const pizarra=()=>H.evaluate(()=>{const P=prueba.P(),H=prueba.H();P.pz=P.pl[1].id;H.ap={};H.v={};P.rdir=[];P.gan=null;P.emp=[];H.q=prueba.LCOLE[0];prueba.llama('escena("apuesta",{q:{n:H.q.n,as:H.q.as}},25)');prueba.cambio()});
+for(const [caso,ap] of[['nadie apuesta',[2,2,2]],['apuesta uno y falla',[1,2,2]]]){await pizarra();for(const p of ps)await es(p,'apuesta');await ps[2].waitForSelector('[data-a="apuesto:2"]');if(caso[0]==='n'){await ps[2].waitForTimeout(600);await foto(ps[2],'na-pizarra')}
+ const an=(await P(H)).pl.map(p=>p.pts),t=Date.now();for(const[i,p]of[ps[0],ps[2],ps[3]].entries())await p.click(`[data-a="apuesto:${ap[i]}"]`);await es(ps[1],'pizarra');ok(caso+': no hay que esperar al reloj',Date.now()-t<5000);await ps[1].fill('#resp','xxxx');await ps[1].click('.posit .bt');await es(H,'abre');await H.waitForTimeout(2600);await H.click('[data-a=sig]');await es(H,'res');await ps[2].waitForTimeout(2600);await foto(ps[2],'na-res-'+ap[0]);
+ const de=(await P(H)).pl.map((p,i)=>p.pts-an[i]);console.log('      puntos',de.join(' '));ok(caso+': solo puntúa quien toca',de[2]===0&&de[3]===0&&de[0]===(ap[0]===1?1:0)&&de[1]>0)}
+console.log('errores',er);await b.close();
