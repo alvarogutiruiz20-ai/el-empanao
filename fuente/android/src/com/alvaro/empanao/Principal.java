@@ -144,8 +144,12 @@ public class Principal extends Activity {
         return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
     }
 
-    /** Atrás no cierra la partida: deja la app en segundo plano. */
-    @Override public void onBackPressed() { moveTaskToBack(true); }
+    /** Atrás hace lo que diga el juego: volver, o preguntar si se cancela. En la pantalla de inicio, deja la app en segundo plano. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("window.atras?atras():false", new ValueCallback<String>() {
+            @Override public void onReceiveValue(String r) { if (!"true".equals(r)) moveTaskToBack(true); }
+        });
+    }
 
     @Override protected void onDestroy() {
         if (web != null) web.destroy();

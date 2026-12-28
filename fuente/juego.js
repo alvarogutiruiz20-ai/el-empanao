@@ -67,12 +67,13 @@ document.addEventListener("submit",e=>{e.preventDefault();A.pega()});
 document.addEventListener("keydown",e=>{if(e.target.id==="resp"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();A.pega()}});
 const contesta=t=>{S.edita=false;S.chu=false;S.visto=P.t+":"+(pv().av?.length||0);S.resp=null;quiero({r:[t,azar(3)]})};
 const nombre=()=>{gente[0].n=limpia(gente[0].n,14);if(!gente[0].n){$("#nombre").focus();aviso("Pon tu nombre para entrar.");return false}disco.pon("gente",gente);rato.pon("gente",gente);return true};
-async function conecta(){net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(null,"","#"+sec);despierta();habla();pinta()}
+let hs="";async function conecta(){hs=sec;net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 const A={
 ve(x){v=x;pinta();scrollTo(0,0)},nueva(m){modo=m;v="crear";pinta()},
 op(k,x){O[k]=+x;disco.pon("o",O);if(host)ajustes();pinta()},ex(k){O[k]=!O[k];disco.pon("o",O);if(host)ajustes();pinta()},
 crea(){if(!nombre())return;sec=azar(8);host=true;mesaNueva(modo);ajustes();v="sala";rato.pon("en",sec);conecta()},
-sigue(){const g=disco.lee("mesa");if(!g)return pinta();sec=g.sec;P=g.P;H=g.H;H.fotos={};host=true;for(const p of P.pl){H.vis[p.id]=Date.now();p.h=""}if(H.fin)H.fin=Date.now()+(P.left||9000);ponReloj();gente[0].n||=P.pl.find(p=>p.id===yo)?.n||"";miCara();v="sala";conecta()},
+sigue(){const g=disco.lee("mesa");if(!g)return pinta();sec=g.sec;P=g.P;H=g.H;H.fotos={};host=true;for(const p of P.pl){H.vis[p.id]=Date.now();p.h=""}if(H.fin)H.fin=Date.now()+(P.left||9000);ponReloj();gente[0].n||=P.pl.find(p=>p.id===yo)?.n||"";miCara();v="sala";return conecta()},
 entra(){if(!nombre())return;v="sala";rato.pon("en",sec);habla();pinta()},
 selfie(){APP.selfie()},cierrafoto(){$("#encuadre").hidden=true;enc=null},guardafoto(){guardaFoto()},ajuswifi(){APP.ajustes()},
 async comparte(){const t="Entra a El Empanao: ";if(APP)return APP.comparte(t+enlace());try{if(navigator.share)await navigator.share({title:"El Empanao",text:"Entra a la partida",url:enlace()});else{await navigator.clipboard.writeText(enlace());aviso("Enlace copiado.")}}catch{}},
@@ -89,11 +90,26 @@ valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includ
 voto(i){S.voto=i;pinta()},acuso(i){S.ac=S.ac===i?"":i;pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
 endosa(i){Son.toca("chancla");quiero({da:{[i]:1}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("chancla");pinta()},nodoy(){S.da={};pinta()},reparto(){quiero({da:S.da})},
 sig(){quiero({sig:1})},revancha(){P.pl=P.pl.filter(p=>p.on);limpiaPartida();escena("sala");cambio()},
-salir(){net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
+/* Atrás: cierra lo que esté abierto encima, vuelve a la pantalla de antes o pregunta. Da false si ya no hay más atrás */
+atras(){const h=$("#salida");if(yendo)return true;if(!$("#encuadre").hidden)return A.cierrafoto(),true;if(!h.hidden)return A.quedo(),true;if(S.nota)return A.nota(),true;
+ if(v==="inicio")return false;if(v==="crear")return A.ve("inicio"),true;if(v==="ajustes"||v==="reglas")return A.ve(P?"sala":"inicio"),true;
+ if(v==="entrar"||!P||echado||!sec)return A.salir(),true;
+ if(S.chu===P.t){S.chu=false;pinta();return true}if(S.edita===P.t){S.edita=false;pinta();return true}
+ h.innerHTML=`<div class="caj">${salida()}</div>`;h.hidden=false;h.querySelector(".bt.ama").focus({preventScroll:true});return true},
+quedo(){$("#salida").hidden=true},alasala(){A.quedo();S.l=[];A.revancha()},
+/* Avisa a los demás varias veces, por si se pierde alguno, y se va */
+async cancela(){if(yendo)return;yendo=true;const h=$("#salida");h.innerHTML=`<div class="caj"><p class="c">Cerrando la cocina…</p></div>`;h.hidden=false;for(let i=0;i<20&&!net?.on();i++)await pausa(150);P.adios=1;for(let i=0;i<4;i++){P.k=Math.max(Date.now(),P.k+1);net?.di(P);await pausa(170)}A.salir()},
+async olvida(){await A.sigue();A.cancela()},
+async salirme(){if(yendo)return;yendo=true;for(let i=0;i<3&&sec;i++){kU=Math.max(Date.now(),kU+1);net?.di({id:yo,k:kU,adios:1});await pausa(140)}A.salir()},
+salir(){yendo=true;net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
 const altavoz=()=>{const b=$("#mudo");b.classList.toggle("no",Son.mudo);b.setAttribute("aria-label",Son.mudo?"Activar el sonido":"Quitar el sonido")};
 document.addEventListener("pointerdown",()=>Son.abre(),true);document.addEventListener("touchend",()=>Son.abre(),true);
-document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="hoja")A.nota();return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");if(!["nota","vota","doy","endosa"].includes(f))Son.toca("toca");A[f](...x)});
+document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="hoja")A.nota();if(e.target.id==="salida"&&!yendo)A.quedo();return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");if(!["nota","vota","doy","endosa","cancela"].includes(f))Son.toca("toca");A[f](...x)});
 addEventListener("resize",mide);Son.mudo=disco.lee("mudo",false);altavoz();miCara();
 {const h=location.hash.slice(1);if(/^[0-9a-f]{16}$/.test(h)){if(disco.lee("mesa")?.sec===h)A.sigue();else{sec=h;v=rato.lee("en")===h&&gente[0].n?"sala":"entrar";conecta()}}}
-mide();pinta();addEventListener("hashchange",()=>location.reload());
+mide();pinta();addEventListener("hashchange",()=>{if(location.hash.slice(1)!==hs)location.reload()});
+/* El botón de atrás del móvil: en la app lo manda Android; en el navegador se deja una entrada de más en el historial y se recoge al volver */
+window.atras=()=>A.atras();
+if(!APP){const arma=()=>{if(history.state!=="em"&&!yendo)history.pushState("em","",location.pathname+location.search+(hs?"#"+hs:""))};document.addEventListener("click",arma,true);
+ addEventListener("popstate",()=>{if(history.state==="em")return;if(A.atras())arma();else history.back()})}
 if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Fx,acierta,mismo,numero,LCOLE,LMON,estado,vale,cambio,pinta,yo,llama:(f)=>eval(f)};

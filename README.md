@@ -8,6 +8,8 @@ Juego de fiesta para el móvil, de 3 a 16 personas. Es una sola página web, sin
 
 El móvil que crea la partida es el que la lleva, así que no puede cerrarse del todo mientras se juega. Si se recarga, la partida sigue. Las fotos y respuestas van cifradas.
 
+Para volver atrás está la flecha de arriba o el botón de atrás del móvil. En una partida pregunta antes: quien la creó puede volver a la sala o cancelarla para todos, y los demás pueden salirse.
+
 ## Reglas en corto
 - **Cole:** preguntas de primaria, ESO y bachiller. A la sartén va quien falla.
 - **Montón:** no hay respuesta buena. A la sartén va quien no coincide con nadie.

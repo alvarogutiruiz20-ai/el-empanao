@@ -9,7 +9,7 @@ const limpia=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),dado=n=>
 let eK=0,eT=0;
 function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}
  P.left=H.fin?Math.max(0,H.fin-Date.now()):0;eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
-let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
+let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"||P.adios?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
 function cambio(){if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
 /* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
 const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
@@ -137,6 +137,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
 function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if(m.foto){if(typeof m.foto==="string"&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(m.foto)&&m.foto.length<90000&&P.pl.some(p=>p.id===m.id)){H.fotos[m.id]={h:m.h,d:m.foto};pj(m.id).h=m.h;ponFoto(m.id,m.h,m.foto);cambio()}return}
  if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();
+ if(m.adios){const q=P.pl.find(x=>x.id===m.id);if(!q)return;H.vis[m.id]=0;if(P.f==="sala")P.pl=P.pl.filter(x=>x!==q);else q.on=false;mira();return cambio()} /* se ha salido */
  let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
  if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:0,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
  if(!p.on){p.on=true;c=true}

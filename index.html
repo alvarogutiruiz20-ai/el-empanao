@@ -30,6 +30,8 @@ h1,h2,h3{font-family:Lilita,sans-serif;font-weight:400;line-height:1.08;text-wra
 header{min-width:0}#app>.t>header{display:flex;align-items:center;gap:1rem;min-height:4.4rem;padding-right:5rem}header h2,.end h2{flex:1;font-size:2.9rem;color:#fff6df;text-shadow:0 .25rem 0 #4b2410,0 0 .3rem #4b2410,.15rem 0 0 #4b2410,-.15rem 0 0 #4b2410,0 -.15rem 0 #4b2410}#app>.t>header>span{flex:none;background:var(--cr);border-radius:2rem;padding:.3rem 1.2rem;font-weight:800;font-size:1.45rem;box-shadow:0 .2rem 0 #0003}
 #reloj{display:grid;place-items:center;width:4.6rem;height:4.6rem;margin:-.3rem -1.2rem;border-radius:50%;font:2.2rem Lilita;background:radial-gradient(circle,var(--cr) 57%,#0000 59%),conic-gradient(var(--r) calc(var(--q,0)*360deg),#d9c39b 0);font-variant-numeric:tabular-nums}#app>.t>header>span:has(#reloj){background:var(--cr);padding:0 1.2rem;border-radius:50%}#reloj:empty{visibility:hidden}#reloj.ya{animation:late .5s infinite alternate;color:var(--r)}@keyframes late{to{transform:scale(1.18)}}
 .som{color:#fff;font-weight:800;text-shadow:0 .1rem .3rem #000,0 0 .8rem #000a}[data-sitio=mesa] .som,#hoja .som{color:var(--t);text-shadow:none;background:var(--cr);border-radius:1.4rem;padding:.8rem 1.2rem}
+.volver{flex:none;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--cr);display:grid;place-items:center;box-shadow:0 .3rem 0 #0003;margin-right:-.1rem}.volver svg{width:2.4rem;margin-left:-.3rem}
+#salida h3{text-align:center}#salida p{text-align:center}#salida>div{gap:1.5rem;padding:2rem 1.8rem 2.2rem}
 /* botones y cajas */
 .bt{display:block;width:100%;min-height:5.6rem;padding:.8rem 1.4rem;border-radius:1.8rem;background:linear-gradient(#f0533c,var(--r));color:#fff;font:2.35rem/1.05 Lilita;text-shadow:0 .15rem 0 #0004;box-shadow:inset 0 .25rem 0 #ffffff55,inset 0 -.2rem 0 #0002,0 .55rem 0 var(--rd),0 .9rem 1.2rem #0005;transition:transform .07s,box-shadow .07s}.bt b{display:block;font-weight:400;font-size:3rem}
 .bt:active{transform:translateY(.4rem);box-shadow:inset 0 .25rem 0 #ffffff55,0 .15rem 0 var(--rd),0 .3rem .5rem #0005}.bt:disabled{filter:grayscale(.85) brightness(1.05);opacity:.8;cursor:default}
@@ -91,7 +93,7 @@ h1{text-align:center;font-size:8rem;line-height:.86;color:#ffc93c;transform:rota
 .arma{gap:1.2rem}.arma>p{text-align:center;font-weight:800}
 #lista{position:fixed;z-index:8;right:max(1.2rem,calc(50vw - 18.6rem));bottom:max(1.2rem,env(safe-area-inset-bottom));width:5.6rem;height:7rem;background:repeating-linear-gradient(#0000 0 .8rem,#8fb3d9 .8rem .95rem) 0 2.2rem/100% 3.4rem no-repeat,#fffdf6;border-radius:.3rem .3rem 1.2rem .3rem;box-shadow:0 .5rem .9rem #0006;transform:rotate(4deg)}#lista i{position:absolute;left:50%;top:-1.2rem;width:2.6rem;height:3.2rem;margin-left:-1.3rem;background:var(--fresa) 50%/contain no-repeat}#lista b{position:absolute;inset:auto 0 .1rem;font:2rem Lilita;color:var(--rd)}#lista.mira{animation:mira .5s 3}@keyframes mira{25%{transform:rotate(-12deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}#lista.rota{filter:sepia(.6) brightness(.85);transform:rotate(16deg)}
 body:has(#lista:not([hidden])) #app .end>.bt:only-child{width:calc(100% - 7rem)}body:has(#lista:not([hidden])) #app{padding-bottom:max(1.6rem,env(safe-area-inset-bottom))}body:has(#lista:not([hidden])) .pegaos{padding-right:6.4rem}body:has(#lista:not([hidden])) #app .end>.dos,body:has(#lista:not([hidden])) #app .end>.som{margin-right:7rem}
-#hoja{position:fixed;inset:0;z-index:20;background:#2a1406b0;display:grid;place-items:center;padding:2rem;overflow:auto}#hoja>div{width:min(100%,35rem);display:grid;gap:1.4rem;animation:sale .3s}
+#hoja,#salida{position:fixed;inset:0;z-index:20;background:#2a1406b0;display:grid;place-items:center;padding:2rem;overflow:auto}#hoja>div,#salida>div{width:min(100%,35rem);display:grid;gap:1.4rem;animation:sale .3s}
 .sello{justify-self:center;width:max-content;margin:auto;font:4.4rem Lilita;color:var(--r);border:.5rem solid;border-radius:1rem;padding:.2rem 1.6rem;transform:rotate(-7deg);background:#fff9}.sello.si{color:var(--ve)}.t:has(>.sello){animation-name:sello}@keyframes sello{from{opacity:0;transform:scale(2.6)}}
 /* pizarra */
 .piz{background:var(--pizarra) 50%/100% 100%;aspect-ratio:1.16;display:grid;place-items:center;padding:10% 11% 19%;text-align:center;color:#f4f7ee;filter:drop-shadow(0 1rem 1.2rem #0008)}.piz small{font:2rem Mano;color:#ffe89a}.piz h3,.piz p{font:4.4rem/1.1 Mano;font-weight:400}.piz p{font-size:3.1rem}.piz p.m{font-size:2.6rem}.piz p.l{font-size:2.2rem}
@@ -115,6 +117,7 @@ body:has(#lista:not([hidden])) #app .end>.bt:only-child{width:calc(100% - 7rem)}
 <button id="mudo" data-a="mudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <button id="lista" data-a="nota" aria-label="Tu lista de la compra" hidden><i></i><b></b></button>
 <div id="hoja" role="dialog" aria-label="Tu lista de la compra" hidden></div>
+<div id="salida" role="dialog" aria-label="Salir de la partida" hidden></div>
 <div id="cartel" role="status" hidden></div>
 <div id="encuadre" hidden><h2>Tu cara</h2><canvas id="recorte" width="480" height="480"></canvas><p>Muévela con el dedo.</p><input type="range" id="zoom" min="1" max="4" step="0.02" value="1" aria-label="Acercar"><button class="bt" data-a="guardafoto">Esta vale</button><button class="txt" data-a="cierrafoto">Mejor otra</button></div>
 <div id="aviso" role="status" hidden></div><div id="net" role="status"></div>
@@ -3100,7 +3103,7 @@ const limpia=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),dado=n=>
 let eK=0,eT=0;
 function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}
  P.left=H.fin?Math.max(0,H.fin-Date.now()):0;eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
-let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
+let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"||P.adios?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
 function cambio(){if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
 /* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
 const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
@@ -3228,6 +3231,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
 function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if(m.foto){if(typeof m.foto==="string"&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(m.foto)&&m.foto.length<90000&&P.pl.some(p=>p.id===m.id)){H.fotos[m.id]={h:m.h,d:m.foto};pj(m.id).h=m.h;ponFoto(m.id,m.h,m.foto);cambio()}return}
  if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();
+ if(m.adios){const q=P.pl.find(x=>x.id===m.id);if(!q)return;H.vis[m.id]=0;if(P.f==="sala")P.pl=P.pl.filter(x=>x!==q);else q.on=false;mira();return cambio()} /* se ha salido */
  let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
  if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:0,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
  if(!p.on){p.on=true;c=true}
@@ -3241,7 +3245,7 @@ setInterval(()=>{if(host&&P&&H.fin&&Date.now()>H.fin){vence();cambio()}},300);
 
 /* ══ Este móvil: quién juega, lo que quiere hacer y lo que se ve ══ */
 let gente=disco.lee("gente",null);if(!Array.isArray(gente)||!gente[0]?.id)gente=[{id:azar(6),n:""}];gente=gente.slice(0,1);
-const yo=gente[0].id;let v="inicio",modo="cole",visto=0,echado=false,kU=0,relojFin=0;
+const yo=gente[0].id;let v="inicio",modo="cole",visto=0,echado=false,kU=0,relojFin=0,yendo=false;
 const FOTOS={},MIO=Object.assign({a:{},t:-1,foto:"",fh:""},rato.lee("mio",{}),{a:{},t:-1});
 const guardaMio=()=>rato.pon("mio",{foto:MIO.foto,fh:MIO.fh});
 const vivo=()=>v==="sala"&&P&&!echado,ponReloj=()=>{relojFin=P.left?Date.now()+P.left:0};
@@ -3254,11 +3258,14 @@ const nivel=p=>{const x=p/(P.x?.tope||15);return x<=0?0:x<.2?1:x<.45?2:x<.7?3:x<
 const filete=(id,n,c="")=>`<span class="fil n${n} ${c}"><img src="${ARTE["f"+n]}" alt="">${cara(id)}<i class="reb" style="--r:url(${ARTE["f"+n]})"></i></span>`;
 const abuela=(g,t,n="")=>`<div class="abu"><img src="${ARTE["ab_"+g]}" alt=""><p>${t.replace("{n}",n)}</p></div>`;
 const frase=k=>{const l=DICE[k];return l[(P?P.t+P.pl.length:0)%l.length]};
-function habla(){if(!sec||!gente[0].n)return;const pl=P?.pl.find(p=>p.id===yo),k=kU=Math.max(Date.now(),kU+1),pide=!host&&P?P.pl.filter(p=>p.h&&FOTOS[p.id]?.h!==p.h).map(p=>p.id):[];
+function habla(){if(!sec||yendo||!gente[0].n)return;const pl=P?.pl.find(p=>p.id===yo),k=kU=Math.max(Date.now(),kU+1),pide=!host&&P?P.pl.filter(p=>p.h&&FOTOS[p.id]?.h!==p.h).map(p=>p.id):[];
  const o={id:yo,n:gente[0].n,k,t:MIO.t,a:MIO.a,fh:MIO.fh,pide};host?recibe(o):net?.di(o);
  if(pl&&MIO.foto&&pl.h!==MIO.fh&&Date.now()-(MIO.env||0)>1800){MIO.env=Date.now();const f={id:yo,foto:MIO.foto,h:MIO.fh};host?recibe(f):net?.di(f)}}
 function oye(p){if(p.ft){const q=P?.pl.find(x=>x.id===p.ft);if(q&&q.h===p.h&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(p.d))ponFoto(p.ft,p.h,p.d);return}
  if(!Array.isArray(p.pl)||P&&p.k<=P.k)return;visto=Date.now();
+ if(p.adios||p.fuera?.includes(yo))$("#salida").hidden=true;
+ if(p.adios){if(P?.f==="notas"){net?.fin();net=null;sec="";return} /* las notas se pueden seguir leyendo */
+  echado="adios";P=p;net?.fin();net=null;rato.pon("en",null);return pinta()}
  if(p.fuera?.includes(yo)){echado=true;P=p;return pinta()}
  const nueva=!P||P.t!==p.t;P=p;ponReloj();pinta();if(nueva)habla()}
 function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);habla();pinta()}
@@ -3268,7 +3275,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){Son.F.fueg
 
 /* ── Piezas ── */
 const bt=(t,a,o="",c="")=>`<button class="bt ${c}" data-a="${a}" ${o}>${t}</button>`,txt=(t,a)=>`<button class="txt" data-a="${a}">${t}</button>`;
-const cab=(a,b="")=>`<header><h2>${a}</h2>${b?`<span>${b}</span>`:""}</header>`,pie=(...x)=>`<div class="end">${x.join("")}</div>`;
+const cab=(a,b="")=>`<header><button class="volver" data-a="atras" aria-label="Volver atrás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${a}</h2>${b?`<span>${b}</span>`:""}</header>`,pie=(...x)=>`<div class="end">${x.join("")}</div>`;
 const caj=(t,c="")=>`<div class="caj ${c}">${t}</div>`,largo=t=>t.length>85?"l":t.length>48?"m":"";
 const NIV={P:"Primaria",E:"ESO",B:"Bachiller"},PK={C:"Colegas",K:"Picante",B:"Cosas de bar",A:"Andalucía"};
 const etiq=q=>q.n?`${NIV[q.n]} · ${q.as}`:PK[q.pk]||"";
@@ -3298,7 +3305,7 @@ const sig=(t="Seguir",d=0)=>[pie(bt(t,"sig")),{d}];
 /* ── Pantallas: cada una devuelve [clase, fondo, trozos…]. Solo se cambia el trozo que es distinto ── */
 const V={
 inicio(){const g=disco.lee("mesa"),s=g&&Date.now()-g.k<216e5;return["cover","cocina",`<h1><span>El</span>Empanao</h1>`,`<div class="masc"><img src="${ARTE.empanao}" alt="Un filete empanado con cara de no enterarse de nada"></div>`,
- pie(s?bt("Seguir la partida","sigue","","ama"):"",`<div class="dos">${bt("Versión <b>Cole</b>","nueva:cole")}${bt("Versión <b>Montón</b>","nueva:monton","","azu")}</div>`,txt("Cómo se juega","ve:reglas"))]},
+ pie(s?bt("Seguir la partida","sigue","","ama"):"",`<div class="dos">${bt("Versión <b>Cole</b>","nueva:cole")}${bt("Versión <b>Montón</b>","nueva:monton","","azu")}</div>`,s?`<div class="dos">${txt("Cancelar la de antes","olvida")}${txt("Cómo se juega","ve:reglas")}</div>`:txt("Cómo se juega","ve:reglas"))]},
 crear(){const f=modo==="cole";return["","cocina",cab(f?"Versión Cole":"Versión Montón"),caj(`<p>${f?"Preguntas de primaria, ESO y bachiller. A la sartén va quien falla.":"Aquí no hay respuesta buena. A la sartén va quien no pone lo mismo que nadie."}</p>`),caj(nombreIn()+retrato()),
  APP?caj(sw("wifi","Jugar sin internet","Este móvil conecta a los demás por wifi. Tenéis que estar todos en la misma, o en la zona wifi de este móvil.")):"",pie(bt("Abrir la cocina","crea"),txt("Volver","ve:inicio"))]},
 entrar(){return["","cocina",cab(P?cole()?"Versión Cole":"Versión Montón":"El Empanao"),caj(`<p>${P?`En la cocina: ${lista(P.pl.map(p=>esc(p.n)))}.`:"Buscando la cocina…"}</p>`),caj(nombreIn()+retrato()),pie(bt("Entrar","entra"))]},
@@ -3391,10 +3398,14 @@ notas(){const l=[yo,...otros()].filter(i=>P.pl.some(p=>p.id===i)),li=Object.entr
   caj(`<h3>Con quién coincides más</h3><ul class="par">${l.map(i=>{const m=al.filter(x=>x.includes(i))[0],o=m&&(m[0]===i?m[1]:m[0]);return`<li><b>${N(i)}</b><span>${m&&m[2]?`con ${N(o)}, ${plural2(m[2],"vez","veces")}`:ALMA.poco[pj(i).c%3]}</span></li>`}).join("")}</ul>`)]),
  li.length?caj(`<h3>El pique: quién apostó contra quién</h3>${li.map(([i,b])=>`<div class="piq"><b>${N(i)}</b> <small>${b.ok?b.cer?"cerró y cobró la mitad":"cobró":"se la comió"}</small><ul>${b.l.map((x,k)=>renglon(x,b.es[k])).join("")}</ul></div>`).join("")}`):"",
  P.burr?.length?caj(`<h3>Lo que se ha dicho esta noche</h3>${P.burr.slice(-10).map(b=>`<div class="bur2"><p>«${esc(b.t)}»</p><small>${N(b.id)}, a «${esc(b.q)}»</small></div>`).join("")}`):"",
- host?pie(bt("Otra partida","revancha"),txt("Cerrar la cocina","salir")):pie(txt("Salir","salir"))]}};
+ host?pie(bt("Otra partida","revancha"),txt("Cerrar la cocina","cancela")):pie(txt("Salir","salirme"))]}};
 function boletin(i){const b=P.bol[i]||[],s=b.reduce((a,x)=>a+x[2],0),t=b.reduce((a,x)=>a+x[3],0),m=t?s/t*10:0,c=pj(i).c,x=(l,k)=>l[(k*7+c*3+P.t)%l.length],g=m<3?0:m<5?1:m<7?2:m<9?3:4;
  return`<div class="bol"><header>${cara(i)}<div><small>IES La Fritanga</small><h3>${N(i)}</h3></div><b class="med ${m<5?"sus":""}">${(m>=10?"10":m.toFixed(1).replace(".",","))}</b></header><table>${b.map(([a,n],k)=>`<tr><th>${a}</th><td class="${n<5?"sus":""}">${n}</td><td>${x(NOTA[n<3?0:n<5?1:n<7?2:n<9?3:4],k)}</td></tr>`).join("")}</table><p class="tut"><small>El tutor</small>${x(TUTOR[g],2).replaceAll("{n}",N(i))}</p></div>`}
-V.fuera=()=>["","cocina",cab("Fuera de la cocina"),caj(`<p>Te han sacado de la partida.</p>`),pie(bt("Volver al inicio","salir"))];
+V.fuera=()=>["","cocina",cab(echado==="adios"?"Cocina cerrada":"Fuera de la cocina"),caj(`<p>${echado==="adios"?`${esc(P.pl[0]?.n||"Quien la creó")} ha cancelado la partida.`:"Te han sacado de la partida."}</p>`),pie(bt("Volver al inicio","salir"))];
+
+/* Lo que se pregunta al volver atrás con una partida abierta */
+const salida=()=>{const juega=!["sala","notas"].includes(P.f);return host?`<h3>${juega?"¿Qué hacemos con la partida?":"¿Cancelas la partida?"}</h3><p>${juega?"Si volvéis a la sala, seguís todos dentro y se empieza de cero. Si la cancelas, se cierra para todos.":"Se cierra para todos."}</p>${juega?bt("Volver a la sala","alasala","","azu"):""}${bt("Cancelar la partida","cancela")}${bt(juega?"Seguir jugando":"Quedarme","quedo","","ama")}`
+ :`<h3>¿Te sales de la partida?</h3><p>${juega?"Los demás siguen sin ti. ":""}Si te arrepientes, vuelve a entrar con el mismo QR.</p>${bt("Salirme","salirme")}${bt(juega?"Seguir jugando":"Quedarme","quedo","","ama")}`};
 
 /* ══ El sitio (cocina, nevera, sartén, mesa, aula) y lo que salta por el aire ══ */
 const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3489,12 +3500,13 @@ document.addEventListener("submit",e=>{e.preventDefault();A.pega()});
 document.addEventListener("keydown",e=>{if(e.target.id==="resp"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();A.pega()}});
 const contesta=t=>{S.edita=false;S.chu=false;S.visto=P.t+":"+(pv().av?.length||0);S.resp=null;quiero({r:[t,azar(3)]})};
 const nombre=()=>{gente[0].n=limpia(gente[0].n,14);if(!gente[0].n){$("#nombre").focus();aviso("Pon tu nombre para entrar.");return false}disco.pon("gente",gente);rato.pon("gente",gente);return true};
-async function conecta(){net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(null,"","#"+sec);despierta();habla();pinta()}
+let hs="";async function conecta(){hs=sec;net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 const A={
 ve(x){v=x;pinta();scrollTo(0,0)},nueva(m){modo=m;v="crear";pinta()},
 op(k,x){O[k]=+x;disco.pon("o",O);if(host)ajustes();pinta()},ex(k){O[k]=!O[k];disco.pon("o",O);if(host)ajustes();pinta()},
 crea(){if(!nombre())return;sec=azar(8);host=true;mesaNueva(modo);ajustes();v="sala";rato.pon("en",sec);conecta()},
-sigue(){const g=disco.lee("mesa");if(!g)return pinta();sec=g.sec;P=g.P;H=g.H;H.fotos={};host=true;for(const p of P.pl){H.vis[p.id]=Date.now();p.h=""}if(H.fin)H.fin=Date.now()+(P.left||9000);ponReloj();gente[0].n||=P.pl.find(p=>p.id===yo)?.n||"";miCara();v="sala";conecta()},
+sigue(){const g=disco.lee("mesa");if(!g)return pinta();sec=g.sec;P=g.P;H=g.H;H.fotos={};host=true;for(const p of P.pl){H.vis[p.id]=Date.now();p.h=""}if(H.fin)H.fin=Date.now()+(P.left||9000);ponReloj();gente[0].n||=P.pl.find(p=>p.id===yo)?.n||"";miCara();v="sala";return conecta()},
 entra(){if(!nombre())return;v="sala";rato.pon("en",sec);habla();pinta()},
 selfie(){APP.selfie()},cierrafoto(){$("#encuadre").hidden=true;enc=null},guardafoto(){guardaFoto()},ajuswifi(){APP.ajustes()},
 async comparte(){const t="Entra a El Empanao: ";if(APP)return APP.comparte(t+enlace());try{if(navigator.share)await navigator.share({title:"El Empanao",text:"Entra a la partida",url:enlace()});else{await navigator.clipboard.writeText(enlace());aviso("Enlace copiado.")}}catch{}},
@@ -3511,13 +3523,28 @@ valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includ
 voto(i){S.voto=i;pinta()},acuso(i){S.ac=S.ac===i?"":i;pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
 endosa(i){Son.toca("chancla");quiero({da:{[i]:1}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("chancla");pinta()},nodoy(){S.da={};pinta()},reparto(){quiero({da:S.da})},
 sig(){quiero({sig:1})},revancha(){P.pl=P.pl.filter(p=>p.on);limpiaPartida();escena("sala");cambio()},
-salir(){net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
+/* Atrás: cierra lo que esté abierto encima, vuelve a la pantalla de antes o pregunta. Da false si ya no hay más atrás */
+atras(){const h=$("#salida");if(yendo)return true;if(!$("#encuadre").hidden)return A.cierrafoto(),true;if(!h.hidden)return A.quedo(),true;if(S.nota)return A.nota(),true;
+ if(v==="inicio")return false;if(v==="crear")return A.ve("inicio"),true;if(v==="ajustes"||v==="reglas")return A.ve(P?"sala":"inicio"),true;
+ if(v==="entrar"||!P||echado||!sec)return A.salir(),true;
+ if(S.chu===P.t){S.chu=false;pinta();return true}if(S.edita===P.t){S.edita=false;pinta();return true}
+ h.innerHTML=`<div class="caj">${salida()}</div>`;h.hidden=false;h.querySelector(".bt.ama").focus({preventScroll:true});return true},
+quedo(){$("#salida").hidden=true},alasala(){A.quedo();S.l=[];A.revancha()},
+/* Avisa a los demás varias veces, por si se pierde alguno, y se va */
+async cancela(){if(yendo)return;yendo=true;const h=$("#salida");h.innerHTML=`<div class="caj"><p class="c">Cerrando la cocina…</p></div>`;h.hidden=false;for(let i=0;i<20&&!net?.on();i++)await pausa(150);P.adios=1;for(let i=0;i<4;i++){P.k=Math.max(Date.now(),P.k+1);net?.di(P);await pausa(170)}A.salir()},
+async olvida(){await A.sigue();A.cancela()},
+async salirme(){if(yendo)return;yendo=true;for(let i=0;i<3&&sec;i++){kU=Math.max(Date.now(),kU+1);net?.di({id:yo,k:kU,adios:1});await pausa(140)}A.salir()},
+salir(){yendo=true;net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
 const altavoz=()=>{const b=$("#mudo");b.classList.toggle("no",Son.mudo);b.setAttribute("aria-label",Son.mudo?"Activar el sonido":"Quitar el sonido")};
 document.addEventListener("pointerdown",()=>Son.abre(),true);document.addEventListener("touchend",()=>Son.abre(),true);
-document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="hoja")A.nota();return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");if(!["nota","vota","doy","endosa"].includes(f))Son.toca("toca");A[f](...x)});
+document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="hoja")A.nota();if(e.target.id==="salida"&&!yendo)A.quedo();return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");if(!["nota","vota","doy","endosa","cancela"].includes(f))Son.toca("toca");A[f](...x)});
 addEventListener("resize",mide);Son.mudo=disco.lee("mudo",false);altavoz();miCara();
 {const h=location.hash.slice(1);if(/^[0-9a-f]{16}$/.test(h)){if(disco.lee("mesa")?.sec===h)A.sigue();else{sec=h;v=rato.lee("en")===h&&gente[0].n?"sala":"entrar";conecta()}}}
-mide();pinta();addEventListener("hashchange",()=>location.reload());
+mide();pinta();addEventListener("hashchange",()=>{if(location.hash.slice(1)!==hs)location.reload()});
+/* El botón de atrás del móvil: en la app lo manda Android; en el navegador se deja una entrada de más en el historial y se recoge al volver */
+window.atras=()=>A.atras();
+if(!APP){const arma=()=>{if(history.state!=="em"&&!yendo)history.pushState("em","",location.pathname+location.search+(hs?"#"+hs:""))};document.addEventListener("click",arma,true);
+ addEventListener("popstate",()=>{if(history.state==="em")return;if(A.atras())arma();else history.back()})}
 if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Fx,acierta,mismo,numero,LCOLE,LMON,estado,vale,cambio,pinta,yo,llama:(f)=>eval(f)};
 
 }

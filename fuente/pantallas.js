@@ -1,6 +1,6 @@
 /* ══ Este móvil: quién juega, lo que quiere hacer y lo que se ve ══ */
 let gente=disco.lee("gente",null);if(!Array.isArray(gente)||!gente[0]?.id)gente=[{id:azar(6),n:""}];gente=gente.slice(0,1);
-const yo=gente[0].id;let v="inicio",modo="cole",visto=0,echado=false,kU=0,relojFin=0;
+const yo=gente[0].id;let v="inicio",modo="cole",visto=0,echado=false,kU=0,relojFin=0,yendo=false;
 const FOTOS={},MIO=Object.assign({a:{},t:-1,foto:"",fh:""},rato.lee("mio",{}),{a:{},t:-1});
 const guardaMio=()=>rato.pon("mio",{foto:MIO.foto,fh:MIO.fh});
 const vivo=()=>v==="sala"&&P&&!echado,ponReloj=()=>{relojFin=P.left?Date.now()+P.left:0};
@@ -13,11 +13,14 @@ const nivel=p=>{const x=p/(P.x?.tope||15);return x<=0?0:x<.2?1:x<.45?2:x<.7?3:x<
 const filete=(id,n,c="")=>`<span class="fil n${n} ${c}"><img src="${ARTE["f"+n]}" alt="">${cara(id)}<i class="reb" style="--r:url(${ARTE["f"+n]})"></i></span>`;
 const abuela=(g,t,n="")=>`<div class="abu"><img src="${ARTE["ab_"+g]}" alt=""><p>${t.replace("{n}",n)}</p></div>`;
 const frase=k=>{const l=DICE[k];return l[(P?P.t+P.pl.length:0)%l.length]};
-function habla(){if(!sec||!gente[0].n)return;const pl=P?.pl.find(p=>p.id===yo),k=kU=Math.max(Date.now(),kU+1),pide=!host&&P?P.pl.filter(p=>p.h&&FOTOS[p.id]?.h!==p.h).map(p=>p.id):[];
+function habla(){if(!sec||yendo||!gente[0].n)return;const pl=P?.pl.find(p=>p.id===yo),k=kU=Math.max(Date.now(),kU+1),pide=!host&&P?P.pl.filter(p=>p.h&&FOTOS[p.id]?.h!==p.h).map(p=>p.id):[];
  const o={id:yo,n:gente[0].n,k,t:MIO.t,a:MIO.a,fh:MIO.fh,pide};host?recibe(o):net?.di(o);
  if(pl&&MIO.foto&&pl.h!==MIO.fh&&Date.now()-(MIO.env||0)>1800){MIO.env=Date.now();const f={id:yo,foto:MIO.foto,h:MIO.fh};host?recibe(f):net?.di(f)}}
 function oye(p){if(p.ft){const q=P?.pl.find(x=>x.id===p.ft);if(q&&q.h===p.h&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(p.d))ponFoto(p.ft,p.h,p.d);return}
  if(!Array.isArray(p.pl)||P&&p.k<=P.k)return;visto=Date.now();
+ if(p.adios||p.fuera?.includes(yo))$("#salida").hidden=true;
+ if(p.adios){if(P?.f==="notas"){net?.fin();net=null;sec="";return} /* las notas se pueden seguir leyendo */
+  echado="adios";P=p;net?.fin();net=null;rato.pon("en",null);return pinta()}
  if(p.fuera?.includes(yo)){echado=true;P=p;return pinta()}
  const nueva=!P||P.t!==p.t;P=p;ponReloj();pinta();if(nueva)habla()}
 function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);habla();pinta()}
@@ -27,7 +30,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){Son.F.fueg
 
 /* ── Piezas ── */
 const bt=(t,a,o="",c="")=>`<button class="bt ${c}" data-a="${a}" ${o}>${t}</button>`,txt=(t,a)=>`<button class="txt" data-a="${a}">${t}</button>`;
-const cab=(a,b="")=>`<header><h2>${a}</h2>${b?`<span>${b}</span>`:""}</header>`,pie=(...x)=>`<div class="end">${x.join("")}</div>`;
+const cab=(a,b="")=>`<header><button class="volver" data-a="atras" aria-label="Volver atrás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${a}</h2>${b?`<span>${b}</span>`:""}</header>`,pie=(...x)=>`<div class="end">${x.join("")}</div>`;
 const caj=(t,c="")=>`<div class="caj ${c}">${t}</div>`,largo=t=>t.length>85?"l":t.length>48?"m":"";
 const NIV={P:"Primaria",E:"ESO",B:"Bachiller"},PK={C:"Colegas",K:"Picante",B:"Cosas de bar",A:"Andalucía"};
 const etiq=q=>q.n?`${NIV[q.n]} · ${q.as}`:PK[q.pk]||"";
@@ -57,7 +60,7 @@ const sig=(t="Seguir",d=0)=>[pie(bt(t,"sig")),{d}];
 /* ── Pantallas: cada una devuelve [clase, fondo, trozos…]. Solo se cambia el trozo que es distinto ── */
 const V={
 inicio(){const g=disco.lee("mesa"),s=g&&Date.now()-g.k<216e5;return["cover","cocina",`<h1><span>El</span>Empanao</h1>`,`<div class="masc"><img src="${ARTE.empanao}" alt="Un filete empanado con cara de no enterarse de nada"></div>`,
- pie(s?bt("Seguir la partida","sigue","","ama"):"",`<div class="dos">${bt("Versión <b>Cole</b>","nueva:cole")}${bt("Versión <b>Montón</b>","nueva:monton","","azu")}</div>`,txt("Cómo se juega","ve:reglas"))]},
+ pie(s?bt("Seguir la partida","sigue","","ama"):"",`<div class="dos">${bt("Versión <b>Cole</b>","nueva:cole")}${bt("Versión <b>Montón</b>","nueva:monton","","azu")}</div>`,s?`<div class="dos">${txt("Cancelar la de antes","olvida")}${txt("Cómo se juega","ve:reglas")}</div>`:txt("Cómo se juega","ve:reglas"))]},
 crear(){const f=modo==="cole";return["","cocina",cab(f?"Versión Cole":"Versión Montón"),caj(`<p>${f?"Preguntas de primaria, ESO y bachiller. A la sartén va quien falla.":"Aquí no hay respuesta buena. A la sartén va quien no pone lo mismo que nadie."}</p>`),caj(nombreIn()+retrato()),
  APP?caj(sw("wifi","Jugar sin internet","Este móvil conecta a los demás por wifi. Tenéis que estar todos en la misma, o en la zona wifi de este móvil.")):"",pie(bt("Abrir la cocina","crea"),txt("Volver","ve:inicio"))]},
 entrar(){return["","cocina",cab(P?cole()?"Versión Cole":"Versión Montón":"El Empanao"),caj(`<p>${P?`En la cocina: ${lista(P.pl.map(p=>esc(p.n)))}.`:"Buscando la cocina…"}</p>`),caj(nombreIn()+retrato()),pie(bt("Entrar","entra"))]},
@@ -150,7 +153,11 @@ notas(){const l=[yo,...otros()].filter(i=>P.pl.some(p=>p.id===i)),li=Object.entr
   caj(`<h3>Con quién coincides más</h3><ul class="par">${l.map(i=>{const m=al.filter(x=>x.includes(i))[0],o=m&&(m[0]===i?m[1]:m[0]);return`<li><b>${N(i)}</b><span>${m&&m[2]?`con ${N(o)}, ${plural2(m[2],"vez","veces")}`:ALMA.poco[pj(i).c%3]}</span></li>`}).join("")}</ul>`)]),
  li.length?caj(`<h3>El pique: quién apostó contra quién</h3>${li.map(([i,b])=>`<div class="piq"><b>${N(i)}</b> <small>${b.ok?b.cer?"cerró y cobró la mitad":"cobró":"se la comió"}</small><ul>${b.l.map((x,k)=>renglon(x,b.es[k])).join("")}</ul></div>`).join("")}`):"",
  P.burr?.length?caj(`<h3>Lo que se ha dicho esta noche</h3>${P.burr.slice(-10).map(b=>`<div class="bur2"><p>«${esc(b.t)}»</p><small>${N(b.id)}, a «${esc(b.q)}»</small></div>`).join("")}`):"",
- host?pie(bt("Otra partida","revancha"),txt("Cerrar la cocina","salir")):pie(txt("Salir","salir"))]}};
+ host?pie(bt("Otra partida","revancha"),txt("Cerrar la cocina","cancela")):pie(txt("Salir","salirme"))]}};
 function boletin(i){const b=P.bol[i]||[],s=b.reduce((a,x)=>a+x[2],0),t=b.reduce((a,x)=>a+x[3],0),m=t?s/t*10:0,c=pj(i).c,x=(l,k)=>l[(k*7+c*3+P.t)%l.length],g=m<3?0:m<5?1:m<7?2:m<9?3:4;
  return`<div class="bol"><header>${cara(i)}<div><small>IES La Fritanga</small><h3>${N(i)}</h3></div><b class="med ${m<5?"sus":""}">${(m>=10?"10":m.toFixed(1).replace(".",","))}</b></header><table>${b.map(([a,n],k)=>`<tr><th>${a}</th><td class="${n<5?"sus":""}">${n}</td><td>${x(NOTA[n<3?0:n<5?1:n<7?2:n<9?3:4],k)}</td></tr>`).join("")}</table><p class="tut"><small>El tutor</small>${x(TUTOR[g],2).replaceAll("{n}",N(i))}</p></div>`}
-V.fuera=()=>["","cocina",cab("Fuera de la cocina"),caj(`<p>Te han sacado de la partida.</p>`),pie(bt("Volver al inicio","salir"))];
+V.fuera=()=>["","cocina",cab(echado==="adios"?"Cocina cerrada":"Fuera de la cocina"),caj(`<p>${echado==="adios"?`${esc(P.pl[0]?.n||"Quien la creó")} ha cancelado la partida.`:"Te han sacado de la partida."}</p>`),pie(bt("Volver al inicio","salir"))];
+
+/* Lo que se pregunta al volver atrás con una partida abierta */
+const salida=()=>{const juega=!["sala","notas"].includes(P.f);return host?`<h3>${juega?"¿Qué hacemos con la partida?":"¿Cancelas la partida?"}</h3><p>${juega?"Si volvéis a la sala, seguís todos dentro y se empieza de cero. Si la cancelas, se cierra para todos.":"Se cierra para todos."}</p>${juega?bt("Volver a la sala","alasala","","azu"):""}${bt("Cancelar la partida","cancela")}${bt(juega?"Seguir jugando":"Quedarme","quedo","","ama")}`
+ :`<h3>¿Te sales de la partida?</h3><p>${juega?"Los demás siguen sin ti. ":""}Si te arrepientes, vuelve a entrar con el mismo QR.</p>${bt("Salirme","salirme")}${bt(juega?"Seguir jugando":"Quedarme","quedo","","ama")}`};
