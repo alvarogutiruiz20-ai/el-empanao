@@ -4,7 +4,9 @@
 let P=null,H=null,net=null,sec="",host=false;
 const SERIE={tope:15,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,wifi:false};
 let O={...SERIE,...disco.lee("o",{})};
-const pj=id=>P?.pl.find(p=>p.id===id)||{n:"Alguien",id:"",c:0,pts:0},vivos=()=>P.pl.filter(p=>p.on),cole=()=>P?.modo==="cole";
+/* Los de los ejemplos de «Cómo se juega» */
+const EJ={ejl:{n:"Lola",c:2,pts:0},ejc:{n:"Curro",c:4,pts:0},ejr:{n:"Rocío",c:6,pts:0},ejm:{n:"Manu",c:1,pts:0}};
+const pj=id=>P?.pl.find(p=>p.id===id)||EJ[id]||{n:"Alguien",id:"",c:0,pts:0},vivos=()=>P.pl.filter(p=>p.on),cole=()=>P?.modo==="cole";
 const limpia=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),dado=n=>Math.random()*n|0;
 let eK=0,eT=0;
 function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}

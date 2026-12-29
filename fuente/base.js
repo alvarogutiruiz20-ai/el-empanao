@@ -4,6 +4,8 @@ const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),azar=n=>hex(
 const caja=s=>({lee(k,d){try{return JSON.parse(s().getItem("em_"+k))??d}catch{return d}},pon(k,v){try{v==null?s().removeItem("em_"+k):s().setItem("em_"+k,JSON.stringify(v))}catch{}}}),disco=caja(()=>localStorage),rato=caja(()=>sessionStorage);
 const mezcla=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},uno=a=>a[Math.random()*a.length|0];
 const lista=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" y "+l.at(-1);
+/* Las librerías van dentro de la página, pero no se leen hasta que hacen falta */
+let puestas=false;function librerias(){if(puestas)return;puestas=true;const e=document.createElement("script");e.textContent=document.getElementById("libs").textContent;document.head.append(e);document.getElementById("libs").remove()}
 /* Mensajes cifrados por dos servidores públicos a la vez. La clave va en el enlace, detrás de la almohadilla, y no sale de los móviles.
    En la app de Android, el móvil que crea la partida puede hacer de servidor por wifi, sin internet: los demás abren la página que sirve, en /w. */
 const APP=window.EmpanaoApp,LOCAL=!APP&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -17,8 +19,8 @@ async function red(sec,host,llega,listo){
  if(porWifi())return redWifi(sec,host,llega,listo);
  const te=new TextEncoder,h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(s+sec)));
  const sala="empanao/"+hex(await h("sala:")).slice(0,32),key=await crypto.subtle.importKey("raw",await h("clave:"),"AES-GCM",false,["encrypt","decrypt"]),oye=sala+(host?"/c":"/h"),dice=sala+(host?"/h":"/c");
- const cs=SERV.map(u=>{const c=mqtt.connect(u,{clientId:"em"+azar(9),reconnectPeriod:2500,connectTimeout:9000,keepalive:30,clean:true,queueQoSZero:false});
+ librerias();const cs=SERV.map(u=>{const c=mqtt.connect(u,{clientId:"em"+azar(9),reconnectPeriod:2500,connectTimeout:9000,keepalive:30,clean:true,queueQoSZero:false});
   c.on("connect",()=>{c.subscribe(oye,{qos:0});setTimeout(listo,150)});c.on("error",()=>{});
   c.on("message",async(_,d)=>{let o;try{d=new Uint8Array(d);o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12))))}catch{return}llega(o)});return c});
- return{on:()=>cs.some(c=>c.connected),fin(){cs.forEach(c=>c.end(true))},
+ return{on:()=>navigator.onLine!==false&&cs.some(c=>c.connected),corta(){cs.forEach(c=>c.stream?.destroy?.())},fin(){cs.forEach(c=>c.end(true))},
   async di(o){const iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,te.encode(JSON.stringify(o)))),m=new Uint8Array(12+e.length);m.set(iv);m.set(e,12);for(const c of cs)if(c.connected)c.publish(dice,m,{qos:0})}}}

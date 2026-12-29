@@ -1,20 +1,24 @@
 /* ══ Pintar, tocar y sonar ══ */
 /* Todo se mide en rem: 39 de ancho, y se encoge un poco en móviles bajitos. Con el teclado abierto no cambia. */
-let RM=10;function mide(){const w=Math.min(innerWidth,460),h=innerHeight,e=document.activeElement;Fx.mide();if(mide.w===w&&e&&/INPUT|TEXTAREA/.test(e.tagName))return;mide.w=w;RM=Math.max(7.6,Math.min(w/39,h/72));document.documentElement.style.fontSize=RM+"px"}
+let RM=10;function mide(){const w=Math.min(innerWidth>=600?innerWidth*.86:innerWidth,innerWidth>=600?700:460),h=innerHeight,e=document.activeElement;Fx.mide();if(mide.w===w&&e&&/INPUT|TEXTAREA/.test(e.tagName))return;mide.w=w;RM=Math.max(7.6,Math.min(w/39,h/72));document.documentElement.style.fontSize=RM+"px"}
 let trozos=[],clave="",ultT=0;
 function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.voto=S.ac="";S.da={};S.va=[];S.edita=false;S.chu=false;if(!P||P.f!=="sala")S.nota=false}
  const[c,fondo,...b]=(echado?V.fuera:V[v])(),a=$("#app"),nueva=k0!==clave,foco=document.activeElement?.id,quito=nueva&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"");
  efectos();a.className=c;pasaA(fondo);document.body.classList.toggle("mon",P?!cole():modo==="monton");
- if(nueva){if(quito)document.activeElement.blur();a.textContent="";trozos=[];clave=k0;scrollTo(0,0)}
+ if(nueva){if(quito)document.activeElement.blur();funde(a);trozos=[];clave=k0;scrollTo(0,0)}
  b.forEach((x,i)=>{const[h,o={}]=Array.isArray(x)?x:[x];if(trozos[i]===h)return;let d=a.children[i];if(!d){d=document.createElement("div");d.className="t "+(o.c||"");d.style.animationDelay=(o.d??i*.05)+"s";d.style.setProperty("--d",(o.d??i*.05)+"s");a.append(d)}else d.style.setProperty("--d","0s");
   const f=d.querySelector(".caras"),sx=f?.scrollLeft;d.innerHTML=h;trozos[i]=h;if(sx&&d.querySelector(".caras"))d.querySelector(".caras").scrollLeft=sx;
   for(const e of d.querySelectorAll("textarea,input[type=text]")){if(e.id==="nombre")e.value=gente[0].n;if(e.id==="resp"&&S.resp?.[0]===P.t)e.value=S.resp[1]}
   if(foco&&!nueva&&d.querySelector("#"+foco))$("#"+foco).focus()});
  while(a.children.length>b.length)a.lastChild.remove();trozos.length=b.length;estrena(nueva);
- const bo=vivo()&&P.bo[yo],bl=$("#lista");bl.hidden=!bo||["sala","lista","final","notas","cobro"].includes(P.f);
+ const bo=vivo()&&P.bo[yo],bl=$("#lista");bl.hidden=!bo||P.f==="pizarra"&&P.pz===yo||["sala","lista","final","notas","cobro"].includes(P.f);
  if(bo){const s=JSON.stringify([bo.es,bo.roto,bo.cer]),n=bo.es.filter(e=>e[0]>0).length;bl.querySelector("b").textContent=bo.roto?"×":`${n}/${bo.l.length}`;bl.classList.toggle("rota",!!bo.roto);if(pinta.bo&&pinta.bo!==s){bl.classList.remove("mira");void bl.offsetWidth;bl.classList.add("mira");if(n>(pinta.n||0))setTimeout(()=>Son.toca("tacha"),1700)}pinta.bo=s;pinta.n=n}
  const h=$("#hoja");h.hidden=!(S.nota&&bo);if(S.nota&&bo){const t=papel(bo)+(cerrable(bo)?P.f==="res"?bt(`Cerrar y cobrar ${bo.v>>1}`,"cerrar","","ama"):`<p class="c som">Podrás cerrarla cuando salga el resultado de la ronda.</p>`:"");if(h.dataset.h!==t){h.dataset.h=t;h.innerHTML=`<div>${t}</div>`}}}
 
+/* La pantalla de antes se queda un suspiro encima y se funde */
+let fant=null;function funde(a){fant?.remove();fant=null;const y=scrollY;if(calma||!clave||!a.children.length||a.querySelector(".cal")){a.textContent="";return}
+ const f=fant=document.createElement("div");f.className="fant "+a.className;f.setAttribute("aria-hidden","true");f.inert=true;f.style.top=-y+"px";f.append(...a.childNodes);for(const e of f.querySelectorAll("[id],[data-a],[data-id]")){e.removeAttribute("id");e.removeAttribute("data-a");e.removeAttribute("data-id")}
+ a.after(f);f.animate([{opacity:1},{opacity:0,transform:"scale(.985)"}],{duration:190,easing:"ease-out",fill:"forwards"}).onfinish=()=>{f.remove();if(fant===f)fant=null}}
 /* Lo que acaba de aparecer entra con gracia: el filete que cae en la encimera, quien ya ha pegado su respuesta… */
 let vistos=new Set();
 function estrena(nueva){const l=new Set();if(vivo()){if(P.f==="sala")for(const e of document.querySelectorAll(".crudos>div")){const k="s"+e.dataset.id;l.add(k);if(!vistos.has(k)){const r=nueva?l.size*90:0;mueve(e,[{transform:"translateY(-75vh) rotate(-40deg)"},{transform:"none",offset:.55,easing:"ease-out"},{transform:"scale(1.18,.72) translateY(1.4rem)",offset:.66},{transform:"translateY(-1.6rem) scale(.95,1.06)",offset:.82},{transform:"none"}],{duration:760,delay:r,fill:"backwards",easing:"ease-in"});setTimeout(()=>{Son.toca("plof");const b=e.getBoundingClientRect();Fx.harina(b.left+b.width/2,b.bottom-20,7)},r+430)}}
@@ -33,7 +37,7 @@ const centro=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top
 function vuelaPuntos(){const l=[...document.querySelectorAll(".plt>u")];l.forEach((u,i)=>luego(i*.16,()=>{const o=document.querySelector(".emp .fil,.caz .fil,.emp h3,.caj"),d=u.closest(".plt")?.querySelector(".plato");if(!o||!d)return;Fx.vuela(...centro(o),...centro(d),()=>{Son.toca("punto",i);mueve(d,[{transform:"scale(1.22,.86)"},{transform:"scale(.92,1.08)",offset:.5},{transform:"none"}],320)})}))}
 const esperaPlatos=()=>{const e=document.querySelector(".platos")?.parentNode;return e?parseFloat(e.style.animationDelay)||0:0};
 const FIRMA={P:"primaria",E:"eso",B:"bachiller",mC:"colegas",mK:"picante",mB:"bar",mA:"andalucía"},firma=q=>FIRMA[q.n||"m"+q.pk];
-function efectos(){const a=ya;if(!P||v!=="sala"&&!a){ya=null;return}ya={f:P.f,t:P.t,n:P.pl.length,on:P.pl.filter(p=>p.on).length,va:Object.values(P.va||{}).reduce((s,x)=>s+x,0),ok:P.pl.filter(p=>p.ok).length,av:pv().av?.length||0,r:P.r,rot:Object.values(P.bo).filter(b=>b.roto).length};if(!a||v!=="sala")return;
+function efectos(){const a=ya;if(!P||!dentro()||v!=="sala"&&!a){ya=null;return}ya={f:P.f,t:P.t,n:P.pl.length,on:P.pl.filter(p=>p.on).length,va:Object.values(P.va||{}).reduce((s,x)=>s+x,0),ok:P.pl.filter(p=>p.ok).length,av:pv().av?.length||0,r:P.r,rot:Object.values(P.bo).filter(b=>b.roto).length};if(!a||v!=="sala")return;
  if(P.pl.length>a.n)Son.toca("timbre");else if(P.pl.length<a.n||ya.on<a.on)Son.toca("puerta");else if(ya.on>a.on)Son.toca("vale");
  if(P.t===a.t){if(ya.ok>a.ok)Son.toca({preg:"posit",lista:"imán",vota:"pincha",apuesta:"moneda",directo:"moneda"}[P.f]||"toca");if(ya.va>a.va)Son.toca("vale");if(ya.av>a.av){Son.toca("susurro");vibra([80,60,80])}return}
  tm.forEach(clearTimeout);tm=[];Fx.limpia();const f=P.f;
@@ -65,10 +69,16 @@ function sintonia(){if(yendo||echado)return null;if(v==="inicio"||v==="crear"||!
 let tPaso=0,tClave="";setInterval(()=>{const k=P?P.t+P.f:v;if(k!==tClave){tClave=k;tPaso=Date.now()}const q=relojFin&&P?.dur?Math.max(0,relojFin-Date.now())/1000:99;
  Mus.pon(sintonia(),P?.f==="sarten"&&P.dur?.72+.36*Math.min(1,q/P.dur):["preg","directo","apuesta","pizarra","vota"].includes(P?.f)&&q<10?.62+q*.038:1)},60);
 const baja=()=>setTimeout(()=>{const l=[...document.querySelectorAll("#app>.t")].filter(e=>+getComputedStyle(e).opacity>.03&&e.offsetHeight),e=l.at(-1);if(e){const b=e.getBoundingClientRect();if(b.bottom>innerHeight-10)scrollBy({top:b.bottom-innerHeight+20,behavior:calma?"auto":"smooth"})}},120);
-let ultS=0;setInterval(()=>{const e=$("#reloj"),q=relojFin?Math.max(0,relojFin-Date.now()):0,s=Math.ceil(q/1000);
+let ultS=0,tReloj=Date.now(),tNada=0;
+/* Al perder o recuperar internet se tira la conexión vieja, que si no tarda casi un minuto en darse cuenta */
+addEventListener("offline",()=>net?.corta?.());addEventListener("online",()=>net?.corta?.());
+setInterval(()=>{const e=$("#reloj"),q=relojFin?Math.max(0,relojFin-Date.now()):0,s=Math.ceil(q/1000);
  if(e){const x=relojFin?String(s):"";if(e.textContent!==x)e.textContent=x;e.style.setProperty("--q",P.dur?q/(P.dur*1000):0);e.classList.toggle("ya",s<=5&&q>0)}document.body.classList.toggle("prisa",!!e&&s<=5&&q>0&&vivo()&&["preg","directo","pizarra"].includes(P.f)&&!pj(yo).ok);
  if(relojFin&&s!==ultS&&vivo()){if(P.f==="preg"&&s<=5&&s>0&&!pj(yo).ok)Son.toca("pita",5-s);else if(s<=5&&s>0&&["pizarra","sarten","directo"].includes(P.f))Son.toca("tic")}ultS=s;
- const p=!host&&P&&!echado&&v==="sala"&&Date.now()-visto>10000,t=!sec||v!=="sala"?"":net&&!net.on()?"Sin conexión. Buscando señal…":p?`Se ha perdido el móvil de ${P.pl[0]?.n||"quien lleva la partida"}. Que lo desbloquee y abra el juego.`:"";if($("#net").textContent!==t)$("#net").textContent=t;
+ const nada=net&&!net.on(),p=!host&&P&&!echado&&v==="sala"&&Date.now()-visto>8000;
+ /* Si quien lleva la partida se queda sin internet, el reloj se para: nadie pierde tiempo por eso */
+ if(host&&H?.fin&&nada&&P.f!=="sala"){H.fin+=Date.now()-tReloj;relojFin=H.fin}tReloj=Date.now();if(!nada)tNada=0;else tNada||=Date.now();
+ const t=!sec||v!=="sala"||yendo||echado?"":nada&&Date.now()-tNada>1500?host&&P.f!=="sala"?"Te has quedado sin internet. El reloj está parado hasta que vuelva.":"Sin conexión. Buscando señal…":!nada&&p?`${P.pl[0]?.n||"Quien lleva la partida"} se ha quedado sin conexión. En cuanto vuelva, seguimos.`:"";if($("#net").textContent!==t)$("#net").textContent=t;
  if(APP&&host&&P?.wifi&&P.f==="sala"&&v==="sala"&&ipV!==APP.ip())pinta()},200);
 
 /* ── La foto: se elige, se encuadra con el dedo y se encoge a 240x240 antes de salir del móvil ── */
@@ -89,14 +99,14 @@ document.addEventListener("submit",e=>{e.preventDefault();A.pega()});
 document.addEventListener("keydown",e=>{if(e.target.id==="resp"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();A.pega()}});
 const contesta=t=>{S.edita=false;S.chu=false;S.visto=P.t+":"+(pv().av?.length||0);S.resp=null;quiero({r:[t,azar(3)]})};
 const nombre=()=>{gente[0].n=limpia(gente[0].n,14);if(!gente[0].n){$("#nombre").focus();aviso("Pon tu nombre para entrar.");return false}disco.pon("gente",gente);rato.pon("gente",gente);return true};
-let hs="";async function conecta(){hs=sec;net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
+let hs="";async function conecta(){hs=sec;net?.fin();librerias();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
 const voz=i=>Son.toca("quien",pj(i).c);let tD=0,tR=0;
 const TONTO=[["¿Eh?","eh"],["¿Qué día es hoy?","eh"],["<i>Buaaah…</i>","bostezo"],["¿Ya hemos empezado?","eh"],["Huele a mí.","huele"],["<i>¡Brrrp!</i>","eructo"],["¿Alguien ha dicho pan?","eh"],["Ah, que era una pregunta.","eh"],["Se me ha ido.","bostezo"]];
 /* Con qué suena cada botón. Vacío: ya suena lo que pasa después */
-const DEDO={nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
+const DEDO={paso:"papel",nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 const A={
-ve(x){v=x;pinta();scrollTo(0,0)},nueva(m){modo=m;v="crear";pinta()},
+ve(x){if(x==="reglas")paso=0;v=x;pinta();scrollTo(0,0)},paso(d){const n=paso+ +d;if(n<0)return;if(n>=lecc().length)return A.atras();paso=n;pinta();scrollTo(0,0)},nueva(m){modo=m;v="crear";pinta()},
 op(k,x){O[k]=+x;disco.pon("o",O);if(host)ajustes();pinta()},ex(k){O[k]=!O[k];disco.pon("o",O);if(host)ajustes();pinta()},
 crea(){if(!nombre())return;sec=azar(8);host=true;mesaNueva(modo);ajustes();v="sala";rato.pon("en",sec);conecta()},
 sigue(){const g=disco.lee("mesa");if(!g)return pinta();sec=g.sec;P=g.P;H=g.H;H.fotos={};host=true;for(const p of P.pl){H.vis[p.id]=Date.now();p.h=""}if(H.fin)H.fin=Date.now()+(P.left||9000);ponReloj();gente[0].n||=P.pl.find(p=>p.id===yo)?.n||"";miCara();v="sala";return conecta()},
@@ -136,7 +146,7 @@ async salirme(){if(yendo)return;yendo=true;Mus.calla(.15);Son.toca("puerta");for
 salir(){yendo=true;net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
 const altavoz=()=>{const b=$("#mudo");b.classList.toggle("no",Son.mudo&&!Mus.vol)};
 document.addEventListener("pointerdown",()=>Son.abre(),true);document.addEventListener("touchend",()=>Son.abre(),true);
-document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.closest("#hoja"))A.nota();else if(e.target.closest("#salida,#encuadre")){if(e.target.id==="salida"&&!yendo)A.quedo()}else if(tocable()){Son.toca(P.f==="acaba"?"pela":"plato");A.sig()}return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");const y=x[0]==="1"||b.getAttribute("aria-checked")==="false",s=f in DEDO?DEDO[f]:"toca";if(s)Son.toca(s,y);A[f](...x)});
+document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.closest("#hoja"))A.nota();else if(e.target.closest("#salida,#encuadre")){if(e.target.id==="salida"&&!yendo)A.quedo()}else if(v==="reglas"){const d=e.clientX<innerWidth*.25?-1:1;if(d>0||paso){Son.toca("papel");A.paso(d)}}else if(tocable()){Son.toca(P.f==="acaba"?"pela":"plato");A.sig()}return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");const y=x[0]==="1"||b.getAttribute("aria-checked")==="false",s=f in DEDO?DEDO[f]:"toca";if(s)Son.toca(s,y);A[f](...x)});
 /* La cabecera y el botón de abajo siempre a mano: cuando hay más pantalla por arriba o por abajo se les pone fondo */
 function bordes(){const e=$("#app"),q=e.offsetTop+e.offsetHeight-innerHeight-scrollY;document.body.classList.toggle("bajado",scrollY>6);document.body.classList.toggle("queda",q>8)}
 addEventListener("scroll",bordes,{passive:true});addEventListener("resize",bordes);window.ResizeObserver&&new ResizeObserver(bordes).observe($("#app"));
@@ -151,4 +161,5 @@ mide();pinta();addEventListener("hashchange",()=>{if(location.hash.slice(1)!==hs
 window.atras=()=>A.atras();
 if(!APP){const arma=()=>{if(history.state!=="em"&&!yendo)history.pushState("em","",location.pathname+location.search+(hs?"#"+hs:""))};document.addEventListener("click",arma,true);
  addEventListener("popstate",()=>{if(history.state==="em")return;if(A.atras())arma();else history.back()})}
+setTimeout(()=>{librerias();telon("dentro","sarten","pizarra","fresa")},450);
 if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Mus,Fx,acierta,mismo,numero,LCOLE,LMON,estado,vale,cambio,pinta,yo,llama:(f)=>eval(f)};

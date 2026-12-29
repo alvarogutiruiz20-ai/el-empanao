@@ -21,8 +21,9 @@
 <div id="cartel" role="status" hidden></div>
 <div id="encuadre" hidden><h2>Tu cara</h2><canvas id="recorte" width="480" height="480"></canvas><p>Muévela con el dedo.</p><input type="range" id="zoom" min="1" max="4" step="0.02" value="1" aria-label="Acercar"><button class="bt" data-a="guardafoto">Esta vale</button><button class="txt" data-a="cierrafoto">Mejor otra</button></div>
 <div id="aviso" role="status" hidden></div><div id="net" role="status"></div>
-<script>%%MQTT%%</script>
-<script>%%QR%%</script>
+<!-- La conexión y el QR se cargan justo después de pintar la portada -->
+<script type="text/plain" id="libs">%%MQTT%%
+;%%QR%%</script>
 <script>
 {
 %%JS%%

@@ -25,6 +25,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
   - `cole.js` y `monton.js`: las preguntas, una por línea. `textos.js`: lo que dicen la abuela y el tutor.
   - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
   - `android/apk.sh`: monta la app de Android (hay que subir `VERSION` cada vez).
+  - `tutorial.js`: los pasos de «Cómo se juega» (textos y dibujos de ejemplo).
   - `pruebas/`: partidas simuladas con varios móviles.
 
 ## Cómo añadir preguntas
