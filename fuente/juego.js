@@ -13,7 +13,7 @@ function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.
  while(a.children.length>b.length)a.lastChild.remove();trozos.length=b.length;estrena(nueva);
  const bo=vivo()&&P.bo[yo],bl=$("#lista");bl.hidden=!bo||["sala","lista","final","notas","cobro"].includes(P.f);
  if(bo){const s=JSON.stringify([bo.es,bo.roto,bo.cer]),n=bo.es.filter(e=>e[0]>0).length;bl.querySelector("b").textContent=bo.roto?"×":`${n}/${bo.l.length}`;bl.classList.toggle("rota",!!bo.roto);if(pinta.bo&&pinta.bo!==s){bl.classList.remove("mira");void bl.offsetWidth;bl.classList.add("mira");if(n>(pinta.n||0))setTimeout(()=>Son.toca("tacha"),1700)}pinta.bo=s;pinta.n=n}
- const h=$("#hoja");h.hidden=!(S.nota&&bo);if(S.nota&&bo){const t=papel(bo)+(cerrable(bo)?P.f==="res"?bt(`Cerrar y cobrar ${bo.v>>1}`,"cerrar","","ama"):`<p class="c som">Podrás cerrarla cuando salga el resultado de la ronda.</p>`:"")+txt("Guardar","nota");if(h.dataset.h!==t){h.dataset.h=t;h.innerHTML=`<div>${t}</div>`}}}
+ const h=$("#hoja");h.hidden=!(S.nota&&bo);if(S.nota&&bo){const t=papel(bo)+(cerrable(bo)?P.f==="res"?bt(`Cerrar y cobrar ${bo.v>>1}`,"cerrar","","ama"):`<p class="c som">Podrás cerrarla cuando salga el resultado de la ronda.</p>`:"");if(h.dataset.h!==t){h.dataset.h=t;h.innerHTML=`<div>${t}</div>`}}}
 
 /* Lo que acaba de aparecer entra con gracia: el filete que cae en la encimera, quien ya ha pegado su respuesta… */
 let vistos=new Set();
@@ -90,7 +90,7 @@ document.addEventListener("keydown",e=>{if(e.target.id==="resp"&&e.key==="Enter"
 const contesta=t=>{S.edita=false;S.chu=false;S.visto=P.t+":"+(pv().av?.length||0);S.resp=null;quiero({r:[t,azar(3)]})};
 const nombre=()=>{gente[0].n=limpia(gente[0].n,14);if(!gente[0].n){$("#nombre").focus();aviso("Pon tu nombre para entrar.");return false}disco.pon("gente",gente);rato.pon("gente",gente);return true};
 let hs="";async function conecta(){hs=sec;net?.fin();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
-const voz=i=>Son.toca("quien",pj(i).c);let tD=0;
+const voz=i=>Son.toca("quien",pj(i).c);let tD=0,tR=0;
 const TONTO=[["¿Eh?","eh"],["¿Qué día es hoy?","eh"],["<i>Buaaah…</i>","bostezo"],["¿Ya hemos empezado?","eh"],["Huele a mí.","huele"],["<i>¡Brrrp!</i>","eructo"],["¿Alguien ha dicho pan?","eh"],["Ah, que era una pregunta.","eh"],["Se me ha ido.","bostezo"]];
 /* Con qué suena cada botón. Vacío: ya suena lo que pasa después */
 const DEDO={nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
@@ -118,9 +118,10 @@ pega(){const e=$("#resp"),t=limpia(e?.value,60);if(!t){e?.focus();return aviso("
 chuleta(){S.chu=P.t;Son.toca("susurro");pinta()},copia(i){voz(i);S.chu=false;quiero({ch:i})},
 directo(i=""){if(i)Son.toca("moneda");quiero({d:i})},apuesto(x){Son.toca("moneda");quiero({ap:+x})},
 valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includes(x)):[...S.va,...l];quiero({va:S.va})},
-voto(i){S.voto=i;Son.toca("pincha");pinta();mueve($(".opc [aria-pressed=true]"),[{transform:"translateX(1.2rem) rotate(1.5deg)"},{transform:"translateX(-.7rem)"},{transform:"none"}],240)},acuso(i){S.ac=S.ac===i?"":i;if(S.ac)Son.toca("huele");pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
-endosa(i){Son.toca("chancla");quiero({da:{[i]:1}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("punto",s);pinta()},nodoy(){S.da={};pinta()},reparto(){Son.toca("chancla");quiero({da:S.da})},
-sig(){quiero({sig:1})},revancha(){P.pl=P.pl.filter(p=>p.on);limpiaPartida();escena("sala");cambio()},
+voto(i){if(!P.ven){Son.toca("pincha");S.voto=i;return quiero({v:[i,""]})}S.voto=i;Son.toca("pincha");pinta();mueve($(".opc [aria-pressed=true]"),[{transform:"translateX(1.2rem) rotate(1.5deg)"},{transform:"translateX(-.7rem)"},{transform:"none"}],240)},acuso(i){S.ac=S.ac===i?"":i;if(S.ac)Son.toca("huele");pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
+endosa(i){Son.toca("chancla");quiero({da:{[i]:1}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("punto",s);if(s+1===P.da.n){const t=P.t;clearTimeout(tR);tR=setTimeout(()=>{if(P?.t===t&&Object.values(S.da).reduce((a,x)=>a+x,0)===P.da.n)A.reparto()},1300)}pinta()},nodoy(){clearTimeout(tR);S.da={};pinta()},reparto(){Son.toca("chancla");quiero({da:S.da})},
+/* Un toque antes de que salga todo no cuenta (si no, se quedaría guardado y saltaría después) */
+sig(){if(Date.now()-tPaso<(P.f==="sarten"?1:Math.max(1,S.sd||0))*1000)return;quiero({sig:1})},revancha(){P.pl=P.pl.filter(p=>p.on);limpiaPartida();escena("sala");cambio()},
 /* Atrás: cierra lo que esté abierto encima, vuelve a la pantalla de antes o pregunta. Da false si ya no hay más atrás */
 atras(){const h=$("#salida");if(yendo)return true;if(!$("#encuadre").hidden)return A.cierrafoto(),true;if(!h.hidden)return A.quedo(),true;if(S.nota)return A.nota(),true;
  if(v==="inicio")return false;if(v==="crear")return A.ve("inicio"),true;if(v==="ajustes"||v==="reglas")return A.ve(P?"sala":"inicio"),true;
@@ -135,10 +136,12 @@ async salirme(){if(yendo)return;yendo=true;Mus.calla(.15);Son.toca("puerta");for
 salir(){yendo=true;net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
 const altavoz=()=>{const b=$("#mudo");b.classList.toggle("no",Son.mudo&&!Mus.vol)};
 document.addEventListener("pointerdown",()=>Son.abre(),true);document.addEventListener("touchend",()=>Son.abre(),true);
-document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.id==="hoja")A.nota();if(e.target.id==="salida"&&!yendo)A.quedo();return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");const y=x[0]==="1"||b.getAttribute("aria-checked")==="false",s=f in DEDO?DEDO[f]:"toca";if(s)Son.toca(s,y);A[f](...x)});
+document.addEventListener("click",e=>{Son.abre();const b=e.target.closest("[data-a]");if(!b){if(e.target.closest("#hoja"))A.nota();else if(e.target.closest("#salida,#encuadre")){if(e.target.id==="salida"&&!yendo)A.quedo()}else if(tocable()){Son.toca(P.f==="acaba"?"pela":"plato");A.sig()}return}if(b.disabled||b.type==="submit"&&b.form)return;const[f,...x]=b.dataset.a.split(":");const y=x[0]==="1"||b.getAttribute("aria-checked")==="false",s=f in DEDO?DEDO[f]:"toca";if(s)Son.toca(s,y);A[f](...x)});
 /* La cabecera y el botón de abajo siempre a mano: cuando hay más pantalla por arriba o por abajo se les pone fondo */
 function bordes(){const e=$("#app"),q=e.offsetTop+e.offsetHeight-innerHeight-scrollY;document.body.classList.toggle("bajado",scrollY>6);document.body.classList.toggle("queda",q>8)}
 addEventListener("scroll",bordes,{passive:true});addEventListener("resize",bordes);window.ResizeObserver&&new ResizeObserver(bordes).observe($("#app"));
+/* En las pantallas de solo mirar se sigue tocando en cualquier sitio, cuando ya ha salido todo */
+const tocable=()=>vivo()&&$("#hoja").hidden&&(["res","regalo","acaba","final"].includes(P.f)||P.f==="cobro"&&!P.gana)&&Date.now()-tPaso>Math.max(1,S.sd||0)*1000;
 /* Tocar cualquier filete: se queja y suelta migas */
 document.addEventListener("click",e=>{const f=e.target.closest(".fil");if(!f||e.target.closest("button,label"))return;const[x,y]=centro(f);Son.toca("plof");Fx.golpe(x,y,8);mueve(f,[{scale:"1"},{scale:"1.14 .84"},{scale:".93 1.1"},{scale:"1"}],360)});
 addEventListener("resize",mide);Son.mudo=disco.lee("mudo",false);Mus.vol=disco.lee("mus",Son.mudo?0:2);altavoz();miCara();

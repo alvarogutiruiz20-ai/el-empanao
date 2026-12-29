@@ -10,7 +10,7 @@ mal:["Eso era filete de verdad, desgraciaos.","Habéis acusado a un inocente. To
 cuela:["¡Tres rondas con el chopped en la nevera y nadie lo ha olido!","Os la han metido doblada, con mortadela.","Y luego me decís que la que no ve soy yo."],
 rev:["Por copiones. Aquí hoy se salva el raro.","Donde va Vicente, va la gente. Y pringa."],
 roto:["Se te ha caído la compra al suelo.","Eso te pasa por apostar en vez de estudiar.","Ni para hacer la compra vales."],
-acaba:["¡A comer! Que nadie toque el papel de aluminio.","Se acabó. Ahora vamos a ver quién está más hecho."],
+acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Ahora vamos a ver quién está más hecho."],
 final:["Con ese rebozado no te reconoce ni tu madre.","Eso no es un filete, es un edredón.","Que alguien le ponga limón, a ver si espabila."]};
 /* Boletín: comentarios según la nota de cada asignatura (0-2, 3-4, 5-6, 7-8, 9-10) */
 const NOTA=[
