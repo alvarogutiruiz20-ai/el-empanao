@@ -30,16 +30,19 @@ function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(co
 /* ── ¿Es lo mismo? Sin tildes, sin artículos, con alguna falta de ortografía ── */
 const PAL="cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve treinta".split(" ");
 const DEC={treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,mil:1000};
-function norma(s){s=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(\d)\.(?=\d{3}\b)/g,"$1").replace(/[«»"'“”¿?¡!()…:;_]/g," ").replace(/[.,]+(?=\s|$)/g," ").replace(/\s+/g," ").trim();
+function norma(s){s=String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(\d)\.(?=\d{3}\b)/g,"$1").replace(/[«»"'“”‘’´`¿?¡!()…:;_*#%€&~^]|\p{Extended_Pictographic}|\u200d/gu," ").replace(/[.,]+(?=\s|$)/g," ").replace(/\s+/g," ").trim();
  let a;do{a=s;s=s.replace(/^(el|la|los|las|un|una|unos|unas|lo|en|de|del|al|a) (?=\S)/,"")}while(a!==s);return s}
 const ORD="cero primer segund tercer cuart quint sext septim octav noven decim".split(" ");
 function numero(s){s=norma(s).replace(/^menos /,"-");if(/bajo cero/.test(s))s="-"+s.replace("-","");if(/^(medio|mitad)$/.test(s))return .5;const od=ORD.findIndex((o,i)=>i&&s.startsWith(o));if(od>0)return od;const d=s.match(/-?\d+(?:[.,]\d+)?(?:\/\d+)?/);if(d){const[a,b]=d[0].replace(",",".").split("/");return b?a/b:+a}
- const n=s.startsWith("-")?-1:1,w=s.replace("-","").split(" ");let i=PAL.indexOf(w[0]);if(i>=0)return n*i;if(DEC[w[0]]){let v=DEC[w[0]];if(w[1]==="y"&&PAL.indexOf(w[2])>0)v+=PAL.indexOf(w[2]);return n*v}return NaN}
+ const n=s.startsWith("-")?-1:1;let v=0,m=0,hay=0;for(const w of s.replace("-","").split(" ")){const i=w==="un"?1:PAL.indexOf(w.replace(/un$/,"uno")),c=/^(dos|tres|cuatro|quin|seis|sete|nove)(?:cient[oa]s|ient[oa]s)$/.exec(w);
+  if(w==="y"&&hay)continue;if(w==="mil"){v+=(m||1)*1000;m=0}else if(w==="ciento"||w==="cien")m+=100;else if(c)m+=100*{dos:2,tres:3,cuatro:4,quin:5,seis:6,sete:7,nove:9}[c[1]];else if(w==="ochocientos"||w==="ochocientas")m+=800;else if(DEC[w])m+=DEC[w];else if(i>=0)m+=i;else break;hay=1}return hay?n*(v+m):NaN}
 function dista(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
-const plural=s=>s.replace(/(\w{3,}?)(es|s)\b/g,"$1"),ROM=/\b[ivx]+$/;
-function mismo(a,b,falta=true){a=norma(a);b=norma(b);if(!a||!b)return false;if(a===b||plural(a)===plural(b))return true;if(!falta||/\d/.test(a+b)||ROM.test(a)||ROM.test(b))return false;const l=Math.min(a.length,b.length);return dista(a,b)<=(l>=11?2:l>=5?1:0)}
+/* Da igual en singular que en plural (nube y nubes, flor y flores, luz y luces) y con o sin artículo por medio (ir a la boda, ir a las bodas) */
+const raiz=w=>{if(/\d/.test(w)||w.length<4&&!/[aeiou]s?$/.test(w))return w;const quita=(x,r)=>x.length>3&&r.test(x)?x.slice(0,-1):x;w=quita(w,/s$/);w=quita(w,/e$/);return quita(w,/s$/).replace(/c$/,"z")};
+const plural=s=>s.replace(/-/g," ").split(" ").filter((x,i,l)=>l.length<2||!/^(el|la|los|las|un|una|unos|unas)$/.test(x)).map(raiz).join(" "),ROM=/\b[ivx]+$/;
+function mismo(a,b,falta=true){a=norma(a);b=norma(b);if(!a||!b)return false;const x=plural(a),y=plural(b);if(a===b||x===y||x.length>3&&x.replace(/ /g,"")===y.replace(/ /g,""))return true;if(!falta||/\d/.test(a+b)||ROM.test(a)||ROM.test(b))return false;const l=Math.min(a.length,b.length);return dista(a,b)<=(l>=11?2:l>=5?1:0)||dista(x,y)<=(Math.min(x.length,y.length)>=6?1:0)}
 function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=numero(s);return q.r.some(r=>{const x=numero(r);return Math.abs(x-n)<1e-6})}
- const w=norma(s).split(" ");return q.r.some(r=>{if(mismo(r,s,q.as!=="Inglés"))return true;const t=norma(r);return t.length>3&&w.length<=6&&!w.includes("no")&&t.split(" ").every(x=>w.includes(x))})}
+ const n=norma(s).split(" "),w=plural(norma(s)).split(" ");return q.r.some(r=>{if(mismo(r,s,q.as!=="Inglés"))return true;const t=norma(r);return t.length>3&&n.length<=6&&!n.includes("no")&&plural(t).split(" ").every(x=>w.includes(x))})}
 
 /* ── La partida ── */
 function empieza(){ajustes();P.pl=P.pl.filter(p=>p.on);limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
@@ -63,8 +66,8 @@ function aPizarra(){const q=H.q;H.no=(H.ob||[]).filter(i=>i!==P.pz&&H.ap[i]==nul
 
 /* La nevera se abre: se juntan las respuestas iguales y se ve quién pringa */
 function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.resp[i]!=null||pj(i).on),R=i=>H.resp[i]||"";let g=[];
- if(P.pz||cole()){const b=ids.filter(i=>acierta(q,R(i))),m=mezcla(ids.filter(i=>!b.includes(i)));if(b.length)g.push({t:q.r[0],ids:b,ok:true});for(const i of m){const x=R(i)&&g.find(y=>!y.ok&&y.t&&mismo(y.t,R(i)));x?x.ids.push(i):g.push({t:R(i),ids:[i],ok:false})}P.sol=q.r[0];P.sa=m}
- else{const num=q.ti==="num";for(const i of ids){const t=R(i),x=t&&g.find(y=>y.t&&(q.ti==="gente"?y.t===t:num?numero(y.t)===numero(t):mismo(y.t,t)));x?x.ids.push(i):g.push({t,ids:[i]})}
+ if(P.pz||cole()){const b=ids.filter(i=>acierta(q,R(i))),m=mezcla(ids.filter(i=>!b.includes(i)));if(b.length)g.push({t:q.r[0],ids:b,ok:true});for(const i of m){const x=R(i)&&g.find(y=>!y.ok&&y.t&&y.ids.some(j=>q.ti==="num"&&!isNaN(numero(R(i)))?numero(R(j))===numero(R(i)):mismo(R(j),R(i))));x?x.ids.push(i):g.push({t:R(i),ids:[i],ok:false})}P.sol=q.r[0];P.sa=m}
+ else{const num=q.ti==="num";for(const i of ids){const t=R(i),x=t&&g.find(y=>y.t&&(q.ti==="gente"?y.t===t:num&&!isNaN(numero(t))?numero(y.t)===numero(t):y.ids.some(j=>!(num&&!isNaN(numero(R(j))))&&mismo(R(j),t))));x?x.ids.push(i):g.push({t,ids:[i]})}
   if(P.rev){const mx=Math.max(...g.filter(y=>y.t).map(y=>y.ids.length),0);g.forEach(y=>y.ok=!(mx>1&&y.t&&y.ids.length===mx))}
   else if(num){const v=g.map(y=>numero(y.t)),s=ids.map(i=>numero(R(i))).filter(x=>!isNaN(x)).sort((a,b)=>a-b),md=s.length?(s[s.length-1>>1]+s[s.length>>1])/2:0,ds=v.map(x=>isNaN(x)?1/0:Math.abs(x-md)),mx=Math.max(...ds);g.forEach((y,k)=>y.ok=ds[k]<mx||mx===0)}
   else g.forEach(y=>y.ok=!!y.t&&y.ids.length>1);
