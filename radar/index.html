@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#04120d">
+<title>Pum Bros · Prueba del radar</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#04120d;color:#d9f7e6;font:17px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+body{max-width:520px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.15;margin-bottom:6px}h2{font-size:20px;margin:22px 0 8px}
+p{margin:8px 0;color:#a9cdbb}b{color:#fff}
+button{font:inherit;font-weight:700;color:#04120d;background:#46f0a0;border:0;border-radius:14px;padding:15px 16px;width:100%;min-height:54px;margin-top:10px}
+button:active{transform:scale(.98)}button:disabled{opacity:.45}
+button.b{background:#ff7a3d}button.g{background:#143528;color:#d9f7e6}
+.sitios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.sitios button{margin:0;padding:12px 8px;font-size:16px}
+.sitios button.ok{background:#1f7a52;color:#fff}
+canvas{width:100%;aspect-ratio:1;display:block;margin:12px auto 0;max-width:340px}
+#estado{font-size:24px;font-weight:800;text-align:center;min-height:36px;color:#fff}
+#barras{display:flex;gap:6px;height:96px;align-items:flex-end;margin-top:10px}
+#barras div{flex:1;background:#143528;border-radius:6px 6px 0 0;height:100%;position:relative}
+#barras i{position:absolute;bottom:0;left:0;right:0;background:#46f0a0;border-radius:6px 6px 0 0;height:0}
+#eje{display:flex;gap:6px;font-size:13px;color:#a9cdbb}#eje span{flex:1;text-align:center}
+.aviso{background:#3a1d10;color:#ffd9c7;border-radius:12px;padding:12px 14px;margin-top:12px}
+textarea{width:100%;height:150px;background:#0a2119;color:#d9f7e6;border:1px solid #1f5a42;border-radius:12px;padding:10px;font:14px/1.4 ui-monospace,monospace;margin-top:10px}
+#latido{width:180px;height:180px;border-radius:50%;margin:22px auto;background:#ff7a3d;display:grid;place-items:center;color:#1c0800;font-weight:800;font-size:21px;text-align:center}
+</style></head><body>
+
+<section id="inicio">
+<h1>Prueba del radar</h1>
+<p>Hacen falta dos móviles. Uno hace de bomba y suelta pitidos tan agudos que casi nadie los oye. El otro los busca con el micro.</p>
+<button class="b" id="soyBomba">Este móvil es la bomba</button>
+<button id="soyBusca">Este móvil busca</button>
+<p>No se graba ni se manda nada: el sonido se mira aquí mismo y se olvida.</p>
+</section>
+
+<section id="bomba" hidden>
+<h1>Soy la bomba</h1>
+<div class="aviso">Sube el <b>volumen multimedia al máximo</b>, no bloquees la pantalla y no te pegues el móvil a la oreja. Si hay perro o gato cerca, igual lo oye.</div>
+<div id="latido">Pitando</div>
+<p id="infoBomba"></p>
+<button class="g" id="audible">Comprobar que suena (pitido normal)</button>
+<button class="g" id="parar">Parar</button>
+</section>
+
+<section id="busca" hidden>
+<h1>Buscando la bomba</h1>
+<canvas id="radar" width="680" height="680"></canvas>
+<div id="estado">Escuchando…</div>
+<div id="barras"></div><div id="eje"></div>
+<p style="text-align:center;font-size:14px">Cada barra es un pitido distinto, de menos a más agudo (kHz).</p>
+<h2>Ahora mide en estos sitios</h2>
+<p>Pon la bomba donde dice, quédate quieto y toca. Tarda 6 segundos. Haz los que puedas.</p>
+<div class="sitios" id="sitios"></div>
+<h2>¿Alguien ha oído los pitidos?</h2>
+<div class="sitios" id="oido"><button class="g">No, nadie</button><button class="g">Sí, un poco</button><button class="g">Sí, molestan</button><button class="g">No lo sé</button></div>
+<h2>Resultado</h2>
+<p>Cuando acabes, cópialo y pégaselo a Claude.</p>
+<textarea id="res" readonly></textarea>
+<button id="copiar">Copiar resultado</button>
+</section>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const FREC=[17000,17500,18000,18500,19000,19500,20000];
+const TONO=.15, HUECO=.06, CICLO=1.8;           // 7 pitidos y un silencio
+const UMBRAL=17;                                 // dB por encima del ruido para darlo por oído
+const SITIOS=["Sin bomba (parada)","Pegados, a 1 metro","A 3 metros","A 6 metros","Dentro de un cajón","Debajo de un cojín","Dentro de una caja","En otra habitación"];
+let ctx,vela;
+const AC=window.AudioContext||window.webkitAudioContext;
+const sesion=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+async function despierto(){try{vela=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ctx){ctx.resume();despierto()}});
+function ver(id){for(const s of ["inicio","bomba","busca"])$(s).hidden=s!==id;scrollTo(0,0)}
+
+/* ---------- bomba ---------- */
+function pista(sr){
+  const n=Math.round(CICLO*sr),d=new Float32Array(n),r=Math.round(.02*sr),m=Math.round(TONO*sr);
+  FREC.forEach((f,k)=>{ if(f>sr*.46)return; const a=Math.round(k*(TONO+HUECO)*sr);
+    for(let i=0;i<m;i++){const e=Math.min(1,i/r,(m-1-i)/r);d[a+i]=.92*Math.sin(2*Math.PI*f*i/sr)*(.5-.5*Math.cos(Math.PI*e))}});
+  return d;
+}
+window.__pista=pista;
+let fuente;
+$("soyBomba").onclick=async()=>{
+  sesion("playback"); ctx=new AC(); await ctx.resume();
+  const d=pista(ctx.sampleRate),b=ctx.createBuffer(1,d.length,ctx.sampleRate);b.getChannelData(0).set(d);
+  fuente=ctx.createBufferSource();fuente.buffer=b;fuente.loop=true;fuente.connect(ctx.destination);fuente.start();
+  ver("bomba");despierto();$("parar").textContent="Parar";$("latido").textContent="Pitando";
+  $("infoBomba").textContent="Sonido a "+ctx.sampleRate+" Hz.";
+  $("latido").animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:CICLO*1000,iterations:1/0});
+};
+$("audible").onclick=()=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=1200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.02);g.gain.linearRampToValueAtTime(0,t+.5);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.5)};
+$("parar").onclick=()=>{ if(ctx.state==="running"){ctx.suspend();$("parar").textContent="Seguir pitando";$("latido").textContent="Parada"}else{ctx.resume();$("parar").textContent="Parar";$("latido").textContent="Pitando"} };
+
+/* ---------- buscador ---------- */
+let an,buf,hist=[],medidas={},oido="sin contestar",ajustes={},nivel=0,midiendo=null;
+for(const f of FREC){const d=document.createElement("div");d.innerHTML="<i></i>";$("barras").append(d);const s=document.createElement("span");s.textContent=(f/1000).toString().replace(".",",");$("eje").append(s)}
+const med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};
+function medir(){                                  // dB sobre el ruido de al lado, por pitido
+  an.getFloatFrequencyData(buf);
+  const w=ctx.sampleRate/an.fftSize;
+  return FREC.map(f=>{const c=f/w; if(c+30>=buf.length)return 0;
+    let s=-200;for(let i=Math.floor(c-1);i<=Math.ceil(c+1);i++)s=Math.max(s,buf[i]);
+    const r=[];for(let i=8;i<26;i++){r.push(buf[Math.round(c-i)],buf[Math.round(c+i)])}
+    const v=s-med(r);return isFinite(v)?Math.max(0,v):0});
+}
+$("soyBusca").onclick=async()=>{
+  $("soyBusca").disabled=true;
+  try{
+    sesion("play-and-record"); ctx=new AC(); ctx.resume();
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+    await ctx.resume();
+    const p=st.getAudioTracks()[0]; ajustes=p.getSettings?p.getSettings():{};
+    p.onended=()=>{$("estado").textContent="El micro se ha cortado. Recarga la página."};
+    an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.frequencyBinCount);
+    const mudo=ctx.createGain();mudo.gain.value=0;
+    ctx.createMediaStreamSource(st).connect(an);an.connect(mudo).connect(ctx.destination);
+    ver("busca");despierto();setInterval(tic,40);requestAnimationFrame(pintar);resultado();
+  }catch(e){
+    $("soyBusca").disabled=false;
+    alerta(e.name==="NotAllowedError"?"Tienes que dejarle usar el micro. Recarga la página y dale a Permitir.":"No he podido abrir el micro ("+(e.name||e)+").");
+  }
+};
+function alerta(t){let a=$("al");if(!a){a=document.createElement("div");a.id="al";a.className="aviso";$("inicio").append(a)}a.textContent=t}
+const maximos=ms=>{const t=performance.now()-ms,o=FREC.map(()=>0);for(const h of hist)if(h.t>=t)h.v.forEach((x,i)=>{if(x>o[i])o[i]=x});return o};
+function tic(){
+  if(ctx.state!=="running")return;
+  const v=medir(),t=performance.now();hist.push({t,v});while(hist.length&&hist[0].t<t-7000)hist.shift();
+  const m=maximos(2200);[...$("barras").children].forEach((d,i)=>{const e=d.firstChild;e.style.height=Math.min(100,m[i]/60*100)+"%";e.style.background=m[i]>=UMBRAL?"#46f0a0":"#2c5c48"});
+  const oidas=m.filter(x=>x>=UMBRAL).length,mejor=Math.max(...m);
+  const bien=oidas>=2; nivel+=((bien?Math.min(1,(mejor-UMBRAL+4)/42):0)-nivel)*.12;
+  if(!midiendo)$("estado").textContent=!bien?"Nada por aquí":nivel>.72?"¡QUEMA!":nivel>.45?"Caliente":nivel>.22?"Templado":"Frío, pero la oigo";
+}
+const cv=$("radar"),g=cv.getContext("2d");
+function pintar(t){
+  const R=340,a=(t/2400*Math.PI*2)%(Math.PI*2);g.clearRect(0,0,680,680);g.save();g.translate(R,R);
+  g.fillStyle="#06231a";g.beginPath();g.arc(0,0,R-6,0,7);g.fill();g.strokeStyle="#1f7a52";g.lineWidth=3;
+  for(const k of [.25,.5,.75,1]){g.beginPath();g.arc(0,0,(R-8)*k,0,7);g.stroke()}
+  g.beginPath();g.moveTo(-R+8,0);g.lineTo(R-8,0);g.moveTo(0,-R+8);g.lineTo(0,R-8);g.stroke();
+  for(let i=0;i<28;i++){g.fillStyle="rgba(70,240,160,"+(.32*(1-i/28))+")";g.beginPath();g.moveTo(0,0);g.arc(0,0,R-8,a-(i+1)*.035,a-i*.035);g.fill()}
+  if(nivel>.03){const r=(R-40)*(1-nivel),p=.5+.5*Math.sin(t/(420-300*nivel));g.fillStyle="rgba(255,122,61,"+(.45+.55*p)+")";g.beginPath();g.arc(0,-r,16+22*nivel+6*p,0,7);g.fill()}
+  g.restore();requestAnimationFrame(pintar);
+}
+SITIOS.forEach(s=>{const b=document.createElement("button");b.className="g";b.textContent=s;b.onclick=()=>{
+  if(midiendo)return;midiendo=s;[...$("sitios").children].forEach(x=>x.disabled=true);let q=6;hist=[];
+  const c=setInterval(()=>{$("estado").textContent="Midiendo, quieto… "+q},200),r=setInterval(()=>q--,1000);
+  setTimeout(()=>{clearInterval(c);clearInterval(r);
+    const cicl=[0,2000,4000].map(k=>{const t0=performance.now()-6000+k,o=FREC.map(()=>0);for(const h of hist)if(h.t>=t0&&h.t<t0+2000)h.v.forEach((x,i)=>{if(x>o[i])o[i]=x});return o});
+    medidas[s]=FREC.map((_,i)=>med(cicl.map(x=>x[i])));                // mediana de 3 pasadas
+    midiendo=null;[...$("sitios").children].forEach(x=>x.disabled=false);b.classList.add("ok");
+    b.textContent=s+(medidas[s].filter(x=>x>=UMBRAL).length>=2?" ✓ se oye":" · nada");resultado()},6050)};$("sitios").append(b)});
+[...$("oido").children].forEach(b=>b.onclick=()=>{oido=b.textContent;[...$("oido").children].forEach(x=>x.classList.toggle("ok",x===b));resultado()});
+function movil(){const u=navigator.userAgent;const i=u.match(/iPhone OS ([\d_]+)/),a=u.match(/Android ([\d.]+);? ?([^;)]*)/);return i?"iPhone, iOS "+i[1].replace(/_/g,"."):a?"Android "+a[1]+" "+a[2]:u.slice(0,90)}
+function resultado(){
+  const s=k=>k in ajustes?ajustes[k]:"?";
+  $("res").value="PUM BROS, PRUEBA DEL RADAR (1)\nBusca: "+movil()+"\nMicro: "+(ctx?ctx.sampleRate:"?")+" Hz, eco "+s("echoCancellation")+", ruido "+s("noiseSuppression")+", ganancia "+s("autoGainControl")+
+  "\n¿Se oyen?: "+oido+"\nkHz: "+FREC.map(f=>f/1000).join(" ")+"\n"+SITIOS.filter(x=>medidas[x]).map(x=>x+": "+medidas[x].map(v=>Math.round(v)).join(" ")).join("\n");
+}
+$("copiar").onclick=async()=>{const t=$("res");try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();t.setSelectionRange(0,9999);document.execCommand("copy")}$("copiar").textContent="Copiado ✓";setTimeout(()=>$("copiar").textContent="Copiar resultado",1800)};
+</script></body></html>
