@@ -105,6 +105,8 @@ input[type=range]{width:100%;height:58px;appearance:none;-webkit-appearance:none
 @media(max-height:700px){.v-busca:not(.soybomba) .ojo{width:min(100%,42vh)}.agujas{height:92px}.compra{padding:10px 14px}.pan.qr{padding:14px 18px;grid-template-columns:38% 1fr}}
 .co.cl{color:#17140a;text-shadow:none}
 @media(max-height:640px){.v-busca:not(.soybomba) .ojo{width:min(100%,37vh)}.pistas p{font-size:20px;padding:8px 0}.pan.pistas{padding:12px 18px}.soplo{height:36vh}.v-desac .bt.pel{min-height:54px}.v-desac .pan.cen{padding:9px 18px}}
+.fila span{font-weight:700;font-size:19px;margin:0}.fila>small{display:block;font-size:16px;line-height:1.28;color:#d3ceb6;margin:2px 0 9px;text-wrap:pretty}.fila+.fila{border-top:1px solid #ffffff14;padding-top:12px}
+.ops.lp{display:grid;gap:7px}.ops.lp button{text-align:left;padding:8px 13px}.lp b{display:block;font-size:18px}.lp small{font-weight:500;font-size:16px;color:#d3ceb6}.lp .on small{color:#2b2308}
 
 </style></head><body>
 <div id="fondo" aria-hidden="true"></div><div id="luzr" aria-hidden="true"></div>
@@ -2705,8 +2707,35 @@ const SI=[[1,"Sí"],[0,"No"]],AJ=[
  ["Trampas",[["tramp","Un saboteador",SI],["apagon","Apagón de radar",SI],["pita","Que le pite el móvil a otro",SI],["tini","Trampas para empezar",[[0,"0"],[1,"1"],[2,"2"]]],["tmax","Máximo de trampas",[[2,"2"],[3,"3"],[4,"4"]]],["tcada","Ganan otra cada",[[2,"2 compras"],[3,"3 compras"],[4,"4 compras"]]]]],
  ["Desactivar",[["pruebas","Pruebas por bomba",[[0,"Una por persona"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]]],["dif","Tiempo de las pruebas",[[1.5,"De sobra"],[1,"Normal"],[.75,"Justito"]]],["ins","Instrucciones",[["trozo","Un trozo cada uno"],["todas","Enteras a todos"]]]]],
  ["Pepe y Toni",[["ritmo","Cuánto hablan",[[0,"Callados"],[1,"Normal"],[2,"Insoportables"]]],["quien","Quién habla",[["dos","Los dos"],["pepe","Solo Pepe"],["toni","Solo Toni"]]],["tacos","Con tacos",SI],["vib","Vibración (solo Android)",SI]]]];
-const PLAN={rapida:["Rápida","4 min y una prueba por bomba"],normal:["Normal","8 min y todo equilibrado"],saco:["A saco","Radar corto, trampas y cero piedad"]};
-const ajustes=()=>`<section class="pan aj"><h2>Ajustes</h2><div class="planes">${Object.entries(PLAN).map(([k,[n,d]])=>`<button data-a="plan" data-v="${k}" class="${plan===k?"on":""}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>${AJ.map(([t,l])=>`<details ${abiertos.has(t)?"open":""} data-de="${t}"><summary>${t}</summary>${l.map(([k,n,o])=>`<div class="fila"><span>${n}</span><div class="ops">${o.map(([v,x])=>`<button data-a="aj" data-k="${k}" data-v='${JSON.stringify(v)}' class="${CFG[k]===v?"on":""}">${x}</button>`).join("")}</div></div>`).join("")}${t==="Desactivar"?`<div class="fila alto"><span>Qué pruebas salen</span><div class="ops">${TODAS.map(k=>`<button data-a="prueba" data-v="${k}" class="${CFG.quePr.includes(k)?"on":""}">${PRUEBAS[k].n}</button>`).join("")}</div></div>`:""}</details>`).join("")}</section>`;
+const DES={
+ bombas:"Cuántos móviles se esconden. Si lo dejas solo: 1 hasta cuatro personas, 2 hasta siete y 3 si sois más.",
+ esconde:"Lo que tienen para dejar las bombas en su sitio. Si acaban antes, se empieza antes.",
+ busca:"Lo que falta para que explote. Pagar ruidos y fallar pruebas le quita segundos.",
+ cambio:"Al darle a otra ronda se reparte de nuevo quién esconde y quién busca.",
+ radar:"La bomba pita tan agudo que no se oye, y tu micro mide si está cerca o lejos.",
+ cada:"Cuanto más seguido, antes ves si te acercas.",
+ alcance:"Desde cuánto de lejos se nota la bomba. Corto es más difícil.",
+ ruidos:"Los que buscan gastan segundos para que la bomba suene. Al principio suena flojo y al final fuerte.",
+ precio:"Normal cuesta 10 s al empezar y sube hasta 45 s. Barato es la mitad.",
+ piii:"Un pitido a todo volumen que cuesta 60 s en precio normal.",
+ pitidos:"En los últimos 30 segundos la bomba hace tictac y se puede encontrar de oído.",
+ tramp:"Uno de los que esconden se queda su móvil para fastidiar. Sale solo si sois cuatro o más.",
+ apagon:"Deja a uno sin radar durante 25 segundos.",
+ pita:"El móvil de uno que busca pita 15 segundos para despistar. Solo se le avisa a él.",
+ tini:"Las que tiene el saboteador nada más empezar.",
+ tmax:"Las que puede llegar a tener en toda la partida.",
+ tcada:"Cada vez que los que buscan compran estos ruidos, el saboteador gana una trampa.",
+ pruebas:"Las que hay que pasar para apagar cada bomba. Una por persona son 4 como mucho.",
+ dif:"Los segundos que hay para cada prueba.",
+ ins:"Con un trozo cada uno tenéis que hablar entre vosotros. Enteras es más fácil.",
+ quePr:"Quita las que no os gusten. El patrón cambia cada vez.",
+ ritmo:"Cada cuánto sueltan una frase Pepe y Toni.",
+ quien:"Las voces salen solo en los móviles de los que buscan, de uno en uno.",
+ tacos:"En No, se quitan las frases con palabrotas.",
+ vib:"Vibra más seguido cuanto más cerca estás, y también al fallar y al explotar."};
+const DPR={cables:"Cortarlos en orden",codigo:"Meter cuatro cifras",simon:"Repetir las luces con los colores cambiados",sinto:"Clavar la frecuencia",mecha:"Cortar en la marca justa",soplar:"Soplar al micro sin pasarse",pulso:"Llevar el dedo sin tocar las paredes",chispa:"Pasarla de móvil en móvil",todos:"Soltar el botón a la vez"};
+const PLAN={rapida:["Rápida","4 minutos para buscar y una sola prueba por bomba"],normal:["Normal","8 minutos para buscar y una prueba por persona"],saco:["A saco","6 minutos, menos radar, ruidos caros, más trampas y no se callan"]};
+const ajustes=()=>`<section class="pan aj"><h2>Ajustes</h2><div class="planes">${Object.entries(PLAN).map(([k,[n,d]])=>`<button data-a="plan" data-v="${k}" class="${plan===k?"on":""}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>${AJ.map(([t,l])=>`<details ${abiertos.has(t)?"open":""} data-de="${t}"><summary>${t}</summary>${l.map(([k,n,o])=>`<div class="fila"><span>${n}</span><small>${DES[k]}</small><div class="ops">${o.map(([v,x])=>`<button data-a="aj" data-k="${k}" data-v='${JSON.stringify(v)}' class="${CFG[k]===v?"on":""}">${x}</button>`).join("")}</div></div>`).join("")}${t==="Desactivar"?`<div class="fila alto"><span>Qué pruebas salen</span><small>${DES.quePr}</small><div class="ops lp">${TODAS.map(k=>`<button data-a="prueba" data-v="${k}" class="${CFG.quePr.includes(k)?"on":""}" aria-pressed="${CFG.quePr.includes(k)}"><b>${PRUEBAS[k].n}</b><small>${DPR[k]}</small></button>`).join("")}</div></div>`:""}</details>`).join("")}</section>`;
 const abiertos=new Set;
 /* ── Pantallas por bloques: solo se vuelve a pintar lo que cambia ── */
 const placaT=(t,s="")=>`<header class="placa"><h2>${t}</h2>${s?`<p>${s}</p>`:""}</header>`;
