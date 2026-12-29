@@ -2747,10 +2747,12 @@ function reparte(ins,ids,trozo){const o=Object.fromEntries(ids.map(i=>[i,[]]));i
 /* ══ Las reglas. Solo corren en el móvil que crea la partida; los demás mandan lo que tocan y reciben el estado entero ══ */
 const TODAS=Object.keys(PRUEBAS);
 const NORMAL={bombas:0,esconde:120,busca:480,cambio:1,radar:1,cada:5,alcance:1,ruidos:1,volr:.45,precio:1,piii:1,turbo:1,luz:1,preg:1,escudo:1,pitidos:0,tramp:1,apagon:1,pita:1,reves:1,humo:1,tini:1,tmax:4,tcada:3,quePr:TODAS,pruebas:0,dif:1,ins:"trozo",ritmo:1,quien:"dos",tacos:1,mus:1,vib:1};
-const PLANES={rapida:{...NORMAL,esconde:60,busca:240,pruebas:1,tcada:2},normal:NORMAL,saco:{...NORMAL,esconde:120,busca:360,alcance:.3,precio:1.5,tini:2,tcada:2,dif:.75,ritmo:2,pitidos:1}};
+const PLANES={rapida:{...NORMAL,esconde:60,busca:240,pruebas:1,tcada:2},normal:NORMAL,saco:{...NORMAL,esconde:120,busca:360,alcance:.3,precio:1.5,tini:2,tcada:2,dif:.75,ritmo:2,pitidos:30}};
 let P=null,host=false,dif=0;const ahora=()=>Date.now()-dif;                    // hora del móvil que lleva la partida
 const pj=id=>P?.pl.find(p=>p.id===id)||{n:"?",c:0},buscan=(on=true)=>P.pl.filter(p=>p.rol==="busca"&&(!on||p.on)),quedaS=()=>P.par!=null?P.par/1000:Math.max(0,(P.fin-ahora())/1000);
 const PRECIO=[10,20,30,45],VOL=[.25,.5,.75,.9],tramo=()=>pinza(Math.floor((1-quedaS()/P.cfg.busca)*4),0,3),FIJO={piii:60,turbo:20,luz:25,preg:20,escudo:15},precio=t=>Math.round((FIJO[t]||PRECIO[tramo()])*P.cfg.precio),MAL={apagon:25,pita:15,reves:20,humo:30},CAMPO={apagon:"ap",pita:"pi",reves:"rv",humo:"hu"};
+/* El escudo solo vale de algo si hay quien tire trampas */
+const haySabo=()=>P.pl.some(p=>p.on&&p.rol==="sabo")&&Object.keys(CAMPO).some(k=>P.cfg[k]);
 /* Frases por momento. De la 1 a la 68 es Pepe, de la 69 a la 110 Toni, y las seis últimas son de los dos */
 const r=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),FR={ini:[...r(1,5),...r(69,73)],prin:[...r(6,11),...r(74,79),111,112,113],mitad:[...r(12,18),62,63,64,66,67,106,108,109],poco:[...r(19,25),...r(80,84)],casi:[59,60,103,104],frio:[26,27,28,85,86],caliente:[29,30,31,87,88,89],nada:[32,33,90],compra:[...r(34,38),91,92],apagon:[39,40,41,93],pita:[42,43,94],cogenpepe:r(44,49),cogentoni:[95,99],soplar:[96],mecha:[97],fallo:[50,51,52,100],acierto:[53,54,55,98],muerepepe:[114],muertoni:[115],gana:[56,57,58,101,102],uno:[61],boom:[105,107,116]};
 const TACOS=new Set([13,16,19,20,22,24,25,32,38,41,51,55,61,71,73,74,81,83,86,96,103,114,115]),de=n=>n<69?"pepe":n<111?"toni":n===114?"toni":n===115?"pepe":"dos";
@@ -2769,7 +2771,7 @@ const H={
  habla(cat,fuerza,en){const c=P.cfg;if(!c.ritmo||c.quien==="nadie")return false;const h=ahora(),hueco=c.ritmo===2?7000:16000,tope=c.ritmo===2?45:20;if(!fuerza&&(h-H.ult<hueco||H.cont>=tope))return false;const vi=H.vivos();
   const l=FR[cat].filter(n=>!H.dichas.has(n)&&(c.tacos||!TACOS.has(n))&&(cat==="boom"||cat==="gana"||cat.startsWith("mue")?c.quien==="dos"||c.quien===de(n):de(n)==="dos"?vi.pepe&&vi.toni:vi[de(n)]));if(!l.length)return false;
   const s=P.pl.filter(p=>p.on&&p.rol==="busca"&&p.pi<h),q=en&&s.find(p=>p.id===en)||uno(s);if(!q)return false;const n=uno(l);H.dichas.add(n);H.ult=h;H.cont++;P.vo={k:++P.k,n,id:q.id};return true},
- ambiente(){const h=ahora(),q=quedaS(),c=P.cfg;if(h<H.prox||P.act>=0)return;const s=uno(buscan());let cat;if(P.f==="esconde")cat="ini";else if(q<=25)cat="casi";else if(q<=60)cat="poco";else{const u=1-q/c.busca;cat=u<.35?"prin":"mitad";if(s&&c.radar&&Math.random()<.45)cat=!s.nv?"nada":s.nv<=1?"frio":s.nv>=3?"caliente":cat}
+ ambiente(){const h=ahora(),q=quedaS(),c=P.cfg;if(h<H.prox||P.act>=0||P.f==="busca"&&c.pitidos&&q<=c.pitidos+3)return;/* con la bomba sonando, todos callados */const s=uno(buscan());let cat;if(P.f==="esconde")cat="ini";else if(q<=25)cat="casi";else if(q<=60)cat="poco";else{const u=1-q/c.busca;cat=u<.35?"prin":"mitad";if(s&&c.radar&&Math.random()<.45)cat=!s.nv?"nada":s.nv<=1?"frio":s.nv>=3?"caliente":cat}
   H.habla(cat,false,s?.id)||cat==="nada"&&H.habla("mitad");const g=c.ritmo===2?[14,24]:[34,55];H.prox=h+1000*(P.f==="esconde"?ent(12,20):q<=65?c.ritmo===2?8:14:ent(...g))},
  /* ── Desactivar ── */
  halla(b){const o=P.bo[b];if(P.act>=0||o.est!=="armada")return;P.act=b;P.preg=null;P.tu=0;o.est="hallada";
@@ -2802,7 +2804,7 @@ const H={
    case"late":return;
    case"rol":{if(P.f!=="sala"||o.i!==yo&&o.x!==o.i)return;const q=P.pl.find(x=>x.id===o.x);if(q){P.auto=false;q.rol=o.v}break}
    case"listo":if(P.f!=="esconde"||mb<0)return;P.bo[mb].listo=true;if(P.bo.every(b=>b.listo))P.fin=Math.min(P.fin,h+25000);break;
-   case"compra":{const ru=o.t==="ruido"||o.t==="piii",cf=P.cfg;if(P.f!=="busca"||P.act>=0||p.rol!=="busca"||P.preg||!cf[ru?"ruidos":o.t]||ru&&o.t==="piii"&&!cf.piii)return;const b=P.bo[o.b],c=precio(o.t);if(!b||b.est!=="armada"||quedaS()<c+10||ru&&h<(H.sil||0)||o.t==="escudo"&&p.es||o.t==="turbo"&&(P.tu>h||!cf.radar))return;P.fin-=c*1000;P.com++;p.ga=(p.ga||0)+c;P.ev={k:++P.k,tipo:ru?"ruido":"ayuda",b:o.b,q:o.t,vol:VOL[tramo()],quien:o.i,c};
+   case"compra":{const ru=o.t==="ruido"||o.t==="piii",cf=P.cfg;if(P.f!=="busca"||P.act>=0||p.rol!=="busca"||P.preg||!cf[ru?"ruidos":o.t]||ru&&o.t==="piii"&&!cf.piii)return;const b=P.bo[o.b],c=precio(o.t);if(!b||b.est!=="armada"||quedaS()<c+10||ru&&h<(H.sil||0)||o.t==="escudo"&&(p.es||!haySabo())||o.t==="turbo"&&(P.tu>h||!cf.radar))return;P.fin-=c*1000;P.com++;p.ga=(p.ga||0)+c;P.ev={k:++P.k,tipo:ru?"ruido":"ayuda",b:o.b,q:o.t,vol:VOL[tramo()],quien:o.i,c};
     if(ru)H.sil=h+4500;if(o.t==="turbo")P.tu=h+10000;if(o.t==="escudo")p.es=1;if(o.t==="preg")P.preg={hasta:h+(P.pl.some(x=>x.rol==="sabo"&&x.on)?30000:12000),c};if(P.cfg.tramp&&P.com%P.cfg.tcada===0&&P.tr.tot<P.cfg.tmax){P.tr.n++;P.tr.tot++}if(Math.random()<.45)H.habla("compra");break}
    case"trampa":{if(P.f!=="busca"||p.rol!=="sabo"||P.tr.n<1||P.act>=0)return;const q=P.pl.find(x=>x.id===o.x&&x.rol==="busca");if(!q)return;if(!MAL[o.t]||!P.cfg[o.t]||q[CAMPO[o.t]]>h)return;P.tr.n--;p.tt=(p.tt||0)+1;if(q.es){q.es=0;P.ev={k:++P.k,tipo:"escudo",id:q.id};break}q[CAMPO[o.t]]=h+MAL[o.t]*1000;P.ev={k:++P.k,tipo:o.t,id:q.id};if(o.t==="apagon")H.habla("apagon",true,q.id);break}
    case"limpio":p.hu=0;break;
@@ -2819,7 +2821,7 @@ const H={
   const vo=P.vo?.k,pr=P.pr;
   if(P.f==="esconde"){H.ambiente();if(h>=P.fin){H.alaBusca();c=true}}
   else if(P.f==="busca"){if(pr){if(pr.fase==="sitio"&&h>=pr.tope){H.pon("lee");c=true}else if(pr.fase==="lee"&&h>=pr.tope){H.arranca();c=true}else if(pr.fase==="juega"&&(h>=pr.fin||pr.t==="chispa"&&h>pr.d.lim+350||pr.t==="todos"&&(pr.d.s1&&h-pr.d.s1>1700||pr.d.ve&&!pr.d.s1&&h-pr.d.ve>5000))){H.acaba(false);c=true}}
-   if(P.preg&&h>P.preg.hasta){/* sin respuesta: se devuelven los segundos */if(P.pl.some(x=>x.rol==="sabo"&&x.on))P.fin+=P.preg.c*1000;P.preg=null;c=true}H.ambiente();const q=quedaS();if(P.f==="busca"&&P.par==null&&q<=4.6&&!H.k61){H.k61=true;H.habla("uno",true)}if(P.f==="busca"&&P.par==null&&h>=P.fin){H.explota();c=true}}
+   if(P.preg&&h>P.preg.hasta){/* sin respuesta: se devuelven los segundos */if(P.pl.some(x=>x.rol==="sabo"&&x.on))P.fin+=P.preg.c*1000;P.preg=null;c=true}H.ambiente();const q=quedaS();if(P.f==="busca"&&P.par==null&&q<=4.6&&!H.k61&&!P.cfg.pitidos){H.k61=true;H.habla("uno",true)}if(P.f==="busca"&&P.par==null&&h>=P.fin){H.explota();c=true}}
   else if(P.f==="boom"){if(H.vb&&h>H.vb){H.vb=0;H.habla("boom",true)}if(h>=P.fin){H.fin();c=true}}
   if(c||P.vo?.k!==vo)H.manda();else if(Date.now()-(H.um||0)>2500)H.manda(true)},
  manda(solo){H.um=Date.now();net?.di({P,h:ahora()});if(!solo)recibe({P,h:ahora()})}};
@@ -2870,6 +2872,7 @@ document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="p
 
 /* ══ Las pantallas ══ */
 let yo=disco.lee("yo",null)||azar(6);disco.pon("yo",yo);let net=null,sec=(location.hash.match(/[a-f0-9]{16}/)||[])[0]||null,nombre=disco.lee("nombre",""),CFG={...NORMAL,...disco.lee("cfg",{})},plan=disco.lee("plan","normal"),vista="ini",sel=0,visto=null,micro=null,firmado=-1,ultEv=null,ultVo=null,limpia=null,hablo=null,vuelta=0,antes="ini",paso=0,yendo=false,llegaEn=0,nuevoId=null,fuerteYa=false;Mus.vol=disco.lee("mus",2);Son.mudo=disco.lee("mudo",false);
+if(CFG.pitidos===1)CFG.pitidos=30;/* antes era solo sí o no */
 const mio=()=>P?.pl.find(p=>p.id===yo),mb=()=>P?.bo.findIndex(b=>b.id===yo)??-1,di=(a,o={})=>{const m={a,i:yo,...o};if(host)H.llega(m);else net?.di(m)};
 const T=t=>t==="toni"?"TNToni":"Pepe Tardo",bt=(a,t,c="",x="")=>`<button class="bt ${c}" data-a="${a}" ${x}>${t}</button>`,mu=(n,c="",x="")=>`<img class="mu ${c}" src="${ARTE[n]}" alt="" ${x}>`;
 const corto=i=>(P.bo[i].tipo==="pepe"?"Pepe":"Toni")+(P.bo.findIndex(o=>o.tipo===P.bo[i].tipo)<i?" 2":"");
@@ -2878,7 +2881,7 @@ const LOGO=`<h1 class="logo"><i class="tor"></i><i class="tor"></i><i class="tor
 const SI=[[1,"Sí"],[0,"No"]],AJ=[
  ["La partida",[["bombas","Bombas escondidas",[[0,"Según cuántos seáis"],[1,"1"],[2,"2"],[3,"3"]]],["esconde","Tiempo para esconder",[[60,"1 min"],[120,"2 min"],[180,"3 min"]]],["busca","Tiempo para buscar",[[240,"4 min"],[360,"6 min"],[480,"8 min"],[600,"10 min"],[900,"15 min"]]],["cambio","Papeles nuevos en cada ronda",SI]]],
  ["Buscar",[["radar","Radar por micro",SI],["cada","El radar suena cada",[[3,"3 s"],[5,"5 s"],[8,"8 s"]]],["alcance","Alcance del radar",[[.08,"Corto"],[.3,"Medio"],[1,"Largo"]]],["ruidos","Comprar ruidos",SI],["volr","Volumen de los ruidos",[[.2,"Flojo"],[.45,"Normal"],[1,"Fuerte"]]],["precio","Precio de los ruidos",[[.5,"Barato"],[1,"Normal"],[1.5,"Un robo"]]],["piii","Vender el PIIING",SI]]],
- ["Ayudas",[["turbo","Turbo",SI],["luz","Fogonazo",SI],["preg","Interrogatorio",SI],["escudo","Escudo",SI],["pitidos","Que piten los últimos 30 s",SI]]],
+ ["Ayudas",[["turbo","Turbo",SI],["luz","Fogonazo",SI],["preg","Interrogatorio",SI],["escudo","Escudo",SI],["pitidos","La bomba suena al final",[[0,"No"],[10,"Los últimos 10 s"],[20,"20 s"],[30,"30 s"]]]]],
  ["Trampas",[["tramp","Un saboteador",SI],["apagon","Apagón de radar",SI],["pita","Que le pite el móvil a otro",SI],["reves","Radar al revés",SI],["humo","Humo",SI],["tini","Trampas para empezar",[[0,"0"],[1,"1"],[2,"2"]]],["tmax","Máximo de trampas",[[2,"2"],[3,"3"],[4,"4"]]],["tcada","Ganan otra cada",[[2,"2 compras"],[3,"3 compras"],[4,"4 compras"]]]]],
  ["Desactivar",[["pruebas","Pruebas por bomba",[[0,"Una por persona"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]]],["dif","Tiempo de las pruebas",[[1.5,"De sobra"],[1,"Normal"],[.75,"Justito"]]],["ins","Instrucciones",[["trozo","Un trozo cada uno"],["todas","Enteras a todos"]]]]],
  ["Voces y música",[["ritmo","Cuánto hablan",[[0,"Callados"],[1,"Normal"],[2,"Insoportables"]]],["quien","Quién habla",[["dos","Los dos"],["pepe","Solo Pepe"],["toni","Solo Toni"]]],["tacos","Con tacos",SI],["mus","Música buscando",SI],["vib","Vibración (solo Android)",SI]]]];
@@ -2894,11 +2897,11 @@ const DES={
  volr:"Lo fuerte que suenan los que compráis y el que pita para despistar. La explosión no cambia.",
  precio:"Normal cuesta 10 s al empezar y sube hasta 45 s. Barato es la mitad.",
  piii:"Un pitido muy agudo, más fuerte que los demás, que cuesta 60 s en precio normal.",
- pitidos:"En los últimos 30 segundos la bomba hace tictac y se puede encontrar de oído.",
+ pitidos:"Cuando quedan esos segundos, la bomba hace ruido, cada vez más fuerte, para que podáis encontrarla de oído.",
  turbo:"El radar mide cada segundo durante 10 segundos, para todos. Cuesta 20 s.",
  luz:"La pantalla de la bomba parpadea en blanco 10 segundos. Mejor con la luz apagada. Cuesta 25 s.",
  preg:"Una pregunta de sí o no a los que esconden, y no pueden mentir. Cuesta 20 s.",
- escudo:"Te libra de la próxima trampa que te tiren. Cuesta 15 s.",
+ escudo:"Te libra de la próxima trampa que te tiren. Cuesta 15 s y solo sale si hay saboteador.",
  reves:"A uno le sale frío cuando está caliente durante 20 segundos. Se entera cuando ya ha acabado.",
  humo:"A uno se le llena la pantalla de humo y tiene que limpiarla con el dedo.",
  tramp:"Uno de los que esconden se queda su móvil para fastidiar. Sale solo si sois cuatro o más.",
@@ -2949,7 +2952,7 @@ function cabina(){const c=P.cfg,y=mio(),vi=P.bo.map((o,i)=>[o,i]).filter(([o])=>
  return[tr&&P.preg?`<section class="pan cen resp"><h2>Interrogatorio</h2><p>Te van a preguntar algo de sí o no. No puedes mentir.</p><div class="dos">${bt("responde","Sí","verde",'data-v="1"')}${bt("responde","No","roj",'data-v="0"')}</div></section>`:"",`<div class="arr">${reloj("fin","gordo")}<div class="pil3">${P.bo.map(o=>`<i class="${o.tipo} ${o.est==="hecha"?"ya":""}">${o.est==="hecha"?"✓":""}</i>`).join("")}<small>${P.bo.filter(o=>o.est==="hecha").length} de ${P.bo.length}</small></div>${y.es?`<svg class="escu" viewBox="0 0 40 46" aria-label="Escudo puesto"><path d="M20 2L37 8V22C37 34 29 41 20 44C11 41 3 34 3 22V8Z" fill="url(#gM)" stroke="#0a0a08" stroke-width="2"/><path d="M12 23L18 30L29 15" fill="none" stroke="#7dffb0" stroke-width="4.5"/></svg>`:""}</div>`,
  tr?`<section class="pan tramp"><h2>Trampas <em>${P.tr.n}</em></h2>${P.tr.n?`<p class="nota">Elige a quién fastidiar.</p>`:`<p class="nota">Ganas otra cada ${c.tcada} compras de los que buscan. Llevan ${P.com%c.tcada}.</p>`}${buscan().map(p=>`<div class="vic"><b>${esc(p.n)}</b><div>${Object.entries(TRA).filter(([k])=>c[k]).map(([k,n])=>bt("trampa",n,"gris",`data-t="${k}" data-x="${p.id}" ${P.tr.n&&!(p[CAMPO[k]]>ahora())?"":"disabled"}`)).join("")}</div></div>`).join("")}</section>`
  :c.radar?`<div class="ojo"><canvas id="sonar" width="560" height="560"></canvas><i class="cri"></i></div>`+(micro===false?`<div class="cen">${bt("mic","Activar el micro","gris")}</div>`:""):`<div class="pan cen"><h2>Sin radar</h2><p>A oído y a ojo. Compra ruidos.</p></div>`,
- !tr&&P.preg?`<section class="pan cen"><h2>Interrogatorio</h2><p>Preguntad en voz alta algo de sí o no. ${P.pl.some(p=>p.rol==="sabo")?`${esc(P.pl.find(p=>p.rol==="sabo").n)} os contesta y no puede mentir.`:"Los que esconden no pueden mentir."}</p></section>`:!tr&&(c.ruidos||AYU.some(k=>c[k]))?`<section class="pan compra">${vi.length>1?`<div class="ops">${vi.map(([o,i])=>`<button data-a="sel" data-v="${i}" class="${o.tipo} ${sel===i?"on":""}">${corto(i)}</button>`).join("")}</div>`:""}${c.ruidos?`<div class="dos">${bt("compra",`Que suene<small>cuesta ${pr} s</small>`,"roj",`data-t="ruido" ${q<pr+10?"disabled":""}`)}${c.piii?bt("compra",`¡PIIING!<small>cuesta ${pp} s</small>`,"roj",`data-t="piii" ${q<pp+10?"disabled":""}`):""}</div>`:""}<div class="ayu">${AYU.filter(k=>c[k]&&(k!=="turbo"||c.radar)).map(k=>bt("compra",`${AYN[k]}<small>${precio(k)} s</small>`,"gris",`data-t="${k}" ${q<precio(k)+10||k==="escudo"&&(y.es||!c.tramp)||k==="turbo"&&P.tu>ahora()?"disabled":""}`)).join("")}</div></section>`:"",!tr&&c.radar?`<div class="agujas n${vi.length}">${vi.map(([o,i])=>aguja(i,o.tipo,corto(i))).join("")}</div>`:"",esquinas()]}
+ !tr&&P.preg?`<section class="pan cen"><h2>Interrogatorio</h2><p>Preguntad en voz alta algo de sí o no. ${P.pl.some(p=>p.rol==="sabo")?`${esc(P.pl.find(p=>p.rol==="sabo").n)} os contesta y no puede mentir.`:"Los que esconden no pueden mentir."}</p></section>`:!tr&&(c.ruidos||AYU.some(k=>c[k]))?`<section class="pan compra">${vi.length>1?`<div class="ops">${vi.map(([o,i])=>`<button data-a="sel" data-v="${i}" class="${o.tipo} ${sel===i?"on":""}">${corto(i)}</button>`).join("")}</div>`:""}${c.ruidos?`<div class="dos">${bt("compra",`Que suene<small>cuesta ${pr} s</small>`,"roj",`data-t="ruido" ${q<pr+10?"disabled":""}`)}${c.piii?bt("compra",`¡PIIING!<small>cuesta ${pp} s</small>`,"roj",`data-t="piii" ${q<pp+10?"disabled":""}`):""}</div>`:""}<div class="ayu">${AYU.filter(k=>c[k]&&(k!=="turbo"||c.radar)&&(k!=="escudo"||haySabo())).map(k=>bt("compra",`${AYN[k]}<small>${precio(k)} s</small>`,"gris",`data-t="${k}" ${q<precio(k)+10||k==="escudo"&&y.es||k==="turbo"&&P.tu>ahora()?"disabled":""}`)).join("")}</div></section>`:"",!tr&&c.radar?`<div class="agujas n${vi.length}">${vi.map(([o,i])=>aguja(i,o.tipo,corto(i))).join("")}</div>`:"",esquinas()]}
 function escondida(){const o=P.bo[mb()];if(o.est==="hecha")return[`<div class="muerta">${artefacto(o.tipo,"no")}</div>`,placaT("Desactivada","Este móvil ya no explota. Devuélvelo a su dueño.")];return[artefacto(o.tipo,"fin","halla"),`<p class="guia ya">¿La has encontrado? Deja el dedo en la bomba</p>`]}
 const nomPr=t=>P.cfg.tacos?PRUEBAS[t].n:PRUEBAS[t].n.replace(" el cabrón"," dice").replace(", cabrón"," fuerte");
 const cuenta=p=>`<div class="arr">${reloj("prueba","gordo")}<p class="tit"><small>${T(P.bo[P.act].tipo)} · prueba ${P.bo[P.act].hechas+1} de ${P.bo[P.act].tot}</small>${nomPr(p.t)}</p></div>`;
@@ -3002,7 +3005,7 @@ const musa=()=>{const l=P.pl,a=l[0];return P.f==="sala"||P.f==="final"||a&&a.rol
 function musica(){if(yendo)return Mus.pon(null);if(!P)return Mus.pon("portada");if(musa()?.id!==yo||P.f==="boom")return Mus.pon(null);if(P.f==="sala")return Mus.pon("sala");if(P.f==="final")return Mus.pon(P.res.h===P.res.n?"gana":"pierde");
  const c=P.cfg,q=quedaS(),p=P.pr;if(c.mus===0||mb()>=0)return Mus.pon(null);if(P.f==="esconde"){const u=pinza(1-q/c.esconde,0,1);return Mus.pon("esconde",1-.25*u,u)}
  if(P.act>=0&&p){if(p.fase!=="juega")return Mus.pon("desac",1.2,0);if(p.t==="soplar")return Mus.pon(null);const u=pinza(1-(p.fin-ahora())/1000/p.s,0,1);return Mus.pon("desac",1-.32*u,u)}
- if(c.pitidos&&q<=30)return Mus.pon(null);const u=pinza(1-q/c.busca,0,1);Mus.pon("busca",q>60?1-.15*u:.84-.34*(1-q/60),q>60?u*.9:1)}
+ if(c.pitidos&&q<=c.pitidos)return Mus.pon(null);const u=pinza(1-q/c.busca,0,1);Mus.pon("busca",q>60?1-.15*u:.84-.34*(1-q/60),q>60?u*.9:1)}
 /* En Android, tras dar permiso, el micro se cierra hasta que toca buscar */
 const guardaMicro=()=>{if(/Android/.test(navigator.userAgent)&&(!P||P.f!=="busca"))Sonar.suelta()};
 async function oido(){micro=await Sonar.enciende();di("mic",{v:micro});pinta()}
@@ -3034,12 +3037,12 @@ function bucle(una){const t=performance.now(),h=ahora();if(!una&&t-uM>120){uM=t;
   /* Una bomba que se ha quedado sin conexión explota igual cuando le toca */
   if(P&&!host&&P.f==="busca"&&P.par==null&&mb()>=0&&h>P.fin+2500&&Date.now()-llegaEn>7000&&P.bo[mb()].est!=="hecha"){const x=structuredClone(P);x.f="boom";x.fin=h+6500;x.bo[mb()].est="boom";recibe({P:x,h})}
   /* Cuenta atrás a la vista de todos menos de las bombas */
-  if(P&&mb()<0&&P.act<0&&P.par==null&&(P.f==="esconde"||P.f==="busca")){const s=Math.ceil(quedaS());if(s!==cuS){cuS=s;if(s>0&&s<=(P.f==="busca"?10:5)&&mio()?.rol!=="mira"){Fx.num(s);Son.toca("cuenta",s)}}}}
+  if(P&&mb()<0&&P.act<0&&P.par==null&&(P.f==="esconde"||P.f==="busca")){const s=Math.ceil(quedaS());if(s!==cuS){cuS=s;if(P.f==="busca"&&P.cfg.pitidos&&s===P.cfg.pitidos){aviso("¡La bomba está sonando! Escuchad","ok",3500);vibra([80,60,80])}if(s>0&&s<=(P.f==="busca"?10:5)&&mio()?.rol!=="mira"){Fx.num(s);if(P.f!=="busca"||!P.cfg.pitidos)Son.toca("cuenta",s)}}}}
  if(P&&(una||t-uB>90)){if(!una)uB=t;const q=quedaS(),b=mb(),pr=P.pr;
   for(const e of $$("[data-r]")){const r=e.dataset.r;ponReloj(e,r==="demo"?480-(t/90%470):r==="fin"?q:r==="prueba"&&pr?.fin?Math.min(pr.fin-h,pr.s*1000)/1000:r==="tope"&&pr?(pr.tope-h)/1000:0)}
   document.body.classList.toggle("roja",P.f==="busca"&&(q<60||P.act>=0));
   /* La bomba escondida: pitido inaudible del radar y, si se ha puesto, los de los últimos 30 s */
-  if(P.f==="busca"&&b>=0&&!una){const o=P.bo[b],c=P.cfg;if(o.est==="armada"&&P.act<0){const v=Math.floor((h/1000-b*.35)/(P.tu>h?1:c.cada));if(c.radar&&v!==vuelta){vuelta=v;Son.radar(FREC[b],c.alcance)}}if(o.est!=="hecha"){const s=Math.ceil(q);if(s!==latS&&s>0){latS=s;if((c.pitidos&&q<=30&&P.act<0)||(P.act===b&&P.par==null))Son.toca("tic")}}}
+  if(P.f==="busca"&&b>=0&&!una){const o=P.bo[b],c=P.cfg;if(o.est==="armada"&&P.act<0){const v=Math.floor((h/1000-b*.35)/(P.tu>h?1:c.cada));if(c.radar&&v!==vuelta){vuelta=v;Son.radar(FREC[b],c.alcance)}}if(o.est!=="hecha"){const s=Math.ceil(q);if(s!==latS&&s>0){latS=s;if(c.pitidos&&q<=c.pitidos&&P.act<0){Son.toca("ruidoBomba",o.tipo,(.45+.45*(1-q/c.pitidos))*volr(),1);vibra(90)}else if(P.act===b&&P.par==null)Son.toca("tic")}}}
   const lz=$("#luz");if(lz&&pr?.d)lz.classList.toggle("on",!!pr.d.ve&&h>=pr.d.ve);
   $("#flash").hidden=!(P.f==="busca"&&P.act<0&&b>=0&&t<fogon&&(fogon-t)%1000>450);
   const y=mio();if(P.f==="busca"&&P.act<0&&y?.rol==="busca"&&y.hu>h)Humo.pon();else Humo.quita();Sonar.turbo=P.tu>h;
