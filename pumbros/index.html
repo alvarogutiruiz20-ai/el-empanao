@@ -2482,9 +2482,9 @@ const Son=(()=>{const R=Math.random;let ac,sal,ru,voz=null,an=null;
   cristal(){for(let i=0;i<16;i++)tono(1800+R()*5200,1500+R()*4000,.13,.001,.12+R()*.3,{t:R()*.5});ruido(5200,.6,.8,.001,.45,{tipo:"highpass"})},
   pum(k=1){ruido(900,.3,1.6*k,.003,2.6,{tipo:"lowpass",f2:60});ruido(3000,.4,1*k,.002,.5,{f2:300});tono(120,28,1.5*k,.004,1.6);tono(70,24,1.2*k,.01,2.4);for(let i=0;i<9;i++)ruido(1200+R()*2500,1.5,.3*k,.002,.12,{t:.5+R()*1.7})},
   /* Lo que compran para encontrarla: realista. Uno electrónico y otro de mecha. k es el volumen, de 0 a 1 */
-  ruidoBomba(tipo,k,seg=5){if(tipo==="toni"){ruido(5200,.5,.9*k,.15,seg-.2,{tipo:"highpass"});for(let i=0;i<seg*16;i++)ruido(1500+R()*5000,3,(.4+R())*k,.001,.02+R()*.03,{t:R()*seg});for(let i=0;i<seg*2;i++)tono(520,480,.35*k,.001,.03,{t:i/2,tipo:"square"})}
+  ruidoBomba(tipo,k,seg=5){if(tipo==="toni"){k*=.6;ruido(5200,.5,.9*k,.15,seg-.2,{tipo:"highpass"});for(let i=0;i<seg*16;i++)ruido(1500+R()*5000,3,(.4+R())*k,.001,.02+R()*.03,{t:R()*seg});for(let i=0;i<seg*2;i++)tono(520,480,.35*k,.001,.03,{t:i/2,tipo:"square"})}
    else for(let i=0;i<seg*2;i++){ruido(3600,5,1.6*k,.001,.02,{t:i/2});tono(i%2?1500:1900,1400,.5*k,.001,.025,{t:i/2,tipo:"square"});if(i%2)tono(2700,2700,.75*k,.004,.11,{t:i/2+.1,tipo:"square"})}},
-  piii(seg=3){for(let i=0;i<seg*2;i++){tono(3100,3100,1.1,.004,.34,{t:i*.5,tipo:"square"});tono(3130,3130,.7,.004,.34,{t:i*.5})}}};
+  piii(seg=3,v=1){for(let i=0;i<seg*2;i++){tono(3100,3100,1.1*v,.004,.34,{t:i*.5,tipo:"square"});tono(3130,3130,.7*v,.004,.34,{t:i*.5})}}};
  return{abre,get ac(){return ac},get sal(){return sal},toca(n,...a){if(!abre()||S[n]==null)return;try{S[n](...a)}catch(e){console.error(e)}},
   /* Radar: dos pitidos inaudibles propios de cada bomba, dos veces */
   radar(fs,k){if(!abre())return;const R=ac.sampleRate,d=ac.createBuffer(1,Math.ceil(R*.84),R),x=d.getChannelData(0),m=Math.round(R*.18);
@@ -2578,7 +2578,7 @@ function reparte(ins,ids,trozo){const o=Object.fromEntries(ids.map(i=>[i,[]]));i
 
 /* ══ Las reglas. Solo corren en el móvil que crea la partida; los demás mandan lo que tocan y reciben el estado entero ══ */
 const TODAS=Object.keys(PRUEBAS);
-const NORMAL={bombas:0,esconde:120,busca:480,cambio:1,radar:1,cada:5,alcance:1,ruidos:1,precio:1,piii:1,pitidos:0,tramp:1,apagon:1,pita:1,tini:1,tmax:4,tcada:3,quePr:TODAS,pruebas:0,dif:1,ins:"trozo",ritmo:1,quien:"dos",tacos:1,vib:1};
+const NORMAL={bombas:0,esconde:120,busca:480,cambio:1,radar:1,cada:5,alcance:1,ruidos:1,volr:.45,precio:1,piii:1,pitidos:0,tramp:1,apagon:1,pita:1,tini:1,tmax:4,tcada:3,quePr:TODAS,pruebas:0,dif:1,ins:"trozo",ritmo:1,quien:"dos",tacos:1,vib:1};
 const PLANES={rapida:{...NORMAL,esconde:60,busca:240,pruebas:1,tcada:2},normal:NORMAL,saco:{...NORMAL,esconde:120,busca:360,alcance:.3,precio:1.5,tini:2,tcada:2,dif:.75,ritmo:2,pitidos:1}};
 let P=null,host=false,dif=0;const ahora=()=>Date.now()-dif;                    // hora del móvil que lleva la partida
 const pj=id=>P?.pl.find(p=>p.id===id)||{n:"?",c:0},buscan=(on=true)=>P.pl.filter(p=>p.rol==="busca"&&(!on||p.on)),quedaS=()=>P.par!=null?P.par/1000:Math.max(0,(P.fin-ahora())/1000);
@@ -2703,7 +2703,7 @@ const LOGO=`<h1 class="logo"><i class="tor"></i><i class="tor"></i><i class="tor
 /* ── Ajustes: clave, nombre, opciones ── */
 const SI=[[1,"Sí"],[0,"No"]],AJ=[
  ["La partida",[["bombas","Bombas escondidas",[[0,"Según cuántos seáis"],[1,"1"],[2,"2"],[3,"3"]]],["esconde","Tiempo para esconder",[[60,"1 min"],[120,"2 min"],[180,"3 min"]]],["busca","Tiempo para buscar",[[240,"4 min"],[360,"6 min"],[480,"8 min"],[600,"10 min"],[900,"15 min"]]],["cambio","Papeles nuevos en cada ronda",SI]]],
- ["Buscar",[["radar","Radar por micro",SI],["cada","El radar suena cada",[[3,"3 s"],[5,"5 s"],[8,"8 s"]]],["alcance","Alcance del radar",[[.08,"Corto"],[.3,"Medio"],[1,"Largo"]]],["ruidos","Comprar ruidos",SI],["precio","Precio de los ruidos",[[.5,"Barato"],[1,"Normal"],[1.5,"Un robo"]]],["piii","Vender el PIIING",SI],["pitidos","Que piten los últimos 30 s",SI]]],
+ ["Buscar",[["radar","Radar por micro",SI],["cada","El radar suena cada",[[3,"3 s"],[5,"5 s"],[8,"8 s"]]],["alcance","Alcance del radar",[[.08,"Corto"],[.3,"Medio"],[1,"Largo"]]],["ruidos","Comprar ruidos",SI],["volr","Volumen de los ruidos",[[.2,"Flojo"],[.45,"Normal"],[1,"Fuerte"]]],["precio","Precio de los ruidos",[[.5,"Barato"],[1,"Normal"],[1.5,"Un robo"]]],["piii","Vender el PIIING",SI],["pitidos","Que piten los últimos 30 s",SI]]],
  ["Trampas",[["tramp","Un saboteador",SI],["apagon","Apagón de radar",SI],["pita","Que le pite el móvil a otro",SI],["tini","Trampas para empezar",[[0,"0"],[1,"1"],[2,"2"]]],["tmax","Máximo de trampas",[[2,"2"],[3,"3"],[4,"4"]]],["tcada","Ganan otra cada",[[2,"2 compras"],[3,"3 compras"],[4,"4 compras"]]]]],
  ["Desactivar",[["pruebas","Pruebas por bomba",[[0,"Una por persona"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]]],["dif","Tiempo de las pruebas",[[1.5,"De sobra"],[1,"Normal"],[.75,"Justito"]]],["ins","Instrucciones",[["trozo","Un trozo cada uno"],["todas","Enteras a todos"]]]]],
  ["Pepe y Toni",[["ritmo","Cuánto hablan",[[0,"Callados"],[1,"Normal"],[2,"Insoportables"]]],["quien","Quién habla",[["dos","Los dos"],["pepe","Solo Pepe"],["toni","Solo Toni"]]],["tacos","Con tacos",SI],["vib","Vibración (solo Android)",SI]]]];
@@ -2716,8 +2716,9 @@ const DES={
  cada:"Cuanto más seguido, antes ves si te acercas.",
  alcance:"Desde cuánto de lejos se nota la bomba. Corto es más difícil.",
  ruidos:"Los que buscan gastan segundos para que la bomba suene. Al principio suena flojo y al final fuerte.",
+ volr:"Lo fuerte que suenan los que compráis y el que pita para despistar. La explosión no cambia.",
  precio:"Normal cuesta 10 s al empezar y sube hasta 45 s. Barato es la mitad.",
- piii:"Un pitido a todo volumen que cuesta 60 s en precio normal.",
+ piii:"Un pitido muy agudo, más fuerte que los demás, que cuesta 60 s en precio normal.",
  pitidos:"En los últimos 30 segundos la bomba hace tictac y se puede encontrar de oído.",
  tramp:"Uno de los que esconden se queda su móvil para fastidiar. Sale solo si sois cuatro o más.",
  apagon:"Deja a uno sin radar durante 25 segundos.",
@@ -2796,9 +2797,11 @@ function cambia(f,an){despierto();const b=mb();
 /* En Android, tras dar permiso, el micro se cierra hasta que toca buscar */
 const guardaMicro=()=>{if(/Android/.test(navigator.userAgent)&&(!P||P.f!=="busca"))Sonar.suelta()};
 async function oido(){micro=await Sonar.enciende();di("mic",{v:micro});pinta()}
-function suceso(e){const b=mb(),y=mio();if(e.tipo==="ruido"){if(e.b===b){if(e.q==="piii"){Son.toca("piii",4);vibra([500,150,500,150,500,150,500])}else{Son.toca("ruidoBomba",P.bo[b].tipo,e.vol,5);vibra([300,200,300,200,300,200,300])}}else if(b<0)aviso(e.quien===yo?"Escucha…":`${pj(e.quien).n} ha pagado ${e.c} s. ¡Escuchad!`)}
+/* El oído nota mitad de volumen con mucho menos que la mitad de señal: por eso va elevado */
+const volr=()=>P.cfg.volr??.45;
+function suceso(e){const b=mb(),y=mio();if(e.tipo==="ruido"){if(e.b===b){if(e.q==="piii"){Son.toca("piii",4,volr()*.6);vibra([500,150,500,150,500,150,500])}else{Son.toca("ruidoBomba",P.bo[b].tipo,e.vol**1.5*volr(),5);vibra([300,200,300,200,300,200,300])}}else if(b<0)aviso(e.quien===yo?"Escucha…":`${pj(e.quien).n} ha pagado ${e.c} s. ¡Escuchad!`)}
  if(e.tipo==="bien"){if(b===P.act)Son.toca("bien");aviso("¡Bien hecho!","ok")}if(e.tipo==="fallo"){if(b===P.act)Son.toca("mal");vibra([250,80,250]);aviso("Fallo: 20 segundos menos","mal")}if(e.tipo==="hecha"){if(b===e.b)Son.toca("bien");vibra([60,60,60,60,200]);aviso(`${T(P.bo[e.b].tipo)}, desactivado`,"ok")}
- if(e.id===yo&&y){if(e.tipo==="apagon"){Son.toca("estatica");vibra([200,50,200]);aviso("Te han apagado el radar","mal")}if(e.tipo==="pita"){for(let i=0;i<5;i++)setTimeout(()=>Son.toca("piii",3),i*3000);aviso("Te está pitando el móvil a ti. No es la bomba","mal")}}}
+ if(e.id===yo&&y){if(e.tipo==="apagon"){Son.toca("estatica");vibra([200,50,200]);aviso("Te han apagado el radar","mal")}if(e.tipo==="pita"){for(let i=0;i<5;i++)setTimeout(()=>Son.toca("piii",3,volr()*.6),i*3000);aviso("Te está pitando el móvil a ti. No es la bomba","mal")}}}
 /* ── Pepe y Toni: hablan en su esquina, con bocadillo ── */
 const QUIEN={111:["pepe","toni","pepe"],112:["toni","pepe"],113:["pepe","toni","pepe"],116:["dos"]};
 function habla(n){const l=(FRASE[n]||"").split("|"),q=QUIEN[n]||[de(n)],tot=l.join("").length;let ac=0;const d=[];hablo={n,q:q[0],x:l[0]};l.forEach((x,i)=>{if(i)d.push(setTimeout(()=>{hablo={n,q:q[i],x};boca()},ac/tot*DURA(n)));ac+=x.length});boca();Son.voz(n,()=>{d.forEach(clearTimeout);if(hablo?.n===n)hablo=null;boca()})}
