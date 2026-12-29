@@ -2485,28 +2485,39 @@ const Son=(()=>{const R=Math.random;let ac,sal,ru,voz=null,an=null;
   piii(seg=3){for(let i=0;i<seg*2;i++){tono(3100,3100,1.1,.004,.34,{t:i*.5,tipo:"square"});tono(3130,3130,.7,.004,.34,{t:i*.5})}}};
  return{abre,get ac(){return ac},get sal(){return sal},toca(n,...a){if(!abre()||S[n]==null)return;try{S[n](...a)}catch(e){console.error(e)}},
   /* Radar: dos pitidos inaudibles propios de cada bomba, dos veces */
-  radar(fs,k){if(!abre())return;const t0=ac.currentTime+.05;for(let i=0;i<4;i++){const f=fs[i%2],t=t0+i*.2,s=ac.createOscillator(),g=ac.createGain();s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k*.92,t+.025);g.gain.setValueAtTime(k*.92,t+.135);g.gain.linearRampToValueAtTime(0,t+.16);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+.18)}},
+  radar(fs,k){if(!abre())return;const R=ac.sampleRate,d=ac.createBuffer(1,Math.ceil(R*.84),R),x=d.getChannelData(0),m=Math.round(R*.18);
+   /* Entra y sale muy suave (campana entera): un corte seco se oye como un clic aunque el tono sea inaudible */
+   for(let i=0;i<4;i++){const a=Math.round(i*.21*R),w=2*Math.PI*fs[i%2]/R;for(let q=0;q<m&&a+q<x.length;q++)x[a+q]=k*.8*(.5-.5*Math.cos(2*Math.PI*q/m))**.6*Math.sin(w*q)}
+   const s=ac.createBufferSource();s.buffer=d;s.connect(ac.destination);s.start()},
   async voz(n,alAcabar){if(!abre()||!AUDIO[n])return alAcabar?.();try{const b=Uint8Array.from(atob(AUDIO[n]),c=>c.charCodeAt(0)).buffer,d=await ac.decodeAudioData(b);voz?.stop();const s=ac.createBufferSource(),g=ac.createGain();an=ac.createAnalyser();an.fftSize=512;g.gain.value=1.25;s.buffer=d;s.connect(g).connect(an).connect(sal);s.onended=()=>{if(voz===s)voz=null;alAcabar?.()};voz=s;s.start()}catch(e){console.error(e);alAcabar?.()}},
   callaVoz(){try{voz?.stop()}catch{}voz=null},get hablando(){return!!voz},
   boca(){if(!voz||!an)return 0;const b=new Uint8Array(an.fftSize);an.getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));return Math.min(1,m/90)}}})();
 
 /* ══ El sónar: oír con el micro los pitidos de cada bomba ══ */
-const FREC=[[18500,19500],[18750,19750],[18250,19250]],UMBRAL=17;
-const Sonar=(()=>{let st=null,fu=null,an,buf,hist=[],n=[],int=0,pide=null;
+const FREC=[[18750,19750],[19000,20000],[18500,19500]],UMBRAL=17;
+const Sonar=(()=>{let st=null,fu=null,an,buf,hist=[],n=[],int=0,pide=null,vivo=0,mudo=false,reab=0;
  const med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};
  async function permiso(){if(st?.getAudioTracks()[0]?.readyState==="live")return true;
-  try{sesion("play-and-record");st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});return true}catch(e){st=null;return false}}
+  const ac=Son.ac;try{/* el altavoz callado mientras se abre el micro: en algunos móviles el cambio hace chasquidos */await new Promise(r=>setTimeout(r,350));if(ac&&!Son.hablando)await ac.suspend().catch(()=>{});sesion("play-and-record");st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});return true}catch(e){st=null;return false}finally{ac?.resume()}}
  function suelta(){clearInterval(int);int=0;try{fu?.disconnect()}catch{}fu=null;st?.getTracks().forEach(t=>t.stop());st=null}
- async function enciende(){if(int)return true;if(pide)return pide;pide=(async()=>{if(!await permiso())return false;const ac=Son.abre();an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.frequencyBinCount);fu=ac.createMediaStreamSource(st);const m=ac.createGain();m.gain.value=0;fu.connect(an);an.connect(m).connect(ac.destination);n=FREC.map(()=>({v:0,t:-1e9,pico:0}));hist=[];int=setInterval(tic,40);return true})();const r=await pide;pide=null;return r}
+ async function enciende(){if(int)return true;if(pide)return pide;pide=(async()=>{if(!await permiso())return false;const ac=Son.abre();an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.frequencyBinCount);fu=ac.createMediaStreamSource(st);const m=ac.createGain();m.gain.value=0;fu.connect(an);an.connect(m).connect(ac.destination);n=FREC.map(()=>({v:0,t:-1e9,ini:-1e9,pico:0,ant:0,sube:0}));hist=[];vivo=performance.now();mudo=false;int=setInterval(tic,40);return true})();const r=await pide;pide=null;return r}
  const db=f=>{const c=f/(Son.ac.sampleRate/an.fftSize);if(c+30>=buf.length)return 0;let s=-200;for(let i=Math.floor(c-1);i<=Math.ceil(c+1);i++)s=Math.max(s,buf[i]);const r=[];for(let i=5;i<18;i++)r.push(buf[Math.round(c-i)],buf[Math.round(c+i)]);const v=s-med(r);return isFinite(v)?Math.max(0,v):0};
- function tic(){if(Son.ac.state!=="running")return;an.getFloatFrequencyData(buf);const t=performance.now();hist.push([t,FREC.map(p=>p.map(db))]);while(hist[0][0]<t-900)hist.shift();
-  /* Cuenta como ping solo si se han oído los dos tonos de esa bomba en menos de un segundo: un golpe o un grito no cuela */
-  FREC.forEach((_,b)=>{const x=Math.min(...[0,1].map(k=>Math.max(...hist.map(h=>h[1][b][k])))),q=n[b];if(x>=UMBRAL){if(t-q.t>1500){q.pico=0;q.nuevo=true}q.pico=Math.max(q.pico,x);q.t=t;q.v=q.pico}})}
+ function tic(){if(Son.ac.state!=="running")return;an.getFloatFrequencyData(buf);const t=performance.now();
+  /* Si el micro se queda mudo (pasa al volver de otra app), se abre de nuevo solo */
+  if(buf[40]>-300&&st?.getAudioTracks()[0]?.readyState==="live"){vivo=t;mudo=false}else if(t-vivo>2500){mudo=true;if(t-reab>6000){reab=t;suelta();enciende()}return}
+  hist.push([t,FREC.map(p=>p.map(db))]);while(hist[0][0]<t-900)hist.shift();
+  /* Cuenta como ping solo si se han oído los dos tonos de esa bomba en menos de un segundo: un golpe o un grito no cuela.
+     Cada ping se mide aparte (dura 1,7 s como mucho), para que la aguja suba y baje */
+  FREC.forEach((_,b)=>{const m=[0,1].map(k=>Math.max(...hist.map(h=>h[1][b][k]))),q=n[b];if(Math.min(...m)>=UMBRAL){if(t-q.ini>1900){q.ant=t-q.t<14000?q.v:0;q.ini=t;q.pico=0;q.nuevo=true}q.pico=Math.max(q.pico,(m[0]+m[1])/2);q.t=t;q.v=q.pico}
+   if(t-q.ini>650&&t-q.ini<1900)q.sube=q.ant?q.v-q.ant>=3?1:q.ant-q.v>=3?-1:0:0})}
  /* 0 sin señal; de 0,02 a 1 según lo cerca */
- const nivel=(b,cada)=>{const q=n[b];if(!q)return 0;return performance.now()-q.t>cada*1000*1.7+900?0:pinza((q.v-UMBRAL)/45,.02,1)};
+ const nivel=(b,cada)=>{const q=n[b];if(!q)return 0;return performance.now()-q.t>cada*1000*1.7+900?0:pinza((q.v+extra()-UMBRAL)/61,.02,1)};
+ /* Con el radar corto la bomba pita más flojo: se oye desde menos lejos, pero cerca tiene que quemar igual */
+ const extra=()=>typeof P!=="undefined"&&P?-20*Math.log10(P.cfg.alcance):0;
  const soplo=()=>{if(!an)return 0;const b=new Float32Array(an.fftSize);an.getFloatTimeDomainData(b);let s=0;for(let i=b.length-1024;i<b.length;i++)s+=b[i]*b[i];return Math.sqrt(s/1024)};
- return{permiso,suelta,enciende,nivel,soplo,get activo(){return!!int},nuevo(b){const q=n[b];if(q?.nuevo){q.nuevo=false;return true}return false}}})();
-const TEMP=n=>n<=0?["Sin señal",0]:n<.24?["Frío",1]:n<.47?["Templado",2]:n<.76?["Caliente",3]:["¡QUEMA!",4];
+ return{permiso,suelta,enciende,nivel,soplo,get activo(){return!!int},get mudo(){return mudo},db:b=>n[b]?Math.round(n[b].v+extra()):0,sube:b=>n[b]?.sube||0,nuevo(b){const q=n[b];if(q?.nuevo){q.nuevo=false;return true}return false}}})();
+/* Medido por Álvaro con sus aparatos: a la vista, 78 pegado y 60 a 6 m; en un cajón al lado, 30 a 55; otra habitación, 14 a 27 */
+const TEMP=n=>n<=0?["Sin señal",0]:n<.28?["Frío",1]:n<.54?["Templado",2]:n<.84?["Caliente",3]:["¡QUEMA!",4];
 
 /* ══ Las pruebas de desactivar. crea() inventa un patrón nuevo cada vez (d: lo que ve la bomba; ins: las pistas que se reparten).
    monta() la pinta en el móvil bomba y llama a fin(true|false). s: segundos; dif: 1 fácil, 2 media, 3 difícil ══ */
@@ -2674,6 +2685,8 @@ function pintaSonar(c,t,niv,muerto){const g=c.getContext("2d"),W=c.width,R=W/2,r
  g.fillStyle="rgba(150,255,190,.6)";g.font=`${W*.032}px "Share Tech Mono"`;g.textAlign="center";for(let i=0;i<12;i++){const q=i*Math.PI/6-Math.PI/2;g.fillText(String(i*30).padStart(3,"0"),R+Math.cos(q)*r*.92,R+Math.sin(q)*r*.92+5)}
  for(const n of niv){if(n.v<=0)continue;const rr=r*(.86-.7*n.v),e=pinza((t-n.t)/900,0,1),c=TIN[n.tipo];g.save();g.shadowColor=`rgb(${c})`;g.shadowBlur=26;g.strokeStyle=`rgba(${c},${.5+.5*(1-e)})`;g.lineWidth=6+16*n.v+10*(1-e);g.beginPath();g.arc(R,R,rr,0,7);g.stroke();g.shadowBlur=0;g.strokeStyle=`rgba(${c},${.5*(1-e)})`;g.lineWidth=4;g.beginPath();g.arc(R,R,rr+(r-rr)*e,0,7);g.stroke();g.restore()}
  g.strokeStyle="#a6ffc6";g.beginPath();g.moveTo(R,R);g.lineTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.stroke();g.fillStyle="#d7ffe3";g.beginPath();g.arc(R,R,5,0,7);g.fill();
+ /* Lecturas: fuerza de cada bomba y si te acercas o te alejas */
+ {const l=niv.filter(n=>n.v>0),x=l.map(n=>[n.n.toUpperCase()+" "+n.db+(n.sube>0?" TE ACERCAS":n.sube<0?" TE ALEJAS":" IGUAL"),TIN[n.tipo]]);if(!l.length&&niv.length)x.push([micro===false||Sonar.mudo?"MICRO APAGADO":Sonar.activo?"ESCUCHANDO…":"ENCENDIENDO…","150,255,190"]);g.font=`${W*.05}px "Share Tech Mono"`;g.textAlign="center";x.forEach(([s,c],i)=>{const y=R+r*.5+(i-(x.length-1)/2)*W*.062;const w=g.measureText(s).width+20;g.fillStyle="rgba(0,16,8,.78)";g.fillRect(R-w/2,y-W*.045,w,W*.06);g.fillStyle=`rgb(${c})`;g.fillText(s,R,y)})}
  g.fillStyle="rgba(0,0,0,.17)";for(let y=0;y<W;y+=4)g.fillRect(0,y,W,1.6)}
 const GRIETA=(()=>{let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;const cx=46,cy=38;let o="";for(let i=0;i<19;i++){let a=i/19*6.283+R()*.25,x=cx,y=cy,d=`M${x} ${y}`;for(let k=0;k<7;k++){a+=(R()-.5)*.55;const l=5+k*3+R()*7;x+=Math.cos(a)*l;y+=Math.sin(a)*l;d+=`L${x.toFixed(1)} ${y.toFixed(1)}`;if(R()<.45){const b=a+(R()-.5)*2;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(b)*(4+R()*12)).toFixed(1)} ${(Math.sin(b)*(4+R()*12)).toFixed(1)}" stroke-width=".12"/>`}}o+=`<path d="${d}" stroke-width="${(.14+R()*.3).toFixed(2)}"/>`}
  for(const r of[5,11,19])o+=`<path d="${Array.from({length:14},(_,i)=>{const a=i/14*6.283,q=r*(.75+R()*.5);return(i?"L":"M")+(cx+Math.cos(a)*q).toFixed(1)+" "+(cy+Math.sin(a)*q).toFixed(1)}).join("")}Z" stroke-width=".16"/>`;return`<svg class="grieta" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#000" transform="translate(.35 .4)">${o}</g><g fill="none" stroke="#eef6ff">${o}</g><circle cx="${cx}" cy="${cy}" r="2.2" fill="#000"/></svg>`})();
@@ -2751,6 +2764,8 @@ function cambia(f,an){despierto();const b=mb();
  if(f==="busca"){if(b<0){Son.toca("ping",.6);if(mio()?.rol==="busca"&&P.cfg.radar)oido()}vibra([80,60,80])}
  if(f==="boom"){Son.callaVoz();if(b>=0){if(P.bo[b].est==="boom"){Son.toca("pum",1.3);vibra([900,80,500,60,300])}}else{Son.toca("cristal");vibra([300,60,200])}}
  if(f==="final"||f==="sala"){Sonar.suelta();if(f==="final"&&P.res.h===P.res.n&&b<0)Son.toca("bien")}}
+/* En Android, tras dar permiso, el micro se cierra hasta que toca buscar */
+const guardaMicro=()=>{if(/Android/.test(navigator.userAgent)&&(!P||P.f!=="busca"))Sonar.suelta()};
 async function oido(){micro=await Sonar.enciende();di("mic",{v:micro});pinta()}
 function suceso(e){const b=mb(),y=mio();if(e.tipo==="ruido"){if(e.b===b){if(e.q==="piii"){Son.toca("piii",4);vibra([500,150,500,150,500,150,500])}else{Son.toca("ruidoBomba",P.bo[b].tipo,e.vol,5);vibra([300,200,300,200,300,200,300])}}else if(b<0)aviso(e.quien===yo?"Escucha…":`${pj(e.quien).n} ha pagado ${e.c} s. ¡Escuchad!`)}
  if(e.tipo==="bien"){if(b===P.act)Son.toca("bien");aviso("¡Bien hecho!","ok")}if(e.tipo==="fallo"){if(b===P.act)Son.toca("mal");vibra([250,80,250]);aviso("Fallo: 20 segundos menos","mal")}if(e.tipo==="hecha"){if(b===e.b)Son.toca("bien");vibra([60,60,60,60,200]);aviso(`${T(P.bo[e.b].tipo)}, desactivado`,"ok")}
@@ -2770,14 +2785,14 @@ function bucle(una){const t=performance.now(),h=ahora();
   /* La bomba escondida: pitido inaudible del radar y, si se ha puesto, los de los últimos 30 s */
   if(P.f==="busca"&&b>=0&&!una){const o=P.bo[b],c=P.cfg;if(o.est==="armada"&&P.act<0){const v=Math.floor((h/1000-b*.35)/c.cada);if(c.radar&&v!==vuelta){vuelta=v;Son.radar(FREC[b],c.alcance)}}if(o.est!=="hecha"){const s=Math.ceil(q);if(s!==latS&&s>0){latS=s;if((c.pitidos&&q<=30&&P.act<0)||(P.act===b&&P.par==null))Son.toca("tic")}}}
   const lz=$("#luz");if(lz&&pr?.d)lz.classList.toggle("on",!!pr.d.ve&&h>=pr.d.ve);
-  const y=mio();if(P.f==="busca"&&P.act<0&&y?.rol==="busca"&&P.cfg.radar){let mx=0;P.bo.forEach((o,i)=>{const ap=y.ap>h,v=ap||o.est==="hecha"?0:Sonar.nivel(i,P.cfg.cada);if(Sonar.nuevo(i)&&onda[i])onda[i].t=t;onda[i]={tipo:o.tipo,v,t:onda[i]?.t??-1e5};mx=Math.max(mx,v);const a=$(`[data-ag="${i}"]`);if(a){a.querySelector(".ag").style.transform=`rotate(${ap?-85+Math.random()*30:-82+pinza(v,0,1)*164}deg)`;const x=ap?["¡Apagón!",0]:TEMP(v),s=a.querySelector("span");s.textContent=x[0];s.className="t"+x[1]}});
-   if(mx>0&&t-ultL>1500-mx*1150){ultL=t;vibra(mx>.7?[60,50,60]:35)}if(!una&&t-(ultR.t||0)>3000){ultR={t};if(host)y.nv=TEMP(mx)[1];else net?.di({a:"niv",i:yo,v:TEMP(mx)[1]})}}}
+  const y=mio();if(P.f==="busca"&&P.act<0&&y?.rol==="busca"&&P.cfg.radar){let mx=0;P.bo.forEach((o,i)=>{const ap=y.ap>h,v=ap||o.est==="hecha"?0:Sonar.nivel(i,P.cfg.cada);if(Sonar.nuevo(i)&&onda[i])onda[i].t=t;onda[i]={tipo:o.tipo,v,t:onda[i]?.t??-1e5,db:Sonar.db(i),sube:Sonar.sube(i),n:corto(i)};mx=Math.max(mx,v);const a=$(`[data-ag="${i}"]`);if(a){a.querySelector(".ag").style.transform=`rotate(${ap?-85+Math.random()*30:-82+pinza(v,0,1)*164}deg)`;const x=ap?["¡Apagón!",0]:TEMP(v),s=a.querySelector("span");s.textContent=x[0]+(v>0?["",""," ▲"][Sonar.sube(i)+1]||(Sonar.sube(i)<0?" ▼":""):"");s.className="t"+x[1]}});
+   if(mx>0&&t-ultL>2600-mx*1800){ultL=t;vibra(mx>.84?[25,90,25]:25)}if(!una&&t-(ultR.t||0)>3000){ultR={t};if(host)y.nv=TEMP(mx)[1];else net?.di({a:"niv",i:yo,v:TEMP(mx)[1]})}}}
  if(una)return;const c=$("#sonar"),y=mio();if(c&&P?.f==="busca"){const ap=y?.ap>h?(y.ap-h)/1000:0;if(!ap||t%3<2)pintaSonar(c,t,onda.filter((x,i)=>P.bo[i]),ap)}const e=$("#estat");if(e)pintaSonar(e,t,[],0);
  if(hablo){const k=Son.boca();$$(".pj.ha .mu").forEach(m=>m.style.transform=`scale(${1+k*.05},${1+k*.13}) rotate(${(Math.sin(t/90)*3*k).toFixed(2)}deg)`)}
  requestAnimationFrame(()=>bucle())}
 /* ── Conexión ── */
-async function abre(){host=true;sec=sec||azar(8);history.replaceState(null,"","#"+sec);if(!P)H.nueva({...CFG});H.entra({i:yo,n:nombre,mic:null});vista="juego";net?.fin();net=await red(sec,true,o=>H.llega(o),()=>H.manda(true));ultVo=P.vo?.k??0;ultEv=P.ev?.k??null;H.manda();clearInterval(H.reloj);H.reloj=setInterval(()=>H.tic(),250);micro=null;Sonar.permiso().then(v=>{micro=v;di("mic",{v});if(P.f==="busca"&&mio()?.rol==="busca")oido()})}
-async function entra(){vista="espera";pinta();micro=await Sonar.permiso();net?.fin();const hola=()=>net?.di({a:"hola",i:yo,n:nombre,mic:micro});let oi=0;net=await red(sec,false,o=>{oi=Date.now();if(o.P)recibe(o)},()=>hola());setTimeout(hola,300);clearInterval(entra.r);entra.r=setInterval(()=>{const y=mio();if(!y||!y.on||Date.now()-oi>8000)hola();else net.di({a:"late",i:yo});$("#net").hidden=Date.now()-oi<9000&&net.on();$("#net").textContent="Sin conexión con la sala. Reconectando…"},2500)}
+async function abre(){host=true;sec=sec||azar(8);history.replaceState(null,"","#"+sec);if(!P)H.nueva({...CFG});H.entra({i:yo,n:nombre,mic:null});vista="juego";net?.fin();net=await red(sec,true,o=>H.llega(o),()=>H.manda(true));ultVo=P.vo?.k??0;ultEv=P.ev?.k??null;H.manda();clearInterval(H.reloj);H.reloj=setInterval(()=>H.tic(),250);micro=null;Sonar.permiso().then(v=>{micro=v;di("mic",{v});guardaMicro();if(P.f==="busca"&&mio()?.rol==="busca")oido()})}
+async function entra(){vista="espera";pinta();micro=await Sonar.permiso();guardaMicro();net?.fin();const hola=()=>net?.di({a:"hola",i:yo,n:nombre,mic:micro});let oi=0;net=await red(sec,false,o=>{oi=Date.now();if(o.P)recibe(o)},()=>hola());setTimeout(hola,300);clearInterval(entra.r);entra.r=setInterval(()=>{const y=mio();if(!y||!y.on||Date.now()-oi>8000)hola();else net.di({a:"late",i:yo});$("#net").hidden=Date.now()-oi<9000&&net.on();$("#net").textContent="Sin conexión con la sala. Reconectando…"},2500)}
 const AC={
  crea(){if(!pideN())return;vista="aj";pinta()},ini(){vista="ini";pinta()},async entra(){if(!pideN())return;await entra()},async abre(){await abre();pinta()},
  plan(e){plan=e.dataset.v;CFG={...PLANES[plan]};guarda()},aj(e){CFG={...CFG,[e.dataset.k]:JSON.parse(e.dataset.v)};plan="";guarda()},prueba(e){const v=e.dataset.v,l=CFG.quePr;if(l.includes(v)&&l.length<2)return aviso("Deja al menos una prueba");CFG={...CFG,quePr:l.includes(v)?l.filter(x=>x!==v):TODAS.filter(x=>l.includes(x)||x===v)};plan="";guarda()},
