@@ -4,7 +4,7 @@ import os, wave, subprocess, json
 import numpy as np
 SR=44100; AQUI=os.path.dirname(os.path.abspath(__file__)); D=lambda *p:os.path.join(AQUI,*p)
 QUE={'hola':1,'entra1':2,'entra2':3,'bola1':4,'bola2':5,'bola3':6,'gana1':7,'gana2':8,'nadie1':9,'nadie2':10,'banca':11,'adios':12}
-ABUELA={'ab_llega':1,'ab_tiesos1':2,'ab_tiesos2':3,'ab_comer':4,'ab_zapa':5,'ab_empanao1':6,'ab_cruz':7,'ab_huele':8,'ab_bien':9}
+ABUELA={'ab_llega':1,'ab_tiesos1':2,'ab_tiesos2':3,'ab_comer':4,'ab_zapa':5,'ab_empanao1':6,'ab_cruz':7,'ab_huele':8,'ab_bien':9,'ab_empanao2':10,'ab_burrada':11,'ab_listos':12,'ab_caz':13,'ab_ciega':14,'ab_sarten':15,'ab_frio':16}
 db=lambda v:20*np.log10(max(v,1e-9))
 def rms(x): n=SR//50; return np.sqrt((x[:len(x)//n*n].reshape(-1,n)**2).mean(1))
 os.makedirs(D('cuki'),exist_ok=True); dur={}

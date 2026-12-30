@@ -15,6 +15,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - **Cole:** preguntas de primaria (1 punto), ESO (2) y bachiller (3). Quien falla no suma y va a la sartén.
 - **Montón:** no hay respuesta buena. Cada uno se lleva tantos puntos como gente haya puesto lo mismo. Quien va solo no suma y va a la sartén.
 - Quien va a la sartén defiende lo suyo en voz alta y se vota cuál es la más mierda: pierde un punto.
+- **La nevera:** las respuestas salen en táperes cerrados con un papelito, en baldas de más a menos puntos. Vale lo mismo «un paraguas», «mi paraguas» y «paraguas», en mayúsculas, en plural o sin tilde.
 - **Las voces:** Cuki se presenta en las combinadas y lleva el casino; la abuela regaña en la cocina. Cada frase suena en un solo móvil, el de quien le toca según lo que pase, y nunca en dos a la vez.
 - **El casino del horno:** apuestas con fichas de 0,2, 0,5 y 1, hasta 4 puntos, con Cuki, la zanahoria crupier. Si aciertas se multiplica lo apostado por la cuota, que calcula la app según lo que ha fallado cada uno en la partida. Si no, lo pierdes. A quien está a cero, la casa le fía 1.
 - **De la nevera al horno:** cuando entráis todos a la vez (a la ruleta, o a apostar por quien sale a la pizarra) la nevera se cierra, la cámara va al horno, se abre y entráis. Al salir, al revés. Tocando la pantalla se salta. Quien apuesta porque quiere entra con un fundido.

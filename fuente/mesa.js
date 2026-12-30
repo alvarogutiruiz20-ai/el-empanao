@@ -43,8 +43,13 @@ function numero(s){s=norma(s).replace(/^menos /,"-");if(/bajo cero/.test(s))s="-
 function dista(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
 /* Da igual en singular que en plural (nube y nubes, flor y flores, luz y luces) y con o sin artículo por medio (ir a la boda, ir a las bodas) */
 const raiz=w=>{if(/\d/.test(w)||w.length<4&&!/[aeiou]s?$/.test(w))return w;const quita=(x,r)=>x.length>3&&r.test(x)?x.slice(0,-1):x;w=quita(w,/s$/);w=quita(w,/e$/);return quita(w,/s$/).replace(/c$/,"z")};
-const plural=s=>s.replace(/-/g," ").split(" ").filter((x,i,l)=>l.length<2||!/^(el|la|los|las|un|una|unos|unas)$/.test(x)).map(raiz).join(" "),ROM=/\b[ivx]+$/;
-function mismo(a,b,falta=true){a=norma(a);b=norma(b);if(!a||!b)return false;const x=plural(a),y=plural(b);if(a===b||x===y||x.length>3&&x.replace(/ /g,"")===y.replace(/ /g,""))return true;if(!falta||/\d/.test(a+b)||ROM.test(a)||ROM.test(b))return false;const l=Math.min(a.length,b.length);return dista(a,b)<=(l>=11?2:l>=5?1:0)||dista(x,y)<=(Math.min(x.length,y.length)>=6?1:0)}
+/* Lo que no cambia lo que has puesto: «un paraguas», «mi paraguas», «el paraguas mío» y «con ese paraguas» son «paraguas». Nunca se queda en nada */
+const ARTI=/^(el|la|lo|los|las|un|una|uno|unos|unas|mi|mis|tu|tus|su|sus|nuestr[oa]s?|vuestr[oa]s?)$/,DELANTE=/^(a|al|en|con|de|del|para|por|est[ea]|est[oa]s|es[ea]|es[oa]s|aquel|aquell[oa]s?|algun|algun[oa]s?)$/,DETRAS=/^(mi[oa]s?|tuy[oa]s?|suy[oa]s?)$/;
+const pela=l=>{l=l.map(x=>x==="al"?"a":x==="del"?"de":x);const u=l.length-1;l=l.filter((x,i)=>i===u||!ARTI.test(x));while(l.length>1&&DETRAS.test(l[l.length-1]))l.pop();while(l.length>1&&DELANTE.test(l[0]))l.shift();return l};
+const plural=s=>pela(s.replace(/-/g," ").split(" ").filter(Boolean)).map(raiz).join(" "),ROM=/\b[ivx]+$/;
+/* Una letra bailada es una falta, pero no si es la primera («madre» y «padre») ni, al juntar respuestas, la que cambia de «hermano» a «hermana» */
+const sale=s=>s.replace(/^h(?=[aeiou])/,"").replace(/^ll/,"y").replace(/^v/,"b").replace(/^(q|k)/,"c").replace(/^z|^c(?=[ei])/,"s").replace(/^g(?=[ei])/,"j")[0];
+function mismo(a,b,falta=true){a=norma(a);b=norma(b);if(!a||!b)return false;const x=plural(a),y=plural(b);if(a===b||x===y||x.length>3&&x.replace(/ /g,"")===y.replace(/ /g,""))return true;if(!falta||/\d/.test(a+b)||ROM.test(a)||ROM.test(b))return false;if(sale(x)!==sale(y)||falta===2&&x.slice(0,-1)===y.slice(0,-1)&&/[ao]$/.test(x)&&/[ao]$/.test(y))return false;const l=Math.min(a.length,b.length);return dista(a,b)<=(l>=11?2:l>=5?1:0)||dista(x,y)<=(Math.min(x.length,y.length)>=6?1:0)}
 function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=numero(s);return q.r.some(r=>{const x=numero(r);return Math.abs(x-n)<1e-6})}
  const n=norma(s).split(" "),w=plural(norma(s)).split(" ");return q.r.some(r=>{if(mismo(r,s,q.as!=="Inglés"))return true;const t=norma(r);return t.length>3&&n.length<=6&&!n.includes("no")&&plural(t).split(" ").every(x=>w.includes(x))})}
 
@@ -81,8 +86,8 @@ function aPizarra(){const q=H.q;H.no=(H.ob||[]).filter(i=>i!==P.pz&&H.ap[i]==nul
 
 /* La nevera se abre: se juntan las respuestas iguales y se ve quién pringa */
 function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.resp[i]!=null||pj(i).on),R=i=>H.resp[i]||"";let g=[];
- if(P.pz||cole()){const b=ids.filter(i=>acierta(q,R(i))),m=mezcla(ids.filter(i=>!b.includes(i)));if(b.length)g.push({t:q.r[0],ids:b,ok:true});for(const i of m){const x=R(i)&&g.find(y=>!y.ok&&y.t&&y.ids.some(j=>q.ti==="num"&&!isNaN(numero(R(i)))?numero(R(j))===numero(R(i)):mismo(R(j),R(i))));x?x.ids.push(i):g.push({t:R(i),ids:[i],ok:false})}P.sol=q.r[0];P.sa=m}
- else{const num=q.ti==="num";for(const i of ids){const t=R(i),x=t&&g.find(y=>y.t&&(q.ti==="gente"?y.t===t:num&&!isNaN(numero(t))?numero(y.t)===numero(t):y.ids.some(j=>!(num&&!isNaN(numero(R(j))))&&mismo(R(j),t))));x?x.ids.push(i):g.push({t,ids:[i]})}
+ if(P.pz||cole()){const b=ids.filter(i=>acierta(q,R(i))),m=mezcla(ids.filter(i=>!b.includes(i)));if(b.length)g.push({t:q.r[0],ids:b,ok:true});for(const i of m){const x=R(i)&&g.find(y=>!y.ok&&y.t&&y.ids.some(j=>q.ti==="num"&&!isNaN(numero(R(i)))?numero(R(j))===numero(R(i)):mismo(R(j),R(i),2)));x?x.ids.push(i):g.push({t:R(i),ids:[i],ok:false})}P.sol=q.r[0];P.sa=m}
+ else{const num=q.ti==="num";for(const i of ids){const t=R(i),x=t&&g.find(y=>y.t&&(q.ti==="gente"?y.t===t:num&&!isNaN(numero(t))?numero(y.t)===numero(t):y.ids.some(j=>!(num&&!isNaN(numero(R(j))))&&mismo(R(j),t,2))));x?x.ids.push(i):g.push({t,ids:[i]})}
   if(P.rev){const mx=Math.max(...g.filter(y=>y.t).map(y=>y.ids.length),0);g.forEach(y=>y.ok=!(mx>1&&y.t&&y.ids.length===mx))}
   else if(num){const v=g.map(y=>numero(y.t)),s=ids.map(i=>numero(R(i))).filter(x=>!isNaN(x)).sort((a,b)=>a-b),md=s.length?(s[s.length-1>>1]+s[s.length>>1])/2:0,ds=v.map(x=>isNaN(x)?1/0:Math.abs(x-md)),mx=Math.max(...ds);g.forEach((y,k)=>y.ok=ds[k]<mx||mx===0)}
   else g.forEach(y=>y.ok=!!y.t&&y.ids.length>1);

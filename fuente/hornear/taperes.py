@@ -1,4 +1,4 @@
-"""Saca los diez táperes de su lámina de Canva (fila de arriba, comida rica: tr0-tr4; la de abajo, basura: tm0-tm4).
+"""Saca los diez táperes cerrados de su lámina de Canva (fila de arriba, comida rica: tr0-tr4; la de abajo, basura: tm0-tm4).
 La lámina va sobre blanco y, a 520 de 794, sobre negro: restando sale la transparencia exacta.  Uso: python taperes.py lamina.png"""
 import sys, os
 import cv2, numpy as np

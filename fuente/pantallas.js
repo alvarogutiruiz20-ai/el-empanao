@@ -86,6 +86,12 @@ const platos=(l,c="")=>`<div class="platos ${l.length>8?"mu":""} ${c}">${l.map(i
 const sig=(t="Seguir",d=0)=>{S.sd=d;return[pie(bt(t,"sig")),{d}]};
 /* Lo que hay dentro de cada táper: k va rotando para que no se repitan en la misma ronda */
 const TP=(ok,k)=>ARTE[(ok?"tr":"tm")+k%5];
+/* La nevera: cada balda es de unos puntos, de más a menos, con su etiqueta al principio. Caben dos táperes, o uno si es de mucha gente */
+const enNevera=R=>R.map((r,i)=>[r,i]).sort(([a,i],[b,j])=>(b.pt||0)-(a.pt||0)||!!b.ok-!!a.ok||i-j).map(x=>x[0]);
+const baldas=R=>{const B=[];enNevera(R).forEach((r,k)=>{const u=B[B.length-1],n=r.pt||0,g=r.ids.length>3;if(u&&u.n===n&&!u.g&&!g&&u.l.length<2)u.l.push(r);else B.push({k,n,g,l:[r]})});return B};
+const largo2=t=>t.length>34?"l":t.length>15?"m":"";
+const balda=(n,l)=>`<div class="bda ${n?"":"cero"}"><b class="pt">${n?"+"+pun(n):"0"}<small>${n===1?"punto":"puntos"}</small></b>${l.join("")}</div>`;
+const taper=(ok,k,t,c,q,d,x="")=>`<div class="tup ${ok?"":"mo"} ${q.length>3?"gr":""}" style="--r:${d}s"><div class="quien">${q.join("")}</div><div class="cj"><img class="tp" src="${TP(ok,k+(P?.r||0)*2)}" alt=""><p class="dice ${c}"><span>${t}</span></p></div>${x}</div>`;
 /* ── El casino del horno ──
  La zanahoria: g es la cara (ok, feliz, pena). Lo que dice cambia según las fichas que vas poniendo */
 const crupier=(g,k,d=0)=>`<div class="abu cru ${g}"><img src="${ARTE["za_"+g]}" alt=""><p>${(DICE[k]?DICE[k][((P?P.t+P.pl.length:0)+d)%DICE[k].length]:k).split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ")}</p></div>`;
@@ -150,7 +156,7 @@ lista(){if(pj(yo).ok||hecho().bo){const b=P.bo[yo];return["lst","puerta",cab("La
  const T=TIPOS(),t=T.find(x=>x[0]===S.k)||T[0],l=otros(),v2=vale(S.l),puede=S.id&&(S.k!=="mas"||S.id2&&S.id2!==S.id);
  return["lst "+(S.l.length?"con":""),"puerta",cab(S.l.length?"Tu lista":"Tu lista de la compra",S.l.length?`${S.l.length} de 4`:""),
  crupier(S.l.length>1?"feliz":"ok",S.l.length>3?"cr_llena":S.l.length>1?"cr_vale":S.l.length?"cr_una":dichoV("hola")||"cr_lista"),
- `<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${S.l.length?`<ul>${S.l.map((x,i)=>`<li><span class="${S.nuevo===i?"boli":""}">${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>De 2 a 4 cosas que vayan a pasar. Si aciertas todas, robas puntos.</p>`}<p class="vale">${v2?`Vale ${ptos(v2)}`:S.l.length?"Falta otra por lo menos":""}</p></div>`,
+ `<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${S.l.length?`<ul>${S.l.map((x,i)=>`<li><span class="${S.nuevo===i?"boli":""}">${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>De 2 a 4 cosas que vayan a pasar. Si aciertas todas, robas puntos.</p>`}<p class="vale">${v2?`Si sale, robas ${pun(v2)}. Si no, pierdes ${pun(v2)}.`:S.l.length?"Falta otra por lo menos":""}</p></div>`,
  S.l.length<4?`<div class="caj arma"><div class="tipos">${T.map(x=>`<button data-a="tipo:${x[0]}" aria-pressed="${x[0]===S.k}">${x[1]}</button>`).join("")}</div>${caras(l,S.id,"quien")}${S.k==="mas"?`<p>…acaba con más puntos que…</p>${caras(l.filter(i=>i!==S.id),S.id2,"quien2")}`:""}${t[2]?`<div class="seg">${t[2].map(n=>`<button data-a="cuantas:${n}" aria-pressed="${S.n===n}">${n}</button>`).join("")}</div>`:""}</div>`:"",
  (ap=>pie(S.l.length<2?ap:S.l.length>3?bt("Pegarla en la nevera","compra"):`<div class="dos">${ap}${bt("Pegarla","compra")}</div>`,S.l.length?"":txt("Hoy no apuesto","nocompra")))(bt("Apuntar","apuntapron",puede?"":"disabled","ama"))]},
 
@@ -169,7 +175,7 @@ directo(){const h=hecho();const ya=pj(yo).ok||h.d!=null;return["cas","horno",cab
 
 abre(){const R=P.rows,pz=P.pz,paso=1.15,fin=R.length*paso+.9,m=pv(),tx=t=>P.q.ti==="gente"?pj(t).n:t,n=P.sa.length;
  return["","dentro",cab(pz?"A la pizarra":P.rev?"Ronda al revés":"¿Qué habéis puesto?"),ventana(),nota(P.q.t,etiq(P.q),"peq"),m.ch?`<div class="ven yo"><p>Esta era la pregunta de los demás. <b>Ve pensando qué dices.</b></p></div>`:"",
- ...R.map((r,i)=>[`<div class="bal ${r.ok?"":"mo"}"><img class="tp" src="${TP(r.ok,R.slice(0,i).filter(x=>!x.ok===!r.ok).length+P.r*2)}" alt=""><div><p class="dice ${largo(tx(r.t||""))}">${r.t?esc(tx(r.t)):"En blanco"}</p><div class="quien">${r.ids.map(id=>`<span>${cara(id)}<b>${N(id)}</b></span>`).join("")}</div>${r.pt?`<b class="pt">+${r.pt}</b>`:""}${r.va?`<small>La dais por buena</small>`:""}${!r.ok&&!P.rev&&r.t?(l=>l.length?`<button class="val" data-a="valida:${l.join()}" aria-pressed="${S.va.includes(l[0])}">Dar por buena${P.va[l[0]]?` (${P.va[l[0]]})`:""}</button>`:"")(r.ids.filter(id=>id!==yo)):""}</div></div>`,{d:.7+i*paso,c:"balda"}]),
+ ...baldas(R).map(({k,n:pt,l})=>[balda(pt,l.map((r,x)=>taper(r.ok,k+x,r.t?esc(tx(r.t)):"En blanco",largo2(tx(r.t||"")),r.ids.map(id=>`<span>${cara(id)}<b>${N(id)}</b></span>`),.7+(k+x)*paso,(r.va?`<small>La dais por buena</small>`:"")+(!r.ok&&!P.rev&&r.t?(l=>l.length?`<button class="val" data-a="valida:${l.join()}" aria-pressed="${S.va.includes(l[0])}">Dar por buena${P.va[l[0]]?` (${P.va[l[0]]})`:""}</button>`:"")(r.ids.filter(id=>id!==yo)):"")))),{d:.5+k*paso,c:"balda"}]),
  P.sol?[`<div class="sol"><small>La buena era</small><p>${esc(P.sol)}</p></div>`,{d:fin}]:"",dichoV("ab_")?[abuela("ceja",dichoV("ab_")),{d:fin+.4}]:"",
  sig(pz||P.rev?"Seguir":n>1||n&&P.ven?"¡A la sartén!":"Seguir",fin+.3)]},
 
