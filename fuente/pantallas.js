@@ -101,7 +101,7 @@ const aS=a=>{const n=SITIO[a][0].length,c=corS(a);return n===1||a==="r"||a==="n"
 /* Lo que canta la mesa cuando sale */
 const canta=k=>k?`¡El ${k}! ${ROJOS.includes(k)?"Rojo":"Negro"}, ${k%2?"impar":"par"} y ${k<19?"del 1 al 18":"del 19 al 36"}.`:"¡El cero!";
 /* Lo mismo, corto, para cuando hay varias seguidas */
-const corS=a=>({r:"rojo",n:"negro",p:"par",i:"impar",f:"mitad 1-18",g:"mitad 19-36",d1:"docena 1-12",d2:"docena 13-24",d3:"docena 25-36",c1:"1.ª columna",c2:"2.ª columna",c3:"3.ª columna"})[a]||(l=>[,l[0],`entre ${l[0]} y ${l[1]}`,`fila ${l[0]}-${l[2]}`,`esquina ${l[0]}-${l[3]}`,,`del ${l[0]} al ${l[5]}`][l.length])(SITIO[a][0]);
+const corS=a=>String(({r:"rojo",n:"negro",p:"par",i:"impar",f:"mitad 1-18",g:"mitad 19-36",d1:"docena 1-12",d2:"docena 13-24",d3:"docena 25-36",c1:"1.ª columna",c2:"2.ª columna",c3:"3.ª columna"})[a]||(l=>[,l[0],`entre ${l[0]} y ${l[1]}`,`fila ${l[0]}-${l[2]}`,`esquina ${l[0]}-${l[3]}`,,`del ${l[0]} al ${l[5]}`][l.length])(SITIO[a][0])).replace(/\d+-\d+/,m=>`<i class="nw">${m}</i>`);
 const colorR=n=>+n?ROJOS.includes(+n)?"ro":"ne":"ze",colorF=n=>n>=1?1:n>=.5?.5:.2;
 const PX=x=>+((x+1.24)/4.24*100).toFixed(2),PY=y=>+(y/14*100).toFixed(2),dondeS=a=>[PX(SITIO[a][1]),PY(SITIO[a][2])];
 const CELDAS=(()=>{const c=(x,y,w,h,k,o,t)=>`<i class="ce ${k}" ${o} style="left:${PX(x)}%;top:${PY(y)}%;width:${(w/4.24*100).toFixed(2)}%;height:${(h/14*100).toFixed(2)}%">${t}</i>`;let h=c(0,0,3,1,"ze",'data-n="0"',"<b>0</b>");

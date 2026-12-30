@@ -213,3 +213,4 @@ header h2.lar{font-size:2.35rem}.volver,#mudo{width:max(4.5rem,42px);height:max(
 .mult{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}.mult li{display:flex;justify-content:space-between;align-items:center;font-size:1.7rem;font-weight:700}.mult b{font:2.3rem/1 Lilita;color:var(--rd)}
 .ejt2{width:29rem;max-width:100%;margin:0 auto}.ejt2 .pa,.ejt2 .pano:not(.vivo) .pa{height:min(33rem,39vh);min-height:0}.ejt2 .fp{--l:2.8rem}.ejm{position:absolute!important;width:4.6rem;height:4.6rem;margin:-2.3rem;z-index:5;animation:lleva 5s infinite}@keyframes lleva{0%{left:92%;top:104%;opacity:0}8%{opacity:1}38%,52%{left:76.4%;top:57.1%}80%,94%{left:52.8%;top:64.3%;opacity:1}100%{left:52.8%;top:64.3%;opacity:0}}
 .ejt2 .mini5 svg{width:2.4rem;height:1.7rem}.ejt2 .mini5 span{font-size:1.45rem;gap:.15rem}
+.nw{white-space:nowrap;font-style:normal}

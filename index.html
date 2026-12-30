@@ -222,6 +222,7 @@ header h2.lar{font-size:2.35rem}.volver,#mudo{width:max(4.5rem,42px);height:max(
 .mult{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}.mult li{display:flex;justify-content:space-between;align-items:center;font-size:1.7rem;font-weight:700}.mult b{font:2.3rem/1 Lilita;color:var(--rd)}
 .ejt2{width:29rem;max-width:100%;margin:0 auto}.ejt2 .pa,.ejt2 .pano:not(.vivo) .pa{height:min(33rem,39vh);min-height:0}.ejt2 .fp{--l:2.8rem}.ejm{position:absolute!important;width:4.6rem;height:4.6rem;margin:-2.3rem;z-index:5;animation:lleva 5s infinite}@keyframes lleva{0%{left:92%;top:104%;opacity:0}8%{opacity:1}38%,52%{left:76.4%;top:57.1%}80%,94%{left:52.8%;top:64.3%;opacity:1}100%{left:52.8%;top:64.3%;opacity:0}}
 .ejt2 .mini5 svg{width:2.4rem;height:1.7rem}.ejt2 .mini5 span{font-size:1.45rem;gap:.15rem}
+.nw{white-space:nowrap;font-style:normal}
 
 </style><style id="micara"></style></head><body>
 <div id="fondo" aria-hidden="true"><i class="mes"></i><i class="sar"></i><i class="den"></i><i class="hor"></i><i class="coc"></i></div>
@@ -3663,7 +3664,7 @@ const aS=a=>{const n=SITIO[a][0].length,c=corS(a);return n===1||a==="r"||a==="n"
 /* Lo que canta la mesa cuando sale */
 const canta=k=>k?`¡El ${k}! ${ROJOS.includes(k)?"Rojo":"Negro"}, ${k%2?"impar":"par"} y ${k<19?"del 1 al 18":"del 19 al 36"}.`:"¡El cero!";
 /* Lo mismo, corto, para cuando hay varias seguidas */
-const corS=a=>({r:"rojo",n:"negro",p:"par",i:"impar",f:"mitad 1-18",g:"mitad 19-36",d1:"docena 1-12",d2:"docena 13-24",d3:"docena 25-36",c1:"1.ª columna",c2:"2.ª columna",c3:"3.ª columna"})[a]||(l=>[,l[0],`entre ${l[0]} y ${l[1]}`,`fila ${l[0]}-${l[2]}`,`esquina ${l[0]}-${l[3]}`,,`del ${l[0]} al ${l[5]}`][l.length])(SITIO[a][0]);
+const corS=a=>String(({r:"rojo",n:"negro",p:"par",i:"impar",f:"mitad 1-18",g:"mitad 19-36",d1:"docena 1-12",d2:"docena 13-24",d3:"docena 25-36",c1:"1.ª columna",c2:"2.ª columna",c3:"3.ª columna"})[a]||(l=>[,l[0],`entre ${l[0]} y ${l[1]}`,`fila ${l[0]}-${l[2]}`,`esquina ${l[0]}-${l[3]}`,,`del ${l[0]} al ${l[5]}`][l.length])(SITIO[a][0])).replace(/\d+-\d+/,m=>`<i class="nw">${m}</i>`);
 const colorR=n=>+n?ROJOS.includes(+n)?"ro":"ne":"ze",colorF=n=>n>=1?1:n>=.5?.5:.2;
 const PX=x=>+((x+1.24)/4.24*100).toFixed(2),PY=y=>+(y/14*100).toFixed(2),dondeS=a=>[PX(SITIO[a][1]),PY(SITIO[a][2])];
 const CELDAS=(()=>{const c=(x,y,w,h,k,o,t)=>`<i class="ce ${k}" ${o} style="left:${PX(x)}%;top:${PY(y)}%;width:${(w/4.24*100).toFixed(2)}%;height:${(h/14*100).toFixed(2)}%">${t}</i>`;let h=c(0,0,3,1,"ze",'data-n="0"',"<b>0</b>");
