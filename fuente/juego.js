@@ -5,7 +5,7 @@ let trozos=[],clave="",ultT=0;
 function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.voto=S.ac=S.ru="";S.mon=0;S.ulR=MIO.a?.ru||S.ulR;S.fs=null;S.da={};S.va=[];S.edita=false;S.chu=false;if(!P||P.f!=="sala")S.nota=false}
  const[c,fondo,...b]=(echado?V.fuera:V[v])(),a=$("#app"),nueva=k0!==clave,foco=document.activeElement?.id,quito=nueva&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"");
  const vi=nueva?traslado(fondo):0;if(nueva)vocea();efectos();a.className=c;pasaA(fondo,vi);document.body.classList.toggle("mon",P?!cole():modo==="monton");
- if(nueva){if(quito)document.activeElement.blur();funde(a);trozos=[];clave=k0;scrollTo(0,0)}
+ if(nueva){if(quito)document.activeElement.blur();funde(a);trozos=[];clave=k0;scrollTo(0,0);setTimeout(pulso,600)}
  b.forEach((x,i)=>{const[h,o={}]=Array.isArray(x)?x:[x];if(trozos[i]===h)return;let d=a.children[i];if(!d){d=document.createElement("div");d.className="t "+(o.c||"");const de=(o.d??i*.05)+Math.max(0,vi-.1)+"s";d.style.animationDelay=de;d.style.setProperty("--d",de);a.append(d)}else{d.style.setProperty("--d","0s");d.classList.add("ya")}
   const f=d.querySelector(".caras"),sx=f?.scrollLeft;d.innerHTML=h;trozos[i]=h;if(sx&&d.querySelector(".caras"))d.querySelector(".caras").scrollLeft=sx;
   for(const e of d.querySelectorAll("textarea,input[type=text]")){if(e.id==="nombre")e.value=gente[0].n;if(e.id==="resp"&&S.resp?.[0]===P.t)e.value=S.resp[1]}
@@ -18,7 +18,7 @@ function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.
 /* La pantalla de antes se queda un suspiro encima y se funde */
 let fant=null;function funde(a){fant?.remove();fant=null;const y=scrollY;if(calma||!clave||!a.children.length||a.querySelector(".cal")){a.textContent="";return}
  const f=fant=document.createElement("div");f.className="fant "+a.className;f.setAttribute("aria-hidden","true");f.inert=true;f.style.top=-y+"px";f.append(...a.childNodes);for(const e of f.querySelectorAll("[id],[data-a],[data-id]")){e.removeAttribute("id");e.removeAttribute("data-a");e.removeAttribute("data-id")}
- a.after(f);f.animate([{opacity:1},{opacity:0,transform:"scale(.985)"}],{duration:190,easing:"ease-out",fill:"forwards"}).onfinish=()=>{f.remove();if(fant===f)fant=null}}
+ a.after(f);f.animate([{opacity:1},{opacity:0}],{duration:190,easing:"ease-out",fill:"forwards"}).onfinish=()=>{f.remove();if(fant===f)fant=null}}
 /* Lo que acaba de aparecer entra con gracia: el filete que cae en la encimera, quien ya ha pegado su respuesta… */
 let vistos=new Set();
 function estrena(nueva){const l=new Set();if(vivo()){if(P.f==="sala")for(const e of document.querySelectorAll(".crudos>div")){const k="s"+e.dataset.id;l.add(k);if(!vistos.has(k)){const r=nueva?l.size*90:0;mueve(e,[{transform:"translateY(-75vh) rotate(-40deg)"},{transform:"none",offset:.55,easing:"ease-out"},{transform:"scale(1.18,.72) translateY(1.4rem)",offset:.66},{transform:"translateY(-1.6rem) scale(.95,1.06)",offset:.82},{transform:"none"}],{duration:760,delay:r,fill:"backwards",easing:"ease-in"});setTimeout(()=>{Son.toca("plof");const b=e.getBoundingClientRect();Fx.harina(b.left+b.width/2,b.bottom-20,7)},r+430)}}
@@ -169,5 +169,11 @@ mide();pinta();addEventListener("hashchange",()=>{if(location.hash.slice(1)!==hs
 window.atras=()=>A.atras();
 if(!APP){const arma=()=>{if(history.state!=="em"&&!yendo)history.pushState("em","",location.pathname+location.search+(hs?"#"+hs:""))};document.addEventListener("click",arma,true);
  addEventListener("popstate",()=>{if(history.state==="em")return;if(A.atras())arma();else history.back()})}
-setTimeout(()=>{librerias();telon("dentro","sarten","pizarra","fresa","horno")},450);
+/* Todo lo que se pueda dejar hecho se hace en la portada, de trocito en trocito y solo cuando el móvil está libre, para que ninguna pantalla se pare la primera vez que se abre */
+const DIB={},cueceD=async k=>{if(DIB[k])return;const i=DIB[k]=new Image();i.src=await trae(k);await i.decode().catch(()=>{})},cuelga=async k=>{await cueceD(k);telon(k)},rato1=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,50);
+{const L=[...Array.from({length:4},()=>()=>Son.prepara()),()=>cuelga("dentro"),...["tr0","tr1","tr2","tr3","tr4","tm0","tm1","tm2","tm3","tm4"].map(k=>()=>cueceD(k)),()=>cuelga("sarten"),traeLibrerias,...[["ejc",1],["ejl",0],["ejr",2],["ejc",5]].map(([i,n])=>()=>hornea(i,n)),...["fresa","pizarra","horno","aula"].map(k=>()=>cuelga(k)),...["chopped","limon","chuleta","papelplata","corona","za_ok","za_feliz","za_pena","ab_ceja","ab_risa","ab_furia","ru_cuenco","ru_plato","ru_luz","ru_bola"].map(k=>()=>cueceD(k))];
+ let toque=0;const nota=()=>{toque=Date.now()};addEventListener("pointerdown",nota,true);
+ const va=async()=>{if(!L.length)return removeEventListener("pointerdown",nota,true);if(Date.now()-toque<900)return setTimeout(va,300);try{await L.shift()()}catch(e){console.error(e)}setTimeout(()=>rato1(va),16)};setTimeout(()=>rato1(va),120)}
+/* Si dos pantallas seguidas van a tirones de verdad, se quitan los adornos que no paran */
+let nLento=0,mirando=0;function pulso(){if(mirando||calma||document.hidden||document.body.classList.contains("flojo"))return;mirando=1;const l=[];let u=0;const g=n=>{if(u)l.push(n-u);u=n;if(l.length<40)return requestAnimationFrame(g);mirando=0;l.sort((a,b)=>a-b);if(document.hidden||l[24]<27)nLento=0;else if(++nLento>1)document.body.classList.add("flojo")};requestAnimationFrame(g)}
 if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Mus,Fx,acierta,mismo,numero,LCOLE,LMON,estado,vale,cambio,pinta,yo,llama:(f)=>eval(f)};

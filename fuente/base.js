@@ -9,6 +9,8 @@ const mezcla=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[
 const lista=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" y "+l.at(-1);
 /* Las librerías van dentro de la página, pero no se leen hasta que hacen falta */
 let puestas=false;function librerias(){if(puestas)return;puestas=true;const e=document.createElement("script");e.textContent=document.getElementById("libs").textContent;document.head.append(e);document.getElementById("libs").remove()}
+/* En los ratos libres se leen en segundo plano; si alguien entra a una partida antes, librerias las pone al momento */
+function traeLibrerias(){if(puestas)return;const e=document.createElement("script"),t=document.getElementById("libs");e.src=URL.createObjectURL(new Blob([t.textContent],{type:"text/javascript"}));e.onload=()=>{if(!puestas){puestas=true;t.remove()}};document.head.append(e)}
 /* Mensajes cifrados por dos servidores públicos a la vez. La clave va en el enlace, detrás de la almohadilla, y no sale de los móviles.
    En la app de Android, el móvil que crea la partida puede hacer de servidor por wifi, sin internet: los demás abren la página que sirve, en /w. */
 const APP=window.EmpanaoApp,LOCAL=!APP&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);

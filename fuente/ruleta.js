@@ -26,10 +26,10 @@ let girando=null;function giraRueda(num,sem,ya=0){girando=null;const R=document.
  for(let i=calma?pasos:0;i<=pasos;i++){const t=i/60,o=calma?0:i/pasos,[inc,ta,su]=camara(calma?F:t),b=J.en(t),co=Math.cos(inc*Math.PI/180),tn=Math.tan(inc*Math.PI/180),x=Math.sin(b.f)*b.r*W,y=-Math.cos(b.f)*b.r*W,ex=1+Math.max(0,b.h)*1.6;
   if(calma||i%3===0)K.cam.push({offset:o,transform:`translateY(${(su*W*2/100+so*.55*ab(t)).toFixed(1)}px) rotateX(${inc.toFixed(2)}deg) scale(${(ta/AMP).toFixed(4)})`});
   if(!calma&&i%3===0)K.mia.push({offset:o,transform:`translateY(${(so*ab(t)).toFixed(1)}px)`});
-  K.pla.push({offset:o,transform:`rotate(${J.pl(t).toFixed(4)}rad)`});
+  if(i%2===0)K.pla.push({offset:o,transform:`rotate(${J.pl(t).toFixed(4)}rad)`});
   K.bol.push({offset:o,transform:`translate(${x.toFixed(1)}px,${(y-(b.z+.028)*W*tn).toFixed(1)}px) scale(${ex.toFixed(3)},${(ex/co).toFixed(3)})`});
-  K.som.push({offset:o,opacity:(.62-Math.min(.4,b.h*3)).toFixed(2),transform:`translate(${(x+b.h*W*.35+W*.008).toFixed(1)}px,${(y+b.h*W*.3+W*.01).toFixed(1)}px) scale(${(1+b.h*2.4).toFixed(3)})`})}
- const L=[[c,K.cam],[R.querySelector(".pla"),K.pla],[R.querySelector(".somb"),K.som],...[...R.querySelectorAll(".bolita")].map(e=>[e,K.bol,(+e.style.getPropertyValue("--e")||0)*22])];
+  if(calma||i%2===0)K.som.push({offset:o,opacity:(.62-Math.min(.4,b.h*3)).toFixed(2),transform:`translate(${(x+b.h*W*.35+W*.008).toFixed(1)}px,${(y+b.h*W*.3+W*.01).toFixed(1)}px) scale(${(1+b.h*2.4).toFixed(3)})`})}
+ const L=[[c,K.cam],[R.querySelector(".pla"),K.pla],[R.querySelector(".somb"),K.som],...[...R.querySelectorAll(".bolita")].map(e=>[e,+e.style.getPropertyValue("--e")&&!calma?K.bol.filter((_,i)=>i%2===0):K.bol,(+e.style.getPropertyValue("--e")||0)*22])];
  if(mi&&!calma)L.push([mi,K.mia]);
  if(calma){for(const[e,k]of L){const{offset,...z}=k[0];Object.assign(e.style,z)}return J}
  girando={num,sem,t0:performance.now()-N,W};
