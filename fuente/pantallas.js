@@ -183,7 +183,7 @@ abre(){const R=P.rows,pz=P.pz,paso=1.15,fin=R.length*paso+.9,m=pv(),tx=t=>P.q.ti
 
 sarten(){const id=P.ord[P.i],r=P.rows.find(x=>x.ids.includes(id)),t=r?.t||"",yoS=id===yo;return["fri","sarten",cab(yoS?"¡A la sartén!":`${N(id)}, a la sartén`,reloj()),ventana(),
  `<div class="fuego"><div class="bur grita">${t?`«${esc(P.q.ti==="gente"?pj(t).n:t)}»`:"No ha puesto nada"}</div><button class="vira" data-a="sig" aria-label="Sacar de la sartén">${filete(id,nivel(pj(id).pts),"salta")}</button></div>`,
- caj(`<p class="q">${esc(P.q.t)}</p><p><b>${yoS?"Defiende tu respuesta en voz alta.":`${N(id)} tiene que defenderla en voz alta.`}</b>${P.ord.length>1?` ${P.i+1} de ${P.ord.length}.`:""}</p>`),[pista("Toca el filete para sacarlo"),{d:4}]]},
+ caj(`<p class="q">${esc(P.q.t)}</p><p><b>${yoS?"Defiende tu respuesta en voz alta para que no te voten.":`${N(id)} la defiende en voz alta.`}</b>${yoS?"":" Luego votáis la más mierda, que pierde 1 punto."}${P.ord.length>1?` ${P.i+1} de ${P.ord.length}.`:""}</p>`),[pista("Toca el filete para sacarlo"),{d:4}]]},
 
 vota(){const h=hecho(),ya=pj(yo).ok||h.v,l=P.sa.filter(i=>i!==yo),unico=P.sa.length<2;return["","mesa",cab("A votar",reloj()),ventana(),ya?abuela("ceja",frase("espera"))+"":"",ya?espera():"",
  !ya&&!unico?caj(`<h3>¿Cuál es la más mierda?</h3><div class="opc">${l.map(i=>{const r=P.rows.find(x=>x.ids.includes(i));return`<button data-a="voto:${i}" aria-pressed="${S.voto===i}">${cara(i)}<span><b>${N(i)}</b>${r?.t?esc(P.q.ti==="gente"?pj(r.t).n:r.t):"En blanco"}</span></button>`}).join("")}</div>`):"",
