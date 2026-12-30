@@ -63,6 +63,8 @@ const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null
   ruido(1150,1.1,.13,.25,td-.2,{f2:520,eco:0});ruido(300,.9,.12,.3,td+.4,{f2:170,eco:0});let t=.05;while(t<td){const u=t/td;tono(1250+R()*260-u*350,1050-u*250,.035+.03*u,.001,.02,{t,tipo:"triangle",eco:0});t+=.035+.075*u*u}
   ruido(520,1.2,.08,.02,t1-td,{t:td,f2:900,eco:0});golpes.forEach((g,i)=>G(g,[.17,.26,.2,.15,.1][i]));G(tq,.12);G(tq+.09,.06);for(let k=0;k<5;k++)tono(1900,1700,.02,.001,.015,{t:tq+.3+k*.2+k*k*.02,tipo:"triangle",eco:0})},
  zanahoria(n=4){habla(n,330,.6)},
+ vuelo(){ruido(240,.8,.5,.5,.6,{f2:1100})},
+ campanilla(){metal(1568,0,.22,1);metal(2093,.09,.24,1.3)},
  portón(x){if(x){ruido(420,.8,.4,.02,.2);golpe(.16,84,1);return}metal(720,0,.07,.3);ruido(260,.9,.5,.08,.4,{f2:620});golpe(.34,66,.9);ruido(3800,.5,.14,.2,.9,{t:.3,f2:1500})},
  moneda(){metal(2300,0,.13,.4);metal(3050,.08,.13,.5)},
  susurro(){for(let i=0;i<5;i++)ruido(3600+R()*1800,1.6,.09,.02,.07,{t:i*.11,eco:0})},

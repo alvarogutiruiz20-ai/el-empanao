@@ -1,0 +1,11 @@
+/* La zanahoria en cada pantalla y el viaje a la pizarra, a su velocidad; y tocar para saltárselo */
+import {b,er,U} from './util.mjs';import fs from 'fs';const D='/tmp/cuki';fs.mkdirSync(D,{recursive:true});
+const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,hasTouch:true});await c.addInitScript(`localStorage.setItem("em_o",JSON.stringify({v:3,tope:40,rul:true,comb:false}))`);const p=await c.newPage();p.setDefaultTimeout(9000);await p.goto(U);await p.click('[data-a="nueva:cole"]');await p.fill('#nombre','Álvaro');await p.click('[data-a=crea]');await p.waitForSelector('.qr');
+const e=s=>p.evaluate(s=>prueba.llama(s),s),f=n=>p.screenshot({path:`${D}/${n}.png`}),w=t=>p.waitForTimeout(t);
+await e(`(()=>{const N=['Marta','Javi','Lola'];for(let i=0;i<3;i++){const id=('00000000000'+(i+1).toString(16)).slice(-12);P.pl.push({id,n:N[i],h:'',on:true,pts:3,ok:false,c:i+1})}H.vis=new Proxy({},{get:()=>Date.now()});empieza();[21,16.4,12,18.5].forEach((x,i)=>P.pl[i].pts=x);cambio()})()`);await w(1200);
+await e(`H.q=LCOLE.find(q=>q.n==='B');P.pz=P.pl[1].id;H.ob=P.pl.map(p=>p.id);escena('apuesta',{q:{n:'B',as:H.q.as},cu:{1:2.4,0:1.5},est:[1,3]},34);cambio()`);await w(2900);await f('1entra');await w(2200);await f('2apuesta');
+await e(`aPizarra();cambio()`);await w(300);await f('3sale');await w(3600);await f('4pizarra');
+await e(`escena('directo',{cu:Object.fromEntries(P.pl.map(p=>[p.id,2]))},25);cambio()`);await w(150);console.log('suelta sin viaje:',await e('!vj'));await w(1300);await f('5directo');await e(`escena('abre',{rows:[]});cambio()`);await w(150);console.log('vuelta sin viaje:',await e('!vj'));
+await e(`escena('recuento',{vot:{s:3,n:4,q:75,ok:false},tir:0},6);cambio()`);await w(3000);await f('6recuento');
+await e(`P.tir=0;escena('ruleta',{tir:1,gan:null,fic:{}},79);cambio()`);await w(700);console.log('viaja:',await e('!!vj'));await p.mouse.click(190,400);await w(500);console.log('al tocar se salta:',await e('!vj&&$("#viaje").hidden'),await p.evaluate(()=>[...document.querySelectorAll('#app>.t')].map(e=>getComputedStyle(e).opacity).join()));await f('7ruleta');
+await e(`P.vot={s:4,n:4,q:100,ok:true};escena('otra',{},25);cambio()`);await w(1300);await f('8otra');await e(`salir?.()`).catch(()=>{});console.log(er);await b.close();

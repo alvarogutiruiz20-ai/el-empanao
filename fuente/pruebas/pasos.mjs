@@ -1,0 +1,9 @@
+/* Cuántos fotogramas pierde el viaje en un móvil lento, la primera vez y a la vuelta. Uso: node pasos.mjs [freno] */
+import {b,er,U} from './util.mjs';const fr=+process.argv[2]||6;
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});await c.addInitScript(`localStorage.setItem("em_o",JSON.stringify({v:3,tope:40,rul:true,comb:false}))`);const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(U);await p.click('[data-a="nueva:monton"]');await p.fill('#nombre','Álvaro');await p.click('[data-a=crea]');await p.waitForSelector('.qr');
+const e=s=>p.evaluate(s=>prueba.llama(s),s);
+await e(`(()=>{const N=['Marta','Javi','Lola','Dani'];for(let i=0;i<4;i++){const id=('00000000000'+(i+1).toString(16)).slice(-12);P.pl.push({id,n:N[i],h:'',on:true,pts:3,ok:false,c:i+1})}H.vis=new Proxy({},{get:()=>Date.now()});empieza();[21,16.4,12,18.5,9].forEach((x,i)=>P.pl[i].pts=x);cambio()})()`);
+const s=await c.newCDPSession(p);await s.send('Emulation.setCPUThrottlingRate',{rate:fr});await e(`escena('otra',{},25);cambio()`);await p.waitForTimeout(3000);
+const mide=async(q,n)=>{await e(q);const l=await p.evaluate(()=>new Promise(r=>{const l=[];let a=performance.now();const f=t=>{const n=performance.now();l.push(n-a);a=n;document.body.classList.contains('envia')?requestAnimationFrame(f):r(l)};requestAnimationFrame(f)}));const T=l.reduce((a,b)=>a+b,0);console.log(n,'fps',(l.length/T*1000).toFixed(0),'peor',Math.max(...l).toFixed(0),'ms; más de 34 ms:',l.filter(x=>x>34).length,'de',l.length,'dura',(T/1000).toFixed(2));await p.waitForTimeout(1500)};
+await mide('ruleta();cambio()','ida');const op=await p.evaluate(()=>[...document.querySelectorAll('#app>.t')].map(e=>getComputedStyle(e).opacity).join());console.log('visible',op);
+await mide('H.fin=0;P.f="gira";P.x.tope=99;ronda();cambio()','vuelta');console.log(er);await b.close();
