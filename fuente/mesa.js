@@ -12,16 +12,16 @@ const pj=id=>P?.pl.find(p=>p.id===id)||EJ[id]||{n:"Alguien",id:"",c:0,pts:0},viv
 const limpia=(s,n)=>String(s||"").replace(/\s+/g," ").trim().slice(0,n),dado=n=>Math.random()*n|0;
 let eK=0,eT=0;
 function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}
- P.left=H.fin?Math.max(0,H.fin-Date.now()):0;eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
+ P.left=H.fin?Math.max(0,H.fin-Date.now()):0;P.te=Date.now()-(H.t0||0);eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
 let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"||P.adios?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
 function cambio(){if(host&&P.f==="sala")ajustes();if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
 /* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
-const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
+const escena=(f,o={},seg=0)=>{const de=P.f,tir=P.tir;P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o);reparteVoz(de,tir)};
 const mesaNueva=modo=>{P={v:REGLAS,modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
 /* La meta recomendada, si no se ha elegido a mano (tope 0). En Cole lo que se gana no depende de cuántos seáis; en Montón, cuantos más, más puntos por ronda */
 const metaDe=(n,m=P?.modo)=>m==="cole"||n<5?25:n<8?40:60;
 const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]));P.x.tope||=metaDe(P.pl.length)};
-function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
+function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",hola:0,vt:{},prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
 
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
@@ -192,7 +192,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
 /* ── Llega lo que quiere hacer un móvil (el propio incluido) ── */
 function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if(m.foto){if(typeof m.foto==="string"&&/^data:image\/(jpeg|webp);base64,[\w+/=]+$/.test(m.foto)&&m.foto.length<90000&&P.pl.some(p=>p.id===m.id)){H.fotos[m.id]={h:m.h,d:m.foto};pj(m.id).h=m.h;ponFoto(m.id,m.h,m.foto);cambio()}return}
- if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();
+ if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();(H.su??={})[m.id]=m.su;
  if(m.adios){const q=P.pl.find(x=>x.id===m.id);if(!q)return;H.vis[m.id]=0;if(P.f==="sala")P.pl=P.pl.filter(x=>x!==q);else q.on=false;mira();return cambio()} /* se ha salido */
  let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
  if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:INICIO,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}

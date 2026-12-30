@@ -35,5 +35,5 @@ function viaje(ida,den,rotulo){if(calma||!Element.prototype.animate||document.hi
  yo.r=setTimeout(()=>yo.acaba(),T*1000);return T}
 /* ¿Toca viajar? Solo si van todos: a la ruleta y a apostar por quien sale a la pizarra. Quien apuesta porque quiere entra con un fundido */
 let dentroH=false;function traslado(k){if(k===sitio||v!=="sala"||!P||calmaSitio){if(vj&&(v!=="sala"||!P||k!==sitio))vj.acaba();if(k!=="horno")dentroH=false;return 0}
- if(k==="horno"){if(!["ruleta","apuesta"].includes(P.f))return 0;dentroH=P.f;return viaje(true,sitio==="dentro",P.f==="ruleta"?"<b>¡Al casino!</b>Jugáis todos":`<b>¡Al casino!</b>${P.pz===yo?"Sales a la pizarra":N(P.pz)+" sale a la pizarra"}`)}
- if(sitio==="horno"&&dentroH){if(dentroH==="ruleta"&&!P.banca?.length)Son.toca("cuki","adios");dentroH=false;return viaje(false,k==="dentro")}return 0}
+ if(k==="horno"){if(!["ruleta","apuesta"].includes(P.f))return 0;dentroH=true;return viaje(true,sitio==="dentro",P.f==="ruleta"?"<b>¡Al casino!</b>Jugáis todos":`<b>¡Al casino!</b>${P.pz===yo?"Sales a la pizarra":N(P.pz)+" sale a la pizarra"}`)}
+ if(sitio==="horno"&&dentroH){dentroH=false;return viaje(false,k==="dentro")}return 0}

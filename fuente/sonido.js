@@ -1,10 +1,10 @@
 /* ══ Sonidos, sintetizados aquí mismo. Lo único grabado es la voz de Cuki (elevenlabs.io), en voces/ ══ */
 const vibra=x=>{try{if(!Son.mudo)navigator.vibrate?.(x)}catch{}};
 /* Con todos en la misma sala, lo que lleva melodía suena solo en el móvil que lleva la partida: desacompasado sería un horror */
-const SOLO={guitarra:1,charanga:1,primaria:1,eso:1,bachiller:1,colegas:1,picante:1,bar:1,andalucía:1,horno:1,cuki:1};
+const SOLO={guitarra:1,charanga:1,primaria:1,eso:1,bachiller:1,colegas:1,picante:1,bar:1,andalucía:1,horno:1};
 /* Y estos bajan la música un momento para que se oigan */
 const AGACHA={guitarra:2.6,charanga:3,pillado:3.6,redoble:1.6,aviso:1.4,chopped:1.6,risa:1.3,furia:1.2,abuela:.8,empana:1.1,roto:1,campana:1,horno:1,bostezo:1.2,nevera:.9,corona:1.2};
-const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null,dice=null,nCuki=0;const turno={},OIDO={};
+const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null,dice=null,nCuki=0;const OIDO={};
  const lee=k=>{const t=atob(VOZ[k]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Promise((si,no)=>ac.decodeAudioData(u.buffer,si,no)).then(b=>OIDO[k]=b)};
  function abre(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();sal=ac.createGain();const c=ac.createDynamicsCompressor();sal.connect(c).connect(ac.destination);
    ru=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;
@@ -63,8 +63,8 @@ const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null
  ruleta(J){const{td,t1,tq,golpes}=J,G=(t,v)=>{tono(2300+R()*300,1700,v,.001,.05,{t,tipo:"triangle"});tono(3900+R()*500,3100,v*.4,.001,.03,{t,tipo:"triangle"});ruido(3400,2,v*1.1,.001,.022,{t})};
   ruido(1150,1.1,.13,.25,td-.2,{f2:520,eco:0});ruido(300,.9,.12,.3,td+.4,{f2:170,eco:0});let t=.05;while(t<td){const u=t/td;tono(1250+R()*260-u*350,1050-u*250,.035+.03*u,.001,.02,{t,tipo:"triangle",eco:0});t+=.035+.075*u*u}
   ruido(520,1.2,.08,.02,t1-td,{t:td,f2:900,eco:0});golpes.forEach((g,i)=>G(g,[.17,.26,.2,.15,.1][i]));G(tq,.12);G(tq+.09,.06);for(let k=0;k<5;k++)tono(1900,1700,.02,.001,.015,{t:tq+.3+k*.2+k*k*.02,tipo:"triangle",eco:0})},
- /* Cuki habla: que = hola, entra, bola, gana, nadie, banca o adios. Si hay varias, van por turno sin repetir la última. Una frase nueva corta la de antes */
- cuki(que){const l=Object.keys(VOZ).filter(k=>k===que||k.replace(/\d$/,"")===que),k=l[turno[que]=((turno[que]??R()*l.length|0)+1)%l.length];if(!k)return;const n=++nCuki,va=b=>{if(n!==nCuki||mudo||document.hidden)return;F.calla();const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=1.25;s.connect(g).connect(sal);s.start();dice={s,g};s.onended=()=>{if(dice?.s===s)dice=null};Mus.agacha(b.duration+.15);gesto(b.duration)};
+ /* Dice una frase grabada (Cuki o la abuela). Una nueva corta la de antes */
+ cuki(k){if(!VOZ[k])return;const n=++nCuki,va=b=>{if(n!==nCuki||mudo||document.hidden)return;F.calla();const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=1.25;s.connect(g).connect(sal);s.start();dice={s,g};s.onended=()=>{if(dice?.s===s)dice=null};Mus.agacha(b.duration+.15)};
   const b=OIDO[k];if(b)va(b);else lee(k).then(va).catch(()=>{})},
  calla(){if(dice){const d=dice,t=ac.currentTime;dice=null;d.g.gain.setTargetAtTime(1e-4,t,.03);d.s.stop(t+.2)}},
  vuelo(){ruido(240,.8,.5,.5,.6,{f2:1100})},
@@ -116,5 +116,5 @@ const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null
   if(!frito){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ru;s.loop=true;b.type="highpass";b.frequency.value=2600;g.gain.value=1e-4;s.connect(b).connect(g).connect(sal);s.start();frito={s,g}}frito.g.gain.setTargetAtTime(mudo||document.hidden?1e-4:.03+v*.13,ac.currentTime,.2);if(R()<.3+v*.5&&!mudo)for(let i=0;i<3;i++)ruido(2500+R()*5000,3,.06+v*.2*R(),.001,.025,{t:R()*.2,eco:0})}};
  return{duerme(x){if(!ac)return;if(x)ac.suspend();else ac.resume()},abre,F,ruido,tono,cuerda,enchufa,get x(){return ac},sal:()=>sal,get mudo(){return mudo},set mudo(x){mudo=x;if(x&&ac){F.fuego(0);nCuki++;F.calla()}},
  /* Deja sus frases listas antes de que hagan falta */
- afina(){if(ac&&host)Object.keys(VOZ).reduce((p,k)=>p.then(()=>OIDO[k]||lee(k)).catch(()=>{}),Promise.resolve())},calla(){nCuki++;if(ac)F.calla()},
+ afina(){if(ac)Object.keys(VOZ).reduce((p,k)=>p.then(()=>OIDO[k]||lee(k)).catch(()=>{}),Promise.resolve())},calla(){nCuki++;if(ac)F.calla()},
  toca(n,...a){if(mudo||!ac||ac.state!=="running"||document.hidden)return;if(!host&&SOLO[n]&&P)return;if(AGACHA[n])Mus.agacha(AGACHA[n]);try{F[n](...a)}catch(e){console.error(n,e)}}}})();

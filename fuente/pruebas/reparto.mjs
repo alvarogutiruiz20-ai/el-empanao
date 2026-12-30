@@ -1,0 +1,17 @@
+/* Varios móviles de verdad en una partida entera: que las voces salgan de una en una, cada una en un móvil, y que el que está sin sonido no hable */
+import {b,er,mk,U} from './util.mjs';
+const[,,modo='cole',nM='4']=process.argv,ini=`localStorage.setItem("em_o",JSON.stringify({v:3,tope:15,rul:true,comb:true,seg:20,ruln:2,rulp:50}));`,NOM=['Álvaro','Marta','Javi','Lola','Dani'];
+const esp=`window.dichas=[];addEventListener('DOMContentLoaded',()=>{const s=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){if(this.buffer?._voz)dichas.push([this.buffer._voz,Date.now(),this.buffer.duration*1000,this]);return s.apply(this,a)};const p=AudioBufferSourceNode.prototype.stop;AudioBufferSourceNode.prototype.stop=function(...a){const x=dichas.find(d=>d[3]===this);if(x&&!x[4])x[4]=Date.now()+200;return p.apply(this,a)};const d=BaseAudioContext.prototype.decodeAudioData;BaseAudioContext.prototype.decodeAudioData=function(u,si,no){const n=new Uint8Array(u).reduce((h,x)=>(h*31+x)%1e9,7);return d.call(this,u,x=>{x._voz=n;si?.(x)},no)}});`;
+const H=await mk(U,390,780,ini+esp),e=(p,s)=>p.evaluate(s=>prueba.llama(s),s);
+await H.click(`[data-a="nueva:${modo}"]`);await H.fill('#nombre',NOM[0]);await H.click('[data-a=crea]');await H.waitForSelector('.qr');const url=U+'#'+await e(H,'sec');
+const ps=[H,...await Promise.all(NOM.slice(1,+nM).map(async(n,i)=>{const p=await mk(url,390,780,esp+(i===1?'localStorage.setItem("em_mudo","true");':''));await p.fill('#nombre',n);await p.click('[data-a=entra]');return p}))];
+await H.waitForFunction(n=>prueba.P()?.pl.length===n,+nM);await H.waitForTimeout(2600);const tam=await e(H,'Object.fromEntries(Object.entries(VOZ).map(([k,t])=>[Uint8Array.from(atob(t),c=>c.charCodeAt(0)).reduce((h,x)=>(h*31+x)%1e9,7),k]))');
+console.log('pueden sonar',await e(H,'P.pl.map(p=>p.n+":"+H.su[p.id]).join()'));await H.click('[data-a=empieza]');const fin=Date.now()+95e3;let esc='',vio={};
+const plan=[];while(Date.now()<fin){const P=await H.evaluate(()=>{const P=prueba.P();return{f:P.f,t:P.t,vz:P.vz,pl:P.pl.map(p=>[p.id,p.n])}});if(P.f+P.t!==esc){esc=P.f+P.t;vio[P.f]=(vio[P.f]||0)+1;const nn=Object.fromEntries(P.pl);for(const x of P.vz||[])plan.push(P.f+' '+x[0]+'→'+nn[x[1]]+' '+x[2]);var t0=Date.now()}
+ const s=(Date.now()-t0)/1000,ult=Math.max(0,...(P.vz||[]).map(x=>x[2]));
+ if(P.f==='notas')break;
+ if(s>Math.min(ult+3.5,14)||!ult&&s>1.5){await H.evaluate(f=>{prueba.llama(`(()=>{const f=P.f;if(f==='lista')for(const p of P.pl)p.ok=true;else if(f==='otra'){for(const p of P.pl)H.ot[p.id]=1}if(H.fin)H.fin=Date.now()-1;else if(['abre','res','gira','recuento','regalo','acaba','cobro','final'].includes(f))document.querySelector('[data-a=sig]')?.click()})()`)},0)}
+ await H.waitForTimeout(250)}
+const l=[];for(const[i,p]of ps.entries())for(const x of await p.evaluate(()=>dichas.map(d=>[d[0],d[1],d[4]||d[1]+d[2]])))l.push([tam[x[0]],NOM[i],x[1],Math.min(x[2],1e15)]);l.sort((a,b)=>a[2]-b[2]);
+console.log(plan.join(' | '));console.log('sonó:',l.map(x=>x[0]+'@'+x[1]).join(' '));let mal=0;for(let i=1;i<l.length;i++)if(l[i][2]<l[i-1][3]-250&&l[i][1]!==l[i-1][1]){mal++;console.log('  MAL a la vez',l[i-1],l[i])}
+if(l.some(x=>x[1]==='Javi')){mal++;console.log('  MAL habla el que está sin sonido')}if(l.filter(x=>x[0]==='hola').length>1)console.log('  MAL se presenta dos veces'),mal++;console.log(modo,JSON.stringify(vio),l.length,'frases',mal?mal+' mal':'bien',er.slice(0,4));await b.close();

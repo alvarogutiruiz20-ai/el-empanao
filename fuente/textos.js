@@ -13,6 +13,12 @@ roto:["Se te ha caído la compra al suelo.","Eso te pasa por apostar en vez de e
 acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Ahora vamos a ver quién está más hecho."],
 final:["{n}, con ese rebozado no te reconoce ni tu madre.","Lo de {n} no es un filete, es un edredón.","A {n}, que alguien le ponga limón, a ver si espabila."],
 /* La zanahoria, crupier del casino del horno. Siempre amable: ni ironías ni pullas */
+cr_lista:["¿Qué creéis que va a pasar hoy? Apúntamelo.","Dime tus pronósticos, que yo te guardo la lista."],
+cr_una:["¡Me gusta! Con otra más ya vale.","Apuntada. Dime otra."],
+cr_vale:["¡Qué buena pinta tiene! Pégala cuando quieras.","Muy bien visto. ¿Otra más o la pegamos?"],
+cr_llena:["¡Lista completa! Qué valiente."],
+cr_pegada:["¡Guardada! No se la enseño a nadie.","Hecho. Ojalá se cumplan todas."],
+cr_sin:["Sin problema. Otro día será."],
 cr_hola:["¡Hola! Qué alegría veros por aquí.","¡Bienvenidos! Poneos a gusto, que aquí se está calentito.","¡Hagan juego! Mucha suerte a todos.","Pasad, pasad. Os tenía la mesa preparada."],
 cr_como:["Arrastra una ficha y suéltala donde más te guste.","Lleva tus fichas a los números que quieras. ¡Mucha suerte!"],
 cr_poco:["Buena manera de empezar.","Poquito a poco también se gana.","¡Me gusta! Con calma y buena letra."],

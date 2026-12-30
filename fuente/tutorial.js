@@ -1,7 +1,7 @@
 /* ══ Cómo se juega: se pasa tocando la pantalla, con una ronda de ejemplo y luego los modificadores ══
  Cada paso: [apartado, fondo, título, texto, dibujo, cuándo sale (partida en marcha)] */
 const ejF=(id,n,c="")=>`<div class="ejf ${c}">${filete(id,n)}<b>${EJ[id].n}</b></div>`,ejQ=(...l)=>`<div class="quien">${l.map(i=>`<span>${cara(i)}<b>${EJ[i].n}</b></span>`).join("")}</div>`;
-const ejR=(ok,t,l,d,x="",pt="")=>`<div class="bal ${ok?"":"mo"} ejp" style="--d:${d}s"><img class="tp" src="${ok?ARTE.taper:ARTE.moho}" alt=""><div><p class="dice">${t}</p>${ejQ(...l)}${pt?`<b class="pt">+${pt}</b>`:""}${x}</div></div>`;
+const ejR=(ok,t,l,d,x="",pt="")=>`<div class="bal ${ok?"":"mo"} ejp" style="--d:${d}s"><img class="tp" src="${TP(ok,d*2|0)}" alt=""><div><p class="dice">${t}</p>${ejQ(...l)}${pt?`<b class="pt">+${pt}</b>`:""}${x}</div></div>`;
 const ejS=(t,c,d)=>`<b class="ejs ${c}" style="--d:${d}s">${t}</b>`,ejV=(id,t,n,d)=>`<div class="ejv ejp" style="--d:${d}s">${cara(id)}<span><b>${EJ[id].n}</b>${t}</span><u>${Array.from({length:n},(_,i)=>`<i style="--d:${d+.5+i*.25}s"></i>`).join("")}</u></div>`;
 const ejCaras=(id,l=["ejl","ejc","ejr"])=>`<div class="caras">${l.map(i=>`<span class="ft ${i===id?"si":""}">${cara(i)}${rot(EJ[i].n)}</span>`).join("")}</div>`;
 const LEC=[
