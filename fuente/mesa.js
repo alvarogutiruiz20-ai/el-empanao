@@ -2,8 +2,10 @@
  P: lo que ven todos. H: lo que solo sabe este móvil (respuestas antes de abrir la nevera, quién es el chopped, votos, fotos).
  pv: lo que solo enseña el móvil de cada uno (la pregunta del chopped, la chuleta). */
 let P=null,H=null,net=null,sec="",host=false;
-const SERIE={tope:15,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,wifi:false};
-let O={...SERIE,...disco.lee("o",{})};
+/* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
+const REGLAS=2,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
+const SERIE={tope:25,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,rul:false,rulp:80,ruln:3,rulc:2,wifi:false};
+let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
 /* Los de los ejemplos de «Cómo se juega» */
 const EJ={ejl:{n:"Lola",c:2,pts:0},ejc:{n:"Curro",c:4,pts:0},ejr:{n:"Rocío",c:6,pts:0},ejm:{n:"Manu",c:1,pts:0}};
 const pj=id=>P?.pl.find(p=>p.id===id)||EJ[id]||{n:"Alguien",id:"",c:0,pts:0},vivos=()=>P.pl.filter(p=>p.on),cole=()=>P?.modo==="cole";
@@ -15,9 +17,9 @@ let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("m
 function cambio(){if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
 /* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
 const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
-const mesaNueva=modo=>{P={modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
+const mesaNueva=modo=>{P={v:REGLAS,modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
 const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]))};
-function limpiaPartida(){Object.assign(P,{r:0,ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=0;p.chu=0})}
+function limpiaPartida(){Object.assign(P,{r:0,tir:0,ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
 
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
@@ -50,18 +52,29 @@ function ronda(){ajustes();P.r++;const x=P.x,n=vivos().length;P.av=false;
  if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
  H.resp={};H.rn={};H.va={};H.d={};H.ap={};H.no=[];H.ob=[];Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
  const q=H.q=saca();
- if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);return escena("apuesta",{q:{n:q.n,as:q.as}},25)}
+ if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);const f=falla(P.pz,q);return escena("apuesta",{q:{n:q.n,as:q.as},cu:{1:cuota(1-f),0:cuota(f)},est:lleva(P.pz)},30)}
   if(!cole()&&x.rev&&q.ti!=="num"&&Math.random()<.26){H.lp=P.r;P.rev=true}}
- if(!P.rev&&x.dir&&P.r>1&&Math.random()<.25)P.dir=true;
+ if(!P.rev&&x.dir&&P.r>1&&Math.random()<.35)P.dir=true;
  if(P.ven&&P.r>=H.cr&&!H.cho){const l=vivos().filter(p=>p.id!==H.uch),c=uno(l.length?l:vivos()),cq=paraChopped(q);H.uch=c.id;H.cho={id:c.id,r:P.r,q:q.t,cq:cq.t,pts:0};P.pv[c.id]={ch:1,q:cq.t}}
  escena("preg",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti,pk:q.pk}},x.seg)}
 const todos=(l=vivos())=>l.length>0&&l.every(p=>p.ok);
 function mira(){ // ¿han terminado ya todos?
  if(P.f==="lista"&&todos())return ronda();if(P.f==="preg"&&todos())return cierra();if(P.f==="directo"&&todos())return abre();if(P.f==="vota"&&todos())return cuenta();
- if(P.f==="apuesta"&&todos(vivos().filter(p=>p.id!==P.pz)))return aPizarra()}
-function vence(){H.fin=0;const f=P.f;if(f==="preg")cierra();else if(f==="directo")abre();else if(f==="apuesta")aPizarra();else if(f==="pizarra")abre();else if(f==="sarten")siguienteSarten();else if(f==="vota")cuenta();else if(f==="cuela"||f==="cobro")reparte(null)}
-function cierra(){if(P.dir)escena("directo",{},15);else abre()}
-/* En la pizarra es obligatorio apostar: quien estaba y no lo ha hecho se come 1. A quien se le ha ido la conexión, no */
+ if(P.f==="apuesta"&&todos(vivos().filter(p=>p.id!==P.pz)))return aPizarra();
+ if(P.f==="ruleta"&&todos(vivos().filter(p=>p.pts>0)))return gira();if(P.f==="otra"&&todos())return recuento()}
+function vence(){H.fin=0;const f=P.f;if(f==="preg")cierra();else if(f==="directo")abre();else if(f==="apuesta")aPizarra();else if(f==="pizarra")abre();else if(f==="sarten")siguienteSarten();else if(f==="vota")cuenta();else if(f==="cuela"||f==="cobro")reparte(null);else if(f==="ruleta")gira();else if(f==="otra")recuento();else if(f==="recuento")trasVoto()}
+function cierra(){if(P.dir)escena("directo",{cu:Object.fromEntries(P.pl.map(p=>[p.id,cuota(falla(p.id,H.q))]))},25);else abre()}
+/* ── Las cuotas: lo probable que es que alguien falle, según lo que ha pasado en esta partida ──
+ Parte de lo que suele fallarse en ese nivel, se corrige con lo que lleva fallado el grupo y luego con lo que lleva cada uno.
+ En Cole, lo de la misma asignatura cuenta doble. Con pocos datos manda el punto de partida */
+const DIF={P:.28,E:.45,B:.6},limpio=i=>(H.hist[i]||[]).filter(h=>!h.c);
+function media(n){const l=P.pl.flatMap(p=>limpio(p.id)).filter(h=>h.n===n);return(l.reduce((a,h)=>a+h.f,0)+10*(DIF[n]||.38))/(l.length+10)}
+function falla(i,q){let o=2,e=2;for(const h of limpio(i)){const w=q.as&&h.as===q.as?2:1;o+=w*h.f;e+=w*media(h.n)}return Math.min(.92,Math.max(.08,media(q.n)*o/e))}
+const cuota=p=>Math.min(9,Math.max(1.1,r1(.95/p))),lleva=i=>{const l=limpio(i);return[l.reduce((a,h)=>a+h.f,0),l.length]};
+/* Fichas de 0,2, de 0,5 y de 1, que se van sumando: hasta 4 de tus puntos, o los que tengas. A quien está a cero le fía 1 la casa: si pierde, no debe nada */
+const FICHAS=[.2,.5,1],techo=p=>p.pts<=0?1:Math.min(4,p.pts),cabe=(p,n)=>typeof n==="number"&&n>=.1&&n<=techo(p)&&r1(n)===n,gana=(n,c)=>Math.max(.1,r1(n*(c-1)));
+const paga=(g,de,a,ok,[x,n],c,fi)=>P.rdir.push({de,a,ok,x,n,c,g:ok?suma(g,de,gana(n,c)):fi?0:suma(g,de,-n)});
+/* En la pizarra es obligatorio apostar: quien estaba y no lo ha hecho pierde 1. A quien se le ha ido la conexión, no */
 function aPizarra(){const q=H.q;H.no=(H.ob||[]).filter(i=>i!==P.pz&&H.ap[i]==null&&pj(i).on&&(i===yo||Date.now()-(H.vis[i]||0)<8000));escena("pizarra",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti}},P.x.seg||30)}
 
 /* La nevera se abre: se juntan las respuestas iguales y se ve quién pringa */
@@ -74,18 +87,21 @@ function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.res
   g.sort((a,b)=>P.rev?a.ok===b.ok?a.ids.length-b.ids.length:a.ok?-1:1:(b.ok-a.ok)||b.ids.length-a.ids.length);P.sa=g.filter(y=>!y.ok).flatMap(y=>y.ids);
   for(const y of g)for(const a of y.ids)for(const b of y.ids)if(a<b)H.coi[a+b]=(H.coi[a+b]||0)+1}
  for(const y of g)if(!y.ok&&y.t&&!P.rev&&q.ti!=="gente"&&q.ti!=="num")P.burr=[...P.burr,{t:y.t,q:q.t,id:y.ids[0]}].slice(-24);
- escena("abre",{rows:g,va:{}})}
+ puntua(g);escena("abre",{rows:g,va:{}})}
+/* Lo que se lleva cada uno de la fila: en Montón, tantos puntos como gente haya puesto lo mismo; en Cole, según el nivel.
+ Al revés, los raros se llevan tantos como gente haya en el montón */
+function puntua(g=P.rows){const n=cole()?P.x.pri?NPT[H.q.n]:1:0,mx=Math.max(1,...g.filter(y=>!y.ok&&y.t).map(y=>y.ids.length));for(const y of g)y.pt=!y.ok?0:cole()?n:P.rev?y.t?mx:0:y.va?1:y.ids.length}
 /* «Dar por buena»: con más de la mitad de los demás, se libra */
 function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entries(H.va).filter(([de,l])=>de!==i&&l.includes(i)&&pj(de).on).length}
- for(const i of[...P.sa])if(n[i]>vivos().filter(p=>p.id!==i).length/2){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}
+ for(const i of[...P.sa])if(n[i]>vivos().filter(p=>p.id!==i).length/2){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}if(c)puntua();
  if(JSON.stringify(n)!==JSON.stringify(P.va)){P.va=n;c=true}return c}
-const base=()=>cole()&&H.q.n==="P"&&P.x.pri?2:1;
-const suma=(g,i,n)=>{g[i]=(g[i]||0)+n;pj(i).pts+=n};
-function trasAbrir(){const g=P.gan={};
- if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const ok=!!H.ap[i]===!f;P.rdir.push({de:i,a:P.pz,ok,ap:H.ap[i]});if(!ok)suma(g,i,1)}for(const i of H.no||[])if(P.pl.some(p=>p.id===i)){P.rdir.push({de:i,a:P.pz,ok:false,no:1});suma(g,i,1)}if(f){suma(g,P.pz,base());P.emp=[P.pz]}return resultado()}
+/* Suma o resta, sin bajar de cero. Devuelve lo que ha cambiado de verdad */
+const suma=(g,i,n)=>{const p=pj(i),a=p.pts,d=r1((p.pts=Math.max(0,r1(a+n)))-a);g[i]=r1((g[i]||0)+d);if(!g[i])delete g[i];return d};
+function trasAbrir(){const g=P.gan={},cero=i=>pj(i).pts<=0,fia=Object.fromEntries(P.pl.map(p=>[p.id,cero(p.id)]));for(const y of P.rows)if(y.pt)for(const i of y.ids)suma(g,i,y.pt);
+ if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const x=H.ap[i];paga(g,i,P.pz,!!x[0]===!f,x,P.cu[x[0]],fia[i])}for(const i of H.no||[])if(P.pl.some(p=>p.id===i)){P.rdir.push({de:i,a:P.pz,ok:false,no:1,g:suma(g,i,-1)})}if(f){suma(g,P.pz,-1);P.emp=[P.pz]}return resultado()}
  if(!P.rev)for(const p of vivos())apunta(p.id,P.sa.includes(p.id));
- for(const de in H.d){const a=H.d[de];if(!a||!P.pl.some(p=>p.id===de))continue;const ok=P.sa.includes(a);P.rdir.push({de,a,ok});suma(g,ok?a:de,1)}
- if(P.rev){for(const i of P.sa)suma(g,i,1);return resultado()}
+ for(const de in H.d){const x=H.d[de];if(!x||!P.pl.some(p=>p.id===de))continue;paga(g,de,x[0],P.sa.includes(x[0]),x,P.cu[x[0]],fia[de])}
+ if(P.rev)return resultado();
  if(!P.ven){if(!P.sa.length){P.nadie=true;return resultado()}if(P.sa.length===1)return empanaos(P.sa)}
  if(!P.sa.length)return escena("vota",{},45);P.i=0;P.ord=mezcla(P.sa);escena("sarten",{},P.ord.length>4?Math.min(P.x.def,8):P.x.def)}
 function siguienteSarten(){if(P.i+1<P.ord.length){P.i++;escena("sarten",{},P.ord.length>4?Math.min(P.x.def,8):P.x.def)}else if(!P.ven&&P.sa.length===1)empanaos(P.sa);else escena("vota",{},45)}
@@ -95,15 +111,31 @@ const primeros=c=>{const m=Math.max(0,...Object.values(c));return m?Object.keys(
 function cuenta(){const v={},a={};H.v??={};for(const de in H.v){const[x,y]=H.v[de];if(P.sa.includes(x)&&x!==de)v[x]=(v[x]||0)+1;if(y&&y!==de&&P.pl.some(p=>p.id===y))(a[y]??=[]).push(de)}
  const emp=P.sa.length===1?P.sa:primeros(v).length?primeros(v):P.sa,ac=Object.entries(a).sort((x,y)=>y[1].length-x[1].length)[0];
  if(P.ven&&ac&&ac[1].length>(vivos().filter(p=>p.id!==ac[0]).length)/2)H.ac=ac;else H.ac=null;P.vo=v;empanaos(emp)}
-function empanaos(l){const g=P.gan??={},c=H.cho,b=base();P.emp=l;for(const i of l){suma(g,i,b);marca(i,"e");if(c&&c.r===P.r&&c.id===i)c.pts=b}
- if(H.ac){const[id,de]=H.ac;H.ac=null;if(c&&c.id===id){suma(g,id,l.includes(id)?1:2);(H.hist[id]??=[]).at(-1)&&marca(id,"z");P.caz={...c,de};c.caz=1}else{P.mal={id,de};for(const i of de)suma(g,i,1)}}
+function empanaos(l){const g=P.gan??={},c=H.cho;P.emp=l;for(const i of l){const d=suma(g,i,-1);marca(i,"e");if(c&&c.r===P.r&&c.id===i)c.pts=-d}
+ if(H.ac){const[id,de]=H.ac;H.ac=null;if(c&&c.id===id){suma(g,id,l.includes(id)?-1:-2);for(const i of de)suma(g,i,1);(H.hist[id]??=[]).at(-1)&&marca(id,"z");P.caz={...c,de};c.caz=1}else{P.mal={id,de};for(const i of de)suma(g,i,-1)}}
  resultado()}
 function resultado(){H.v={};boletos();tapa();escena("res")}
-const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),tapa=()=>{P.tapa=P.x.tapar===2||P.x.tapar===1&&(P.tapa||maximo()>=Math.ceil(P.x.tope*2/3))};
-function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts-=c.pts;return escena("cuela",{da:{de:c.id,n:1},re:c},30)}}}finRonda()}
-const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):ronda();
-/* Quien gana unos puntos se los endosa a los demás. r: {id:n} o null (al azar, si no contesta) */
-function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let i=0;i<n;i++){const x=uno(l);r[x]=(r[x]||0)+1}}const g={};for(const i in r)suma(g,i,r[i]);tapa();const cb=P.f==="cobro";escena("regalo",{gan:g,cb})}
+const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),minimo=()=>Math.min(...P.pl.map(p=>p.pts)),tapa=()=>{P.tapa=P.x.tapar===2||P.x.tapar===1&&(P.tapa||maximo()>=Math.ceil(P.x.tope*2/3))};
+function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts=r1(pj(c.id).pts+c.pts);return escena("cuela",{da:{de:c.id,n:2},re:c},30)}}}finRonda()}
+const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&maximo()>=P.x.tope/2?ruleta():ronda();
+
+/* ── La ruleta del horno ── Se abre una vez por partida, cuando alguien llega a la mitad de la meta. Juegan todos.
+ Es una ruleta europea de verdad (37 casillas) y paga como las de verdad. Jugadas: r rojo, n negro, p par, i impar, d1 d2 d3 docenas, o el número */
+const RUEDA=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],ROJOS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const esNum=a=>/^([0-9]|[12]\d|3[0-6])$/.test(a),pagaR=a=>esNum(a)?36:{r:2,n:2,p:2,i:2,d1:3,d2:3,d3:3}[a]||0;
+const sale=(a,n)=>esNum(a)?+a===n:n>0&&(a==="r"?ROJOS.includes(n):a==="n"?!ROJOS.includes(n):a==="p"?n%2===0:a==="i"?n%2===1:Math.ceil(n/12)===+a[1]);
+/* Lo que se gana si sale, con el tope de los ajustes para que un número no acabe la partida de golpe */
+const premioMax=()=>P.x.rulc?r1(P.x.tope/P.x.rulc):0,premio=(a,n)=>{const g=r1(n*(pagaR(a)-1)),m=premioMax();return m?Math.min(g,m):g};
+function ruleta(){H.ru={};H.ot={};escena("ruleta",{tir:P.tir+1,gan:null},40)}
+/* A quien se queda pensando le pone la zanahoria 1 al rojo. Quien está a cero, mira */
+function gira(){const num=dado(37),g=P.gan={},rr=[];for(const p of P.pl){let x=H.ru[p.id],c=0;if(!x){if(!p.on||p.pts<=0)continue;x=["r",Math.min(1,p.pts)];c=1}const ok=sale(x[0],num);rr.push({de:p.id,a:x[0],n:x[1],ok,c,g:suma(g,p.id,ok?premio(...x):-x[1])})}
+ rr.sort((a,b)=>b.g-a.g);tapa();escena("gira",{num,rr})}
+const trasGiro=()=>P.tir<P.x.ruln&&P.pl.some(p=>p.on&&p.pts>0)?escena("otra",{},25):finRonda();
+/* Quien no contesta cuenta como que no */
+function recuento(){const l=vivos(),s=l.filter(p=>H.ot[p.id]).length,q=l.length?s/l.length*100:0;escena("recuento",{vot:{s,n:l.length,q:Math.round(q),ok:q>=P.x.rulp-1e-6}},6)}
+const trasVoto=()=>P.vot.ok?ruleta():finRonda();
+/* Quien gana unos puntos se los quita a los demás. r: {id:n} o null (al azar, si no contesta) */
+function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let i=0;i<n;i++){const x=uno(l);r[x]=(r[x]||0)+1}}const g={};suma(g,de,n);for(const i in r)suma(g,i,-r[i]);tapa();const cb=P.f==="cobro";escena("regalo",{gan:g,cb,qu:r})}
 
 /* ── Las combinadas: la lista de la compra ──
  Pronóstico: [tipo, id, n, id2]. PESO dice lo difícil que es cada uno. */
@@ -114,11 +146,11 @@ function estado([k,id,n,id2],fin){const h=(H.hist[id]||[]),p=P.pl.find(x=>x.id==
  if(k==="seg"){let m=0,c=0;for(const x of h){c=x.f?c+1:0;m=Math.max(m,c)}return[m>=n?1:fin?-1:0,m>=n?n:c]}
  if(k==="tot")return o(h.filter(x=>x.f).length,n);if(k==="emp")return o(h.filter(x=>x.e).length,n);if(k==="pri")return o(h.filter(x=>x.f&&x.n==="P").length,n);if(k==="cho")return o(h.filter(x=>x.z).length,1);
  if(k==="lim"){const l=h.slice(0,n);return l.some(x=>x.f)?[-1,0]:l.length>=n?[1,n]:[fin?-1:0,l.length]}
- if(k==="mas")return[fin?p.pts>pj(id2).pts?1:-1:0,0];if(k==="fin")return[fin?p.pts===maximo()?1:-1:0,0];return[0,0]}
-function boletos(fin){for(const i in P.bo){const b=P.bo[i];if(b.roto||b.cer||!P.pl.some(p=>p.id===i))continue;b.es=b.l.map(x=>estado(x,fin));if(!fin&&b.es.some(e=>e[0]<0)){b.roto=P.r;suma(P.gan??={},i,b.v);P.rotos.push(i)}}}
+ if(k==="mas")return[fin?p.pts>pj(id2).pts?1:-1:0,0];if(k==="fin")return[fin?p.pts===minimo()&&p.pts<maximo()?1:-1:0,0];return[0,0]}
+function boletos(fin){for(const i in P.bo){const b=P.bo[i];if(b.roto||b.cer||!P.pl.some(p=>p.id===i))continue;b.es=b.l.map(x=>estado(x,fin));if(!fin&&b.es.some(e=>e[0]<0)){b.roto=P.r;suma(P.gan??={},i,-b.v);P.rotos.push(i)}}}
 const cerrable=b=>b&&!b.roto&&!b.cer&&P.r>2&&b.es.filter(e=>e[0]>0).length>=Math.ceil(b.l.length/2);
 function cobros(){if(!H.cobr){H.cobr=true;boletos(true);H.cola=mezcla(Object.keys(P.bo).filter(i=>!P.bo[i].roto&&P.pl.some(p=>p.id===i)));P.rotos=[]}
- const i=H.cola.shift();if(!i){H.cobr=false;return final()}const b=P.bo[i],g=b.cer||b.es.every(e=>e[0]>0),n=b.cer?b.v>>1:b.v;P.gan={};if(!g){suma(P.gan,i,n);b.roto=99}else b.ok=1;escena("cobro",{da:{de:i,n},gana:g},g?45:0)}
+ const i=H.cola.shift();if(!i){H.cobr=false;return final()}const b=P.bo[i],g=b.cer||b.es.every(e=>e[0]>0),n=b.cer?b.v>>1:b.v;P.gan={};if(!g){suma(P.gan,i,-n);b.roto=99}else b.ok=1;escena("cobro",{da:{de:i,n},gana:g},g?45:0)}
 function final(){P.ordf=[...P.pl].sort((a,b)=>a.pts-b.pts||a.n.localeCompare(b.n)).map(p=>p.id);P.tapa=false;notas();escena("final")}
 function notas(){P.bol={};if(cole())for(const p of P.pl){const m={};for(const h of H.hist[p.id]||[])if(!h.c){const a=m[h.as]??=[0,0];a[1]++;if(!h.f)a[0]++}P.bol[p.id]=Object.entries(m).map(([a,[b,t]])=>[a,Math.round(b/t*10),b,t])}
  P.alm=[];if(!cole()){const l=P.pl.map(p=>p.id);for(const a of l)for(const b of l)if(a<b)P.alm.push([a,b,H.coi[a+b]||0]);P.alm.sort((a,b)=>b[2]-a[2])}}
@@ -130,14 +162,16 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
   if(a.r&&H.rn[m.id]!==a.r[1]){H.rn[m.id]=a.r[1];const t=limpia(a.r[0],60);if(t){H.resp[m.id]=H.q.ti==="gente"&&!hay(t)?"":t;if(f==="pizarra")return abre(),1;p.ok=true;c=1}}
   if(f==="preg"&&P.x.chu&&a.ch&&!H.chu[m.id]&&a.ch!==m.id&&H.resp[a.ch]&&cole()){H.chu[m.id]=1;p.chu=1;P.pv[m.id]={...P.pv[m.id],cu:[a.ch,H.resp[a.ch]]};P.pv[a.ch]={...P.pv[a.ch],av:[...(P.pv[a.ch]?.av||[]),m.id]};pj(a.ch).ok=false;if(H.fin)H.fin=Math.max(H.fin,Date.now()+10000);c=1}
   return c}
- if(f==="directo"&&!p.ok&&a.d!=null){if(a.d&&a.d!==m.id&&hay(a.d))H.d[m.id]=a.d;p.ok=true;return 1}
- if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(a.ap!==0&&a.ap!==1)return;H.ap[m.id]=a.ap;p.ok=true;return 1}
+ if(f==="directo"&&!p.ok&&a.d!=null){if(Array.isArray(a.d)&&a.d[0]!==m.id&&hay(a.d[0])&&cabe(p,a.d[1]))H.d[m.id]=[a.d[0],a.d[1]];p.ok=true;return 1}
+ if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(!Array.isArray(a.ap)||a.ap[0]!==0&&a.ap[0]!==1||!cabe(p,a.ap[1]))return;H.ap[m.id]=[a.ap[0],a.ap[1]];p.ok=true;return 1}
+ if(f==="ruleta"&&!p.ok&&Array.isArray(a.ru)){if(p.pts<=0||!pagaR(a.ru[0])||!cabe(p,a.ru[1]))return;H.ru[m.id]=[a.ru[0],a.ru[1]];p.ok=true;return 1}
+ if(f==="otra"&&!p.ok&&a.ot!=null){H.ot[m.id]=a.ot?1:0;p.ok=true;return 1}
  if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
  if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}
- if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:900)){
-  if(f==="abre")return trasAbrir(),1;if(f==="sarten")return siguienteSarten(),1;if(f==="res")return sigue(),1;if(f==="regalo")return P.cb?cobros():finRonda(),1;if(f==="acaba")return cobros(),1;if(f==="cobro"&&!P.gana)return cobros(),1;if(f==="final")return escena("notas"),1}}
+ if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:f==="gira"?6500:f==="recuento"?2200:900)){
+  if(f==="abre")return trasAbrir(),1;if(f==="sarten")return siguienteSarten(),1;if(f==="res")return sigue(),1;if(f==="gira")return trasGiro(),1;if(f==="recuento")return trasVoto(),1;if(f==="regalo")return P.cb?cobros():finRonda(),1;if(f==="acaba")return cobros(),1;if(f==="cobro"&&!P.gana)return cobros(),1;if(f==="final")return escena("notas"),1}}
 
 /* ── Llega lo que quiere hacer un móvil (el propio incluido) ── */
 function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
@@ -145,7 +179,7 @@ function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();
  if(m.adios){const q=P.pl.find(x=>x.id===m.id);if(!q)return;H.vis[m.id]=0;if(P.f==="sala")P.pl=P.pl.filter(x=>x!==q);else q.on=false;mira();return cambio()} /* se ha salido */
  let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
- if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:0,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
+ if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:INICIO,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
  if(!p.on){p.on=true;c=true}
  if(!m.h&&p.h&&!m.fh){p.h="";c=true}
  for(const id of m.pide||[]){const f=H.fotos[id];if(f&&Date.now()-(H.env[id]||0)>1500){H.env[id]=Date.now();net?.di({ft:id,h:f.h,d:f.d})}}

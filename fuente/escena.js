@@ -3,7 +3,7 @@ const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let sitio="",calmaSitio=1; /* la primera vez no suena nada */
 const mueve=(e,k,o)=>{if(e&&!calma)return e.animate(k,typeof o==="number"?{duration:o,easing:"ease-out"}:o)};
 function pasaA(k){if(k===sitio)return;const a=sitio;sitio=k;document.body.dataset.sitio=k;
- if(calmaSitio){calmaSitio=0;return}if(k==="dentro"){Son.toca("nevera")}else if(a==="dentro"&&k!=="puerta")Son.toca("cierra");else if(k==="sarten")Son.toca("sarten");else if(k==="aula")Son.toca("tiza")}
+ if(calmaSitio){calmaSitio=0;return}if(k==="dentro"){Son.toca("nevera")}else if(k==="horno")Son.toca("portón");else if(a==="horno")Son.toca("portón",1);else if(a==="dentro"&&k!=="puerta")Son.toca("cierra");else if(k==="sarten")Son.toca("sarten");else if(k==="aula")Son.toca("tiza")}
 const Fx=(()=>{const cv=$("#fx"),c=cv.getContext("2d"),R=Math.random;let l=[],W=0,Hh=0,corre=false,ant=0,MAX=260,tope=1.5,lento=0;
  function mide(){const d=Math.min(devicePixelRatio||1,tope);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;c.setTransform(d,0,0,d,0,0)}
  const COL={miga:["#e9a23b","#c9721b","#f3c46a","#a4540f"],aceite:["#ffd54a","#f5b921","#fff0a8"],patata:["#f6c544","#e9a820","#ffe08a"],verde:["#5a9e3a","#7cc152"]};

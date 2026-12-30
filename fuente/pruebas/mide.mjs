@@ -1,6 +1,6 @@
 /* Rendimiento de cada pantalla con la CPU frenada (como un móvil flojo): fotogramas por segundo, tiempo ocupado y tirones.  node mide.mjs [freno] [personas] */
 import {b,er,mk,U} from './util.mjs';const X=+(process.argv[2]||6),N=+(process.argv[3]||8);
-const H=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({tope:10,seg:60,def:25}))`);const G=H;
+const H=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({v:2,tope:10,seg:60,def:25}))`);const G=H;
 const c=await G.context().newCDPSession(G);await c.send('Performance.enable');
 const M=async()=>Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
 const T=[];const mide=async(n,s=2.2)=>{await c.send('Emulation.setCPUThrottlingRate',{rate:X});await G.evaluate(()=>{window.fr=[];let a=performance.now();window.sig=1;const f=n=>{fr.push(n-a);a=n;if(window.sig)requestAnimationFrame(f)};requestAnimationFrame(f)});const a=await M();const t=Date.now();await G.waitForTimeout(s*1000);const d=await M();const w=d.Timestamp-a.Timestamp;const f=await G.evaluate(()=>{window.sig=0;return fr.slice(1)});await c.send('Emulation.setCPUThrottlingRate',{rate:1});

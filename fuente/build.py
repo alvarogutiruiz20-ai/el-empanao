@@ -7,7 +7,7 @@ def dato(tipo, *p): return 'data:%s;base64,%s' % (tipo, base64.b64encode(open(os
 def foto(n): return dato('image/webp', 'arte', n + '.webp')
 css = texto('estilo.css')
 for k, n in {'LILITA': 'lilita-one-latin-400-normal', 'MANO': 'patrick-hand-latin-400-normal', 'NUNITO': 'nunito-latin-wght-normal'}.items(): css = css.replace('%%' + k + '%%', dato('font/woff2', 'tipografias', n + '.woff2'))
-enjs = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'ab_ok', 'ab_furia', 'ab_risa', 'ab_ceja', 'taper', 'moho', 'chopped', 'papelplata', 'corona', 'fresa', 'limon', 'chuleta', 'empanao', 'cocina', 'dentro', 'sarten', 'pizarra']
+enjs = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'ab_ok', 'ab_furia', 'ab_risa', 'ab_ceja', 'taper', 'moho', 'chopped', 'papelplata', 'corona', 'fresa', 'limon', 'chuleta', 'empanao', 'cocina', 'dentro', 'sarten', 'pizarra', 'horno', 'za_ok', 'za_feliz', 'za_pena']
 # Cada imagen se convierte en una dirección corta (blob:) la primera vez que hace falta, para que abrir la app no espere por todas
 js = 'const ARTE={},CRUDO={' + ','.join('%s:"%s"' % (n, foto(n).split(',')[1]) for n in enjs) + '};for(const k in CRUDO)Object.defineProperty(ARTE,k,{configurable:true,enumerable:true,get(){const b=atob(CRUDO[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const value=URL.createObjectURL(new Blob([u],{type:"image/webp"}));delete CRUDO[k];Object.defineProperty(ARTE,k,{value});return value}});\nconst telon=(...l)=>l.forEach(k=>document.documentElement.style.setProperty("--"+k,`url(${ARTE[k]})`));telon("cocina");\n'
 js += '\n'.join(texto(n) for n in ['base.js', 'sonido.js', 'musica.js', 'cole.js', 'monton.js', 'textos.js', 'mesa.js', 'pantallas.js', 'tutorial.js', 'escena.js', 'juego.js'])

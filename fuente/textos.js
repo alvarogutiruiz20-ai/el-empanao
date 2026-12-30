@@ -8,10 +8,24 @@ varios:["Entre todos no hacéis un filete.","Vaya bandeja de empanaos me ha sali
 caz:["¡Ya decía yo que olía a chopped!","Embutido detectado. ¡A la basura!","¿Tú te creías que ibas a colar en mi nevera?"],
 mal:["Eso era filete de verdad, desgraciaos.","Habéis acusado a un inocente. Tonto, pero inocente.","Ni es chopped ni es ná. Es que es así."],
 cuela:["¡Tres rondas con el chopped en la nevera y nadie lo ha olido!","Os la han metido doblada, con mortadela.","Y luego me decís que la que no ve soy yo."],
-rev:["Por copiones. Aquí hoy se salva el raro.","Donde va Vicente, va la gente. Y pringa."],
+rev:["Por copiones. Hoy aquí solo cobra el raro.","Donde va Vicente, va la gente. Y se queda sin cenar."],
 roto:["Se te ha caído la compra al suelo.","Eso te pasa por apostar en vez de estudiar.","Ni para hacer la compra vales."],
 acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Ahora vamos a ver quién está más hecho."],
-final:["Con ese rebozado no te reconoce ni tu madre.","Eso no es un filete, es un edredón.","Que alguien le ponga limón, a ver si espabila."]};
+final:["{n}, con ese rebozado no te reconoce ni tu madre.","Lo de {n} no es un filete, es un edredón.","A {n}, que alguien le ponga limón, a ver si espabila."],
+/* La zanahoria, crupier del casino del horno */
+cr_hola:["Hagan juego, señores. Hagan juego.","Bienvenidos al casino. Aquí se entra crudo y se sale frito.","Pasen, pasen. A 180 grados se piensa mejor.","Buenas noches. ¿Qué van a perder hoy los señores?","Adelante. La casa invita al calor."],
+cr_poco:["Vaya, un gran inversor.","Con eso le pongo un colín y gracias.","Tomo nota: apuesta usted con miedo.","¿Le traigo cambio en migas?"],
+cr_ficha:["Muy buen gusto, si me permite.","Se ve que usted entiende.","Una cantidad con mucha clase.","Me gusta cómo brilla usted con esta luz."],
+cr_todo:["¡Señoras y señores, tenemos un valiente!","Todo un caballo ganador. O un burro.","Así se arruinó mi primo el nabo."],
+cr_hecho:["Excelente elección. No va más.","Excelente elección. Yo habría hecho lo contrario.","Apuntado queda. Ya no hay vuelta atrás.","Magnífico. Que la suerte le pille confesado.","Sabia decisión. Le guardo el abrigo."],
+cr_mira:["Hablan de usted. Bien no, pero hablan.","Tranquilidad. Solo se juegan su fama.","Respire. Aquí todos han pasado por el horno."],
+cr_cero:["Sin fichas no hay paraíso. Mire y aprenda.","Usted hoy viene a ver escaparates."],
+cr_gana:["¡Enhorabuena! La casa llora por dentro.","Paga la casa. Con dolor, pero paga.","¡Qué arte! Vuelva pronto, que esto hay que recuperarlo."],
+cr_pierde:["Qué lástima. Qué lastimita más grande.","La banca le da las gracias.","No se lo tome a mal. Tómeselo con pan.","Casi. Bueno, casi no: nada."],
+cr_otra:["¿Otra tirada? El horno sigue caliente.","¿Se van ya? Si ahora viene la buena."],
+cr_si:["¡Así me gusta! Fichas a la mesa.","Sabía yo que aquí había vicio."],
+cr_no:["Se cierra el casino. Dejen propina.","Una retirada a tiempo es una victoria. Eso dicen los que pierden."],
+empate:["Todos iguales. Ni para ganar os ponéis de acuerdo."]};
 /* Boletín: comentarios según la nota de cada asignatura (0-2, 3-4, 5-6, 7-8, 9-10) */
 const NOTA=[
 ["No es que no llegue, es que no ha salido de casa.","Hemos corregido el examen con pena.","Ha puesto bien el nombre. Con dudas.","El libro lo devolvió con el plástico.","Sabe menos que el pupitre.","Le preguntas la hora y suspende.","Ni copiando. Y copió.","Un cenicero habría sacado lo mismo."],

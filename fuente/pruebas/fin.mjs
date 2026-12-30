@@ -1,6 +1,6 @@
 /* Escenas del final, puestas a mano */
 import {b,er,mk,sigue,U} from './util.mjs';const [,,modo='cole']=process.argv,D=process.env.FOTOS;
-const H=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({tope:10,seg:20,def:10}))`);await H.click(`[data-a="nueva:${modo}"]`);await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const ps=[H];
+const H=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({v:2,tope:10,seg:20,def:10}))`);await H.click(`[data-a="nueva:${modo}"]`);await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const ps=[H];
 for(const n of['Marta','Javi','Mari Carmen']){const p=await mk(H.url());await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
 await H.waitForFunction(()=>prueba.P().pl.length===4);await H.waitForTimeout(400);const G=ps[1];let k=0;const f=async(n,p=G)=>p.screenshot({path:`${D}/${String(k++).padStart(2,'0')}${n}.jpg`,type:'jpeg',quality:70});
 await H.click('[data-a=empieza]');await H.waitForTimeout(500);
