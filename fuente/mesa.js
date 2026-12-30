@@ -4,7 +4,9 @@
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
 const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:0,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,rul:false,rulp:80,ruln:3,lim:true,wifi:false};
+const SERIE={tope:0,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rulp:80,ruln:3,lim:true,wifi:false};
+/* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
+const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
 let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
 /* Los de los ejemplos de «Cómo se juega» */
 const EJ={ejl:{n:"Lola",c:2,pts:0},ejc:{n:"Curro",c:4,pts:0},ejr:{n:"Rocío",c:6,pts:0},ejm:{n:"Manu",c:1,pts:0}};
@@ -98,9 +100,10 @@ function abre(){const q=H.q,ids=P.pz?[P.pz]:vivos().map(p=>p.id).filter(i=>H.res
 /* Lo que se lleva cada uno de la fila: en Montón, tantos puntos como gente haya puesto lo mismo; en Cole, según el nivel.
  Al revés, los raros se llevan tantos como gente haya en el montón */
 function puntua(g=P.rows){const n=cole()?P.x.pri?NPT[H.q.n]:1:0,mx=Math.max(1,...g.filter(y=>!y.ok&&y.t).map(y=>y.ids.length));for(const y of g)y.pt=!y.ok?0:cole()?n:P.rev?y.t?mx:0:y.va?1:y.ids.length}
-/* «Dar por buena»: con más de la mitad de los demás, se libra */
+/* «Dar por buena» (con ajuste): con más de la mitad de los demás, o con todos, se libra */
+const valen=()=>P.x.val!==false&&!P.rev,hacenFalta=i=>{const n=vivos().filter(p=>p.id!==i).length;return Math.max(1,P.x.valt===100?n:(n>>1)+1)};
 function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entries(H.va).filter(([de,l])=>de!==i&&l.includes(i)&&pj(de).on).length}
- for(const i of[...P.sa])if(n[i]>vivos().filter(p=>p.id!==i).length/2){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}if(c)puntua();
+ for(const i of[...P.sa])if(n[i]>=hacenFalta(i)){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}if(c)puntua();
  if(JSON.stringify(n)!==JSON.stringify(P.va)){P.va=n;c=true}return c}
 /* Suma o resta, sin bajar de cero. Devuelve lo que ha cambiado de verdad */
 const suma=(g,i,n)=>{const p=pj(i),a=p.pts,d=r1((p.pts=Math.max(0,r1(a+n)))-a);g[i]=r1((g[i]||0)+d);if(!g[i])delete g[i];return d};
@@ -187,7 +190,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
  if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(!Array.isArray(a.ap)||a.ap[0]!==0&&a.ap[0]!==1||!cabe(p,a.ap[1]))return;H.ap[m.id]=[a.ap[0],a.ap[1]];p.ok=true;return 1}
  if(f==="ruleta"&&!p.ok&&p.pts>0){if(Array.isArray(a.rb))H.rb[m.id]=a.rb;const l=a.ru&&legalR(a.ru,p);if(l){H.ru[m.id]=P.fic[m.id]=l;p.ok=true;return 1}return}
  if(f==="otra"&&!p.ok&&a.ot!=null){H.ot[m.id]=a.ot?1:0;p.ok=true;return 1}
- if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
+ if(f==="abre"&&valen()&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
  if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}

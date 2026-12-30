@@ -16,6 +16,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - **Montón:** no hay respuesta buena. Cada uno se lleva tantos puntos como gente haya puesto lo mismo. Quien va solo no suma y va a la sartén.
 - Quien va a la sartén defiende lo suyo en voz alta y se vota cuál es la más mierda: pierde un punto.
 - **La nevera:** las respuestas salen en táperes cerrados con un papelito, en baldas de más a menos puntos. Vale lo mismo «un paraguas», «mi paraguas» y «paraguas», en mayúsculas, en plural o sin tilde.
+- **Dar por buena:** si una respuesta mala también valía, la votáis en la nevera y puntúa. En ajustes se quita, o se elige si hacen falta más de la mitad de los demás o todos.
 - **Las voces:** Cuki se presenta en las combinadas y lleva el casino; la abuela regaña en la cocina. Cada frase suena en un solo móvil, el de quien le toca según lo que pase, y nunca en dos a la vez.
 - **El casino del horno:** apuestas con fichas de 0,2, 0,5 y 1, hasta 4 puntos, con Cuki, la zanahoria crupier. Si aciertas se multiplica lo apostado por la cuota, que calcula la app según lo que ha fallado cada uno en la partida. Si no, lo pierdes. A quien está a cero, la casa le fía 1.
 - **De la nevera al horno:** cuando entráis todos a la vez (a la ruleta, o a apostar por quien sale a la pizarra) la nevera se cierra, la cámara va al horno, se abre y entráis. Al salir, al revés. Tocando la pantalla se salta. Quien apuesta porque quiere entra con un fundido.
@@ -23,7 +24,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - **La meta** se recomienda sola: 25 en Cole; en Montón, 25 hasta 4 personas, 40 de 5 a 7 y 60 desde 8. Se puede elegir otra.
 - **El chopped:** la app avisa de que en las próximas rondas hay uno. Le sale otra pregunta y disimula. Si le pillan pierde puntos, y si no, se los quita a quien quiera.
 - **Combinadas:** una lista de la compra secreta con 2 a 4 cosas que crees que van a pasar. Si salen todas, les quitas esos puntos a quien quieras. Si no, los pierdes tú.
-- Casi todo se cambia o se apaga en Ajustes.
+- Casi todo se cambia o se apaga en Ajustes. Con «Guardar cambios» se queda así para las próximas partidas, aunque se cierre la app.
 
 ## Qué hay aquí
 - `index.html`: el juego entero. `manifest.json` e `icono.png`: para ponerlo en la pantalla de inicio. `Empanao.apk`: la app.
@@ -33,7 +34,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
   - `ruleta.js`: el viaje de la bola, la cámara y el arrastre de las fichas. Las reglas de la ruleta están en `mesa.js`. La rueda se dibuja con `hornear/ruleta.py`.
   - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `voces/`: las voces de Cuki y de la abuela, hechas con elevenlabs.io (plan gratis, sin uso comercial); `montar.py` prepara las frases. `voces.js`: qué se dice en cada escena y en qué móvil, para que nunca hablen dos a la vez. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
   - `android/apk.sh`: monta la app de Android (hay que subir `VERSION` cada vez).
-  - `tutorial.js`: los pasos de «Cómo se juega» (textos y dibujos de ejemplo).
+  - `tutorial.js`: «Cómo se juega»: el juego base paso a paso y los extras en desplegables (textos y dibujos de ejemplo).
   - `pruebas/`: partidas simuladas con varios móviles. `equilibrio.mjs` juega cientos de golpe para ver cuánto duran y si las apuestas están equilibradas. `ruleta.mjs`, `cae.mjs` y `gira.mjs` prueban la ruleta.
 
 ## Cómo añadir preguntas
