@@ -1,7 +1,10 @@
 /* ══ Utilidades y conexión ══ */
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),azar=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
-const caja=s=>({lee(k,d){try{return JSON.parse(s().getItem("em_"+k))??d}catch{return d}},pon(k,v){try{v==null?s().removeItem("em_"+k):s().setItem("em_"+k,JSON.stringify(v))}catch{}}}),disco=caja(()=>localStorage),rato=caja(()=>sessionStorage);
+const caja=s=>({lee(k,d){try{return JSON.parse(s().getItem("em_"+k))??d}catch{return d}},pon(k,v){try{v==null?s().removeItem("em_"+k):s().setItem("em_"+k,JSON.stringify(v))}catch{}}}),rato=caja(()=>sessionStorage);
+/* En la app, lo guardado vive en la propia app y no solo en la página: si otro juego ocupa el puerto 8765, la página cambia de dirección y el navegador lo olvidaría todo */
+const CAJON=(a=>a?.lee&&{getItem:k=>a.lee(k)||localStorage.getItem(k),setItem(k,v){a.guarda(k,v);localStorage.setItem(k,v)},removeItem(k){a.guarda(k,"null");localStorage.removeItem(k)}})(window.EmpanaoApp),disco=caja(()=>CAJON||localStorage);
+if(CAJON)try{for(const k of Object.keys(localStorage))if(k.startsWith("em_")&&!window.EmpanaoApp.lee(k))window.EmpanaoApp.guarda(k,localStorage.getItem(k))}catch{}
 const mezcla=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},uno=a=>a[Math.random()*a.length|0];
 const lista=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" y "+l.at(-1);
 /* Las librerías van dentro de la página, pero no se leen hasta que hacen falta */

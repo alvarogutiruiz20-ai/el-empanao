@@ -182,6 +182,10 @@ public class Principal extends Activity {
         @JavascriptInterface public void comparte(String texto) {
             abre(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), "Mandar el enlace"));
         }
+        // Lo guardado vive aquí además de en el navegador, que lo olvidaría si cambia el puerto.
+        @JavascriptInterface public void guarda(String clave, String valor) { cajon().edit().putString(clave, valor).apply(); }
+        @JavascriptInterface public String lee(String clave) { return cajon().getString(clave, ""); }
+        private android.content.SharedPreferences cajon() { return getSharedPreferences("empanao", Context.MODE_PRIVATE); }
         private void abre(final Intent i) {
             runOnUiThread(new Runnable() { public void run() { try { startActivity(i); } catch (RuntimeException e) { /* no hay quien lo abra */ } } });
         }
