@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* En tabletas la página se dibuja a 600 de ancho y se amplía entera: todo se ve igual que en el móvil, más grande */(()=>{const m=document.querySelector("meta[name=viewport]"),b=m.content,f=()=>{const w=screen.width,h=screen.height,t=Math.min(w,h)>=600&&navigator.maxTouchPoints>0&&innerHeight>=innerWidth;m.content=t?"width=600,viewport-fit=cover":b};f();addEventListener("orientationchange",()=>setTimeout(f,250))})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<script>/* En tabletas la página se dibuja a 600 de ancho y se amplía entera: todo se ve igual que en el móvil, más grande */(()=>{const m=document.querySelector("meta[name=viewport]"),b=m.content,f=()=>{const w=screen.width,h=screen.height,t=Math.min(w,h)>=600&&navigator.maxTouchPoints>0&&innerHeight>=innerWidth;m.content=t?"width=600,minimum-scale=1,viewport-fit=cover":b};f();addEventListener("orientationchange",()=>setTimeout(f,250))})()</script>
 <title>Pum Bros</title>
 <meta name="description" content="Unos esconden los móviles. Otros los buscan antes de que exploten.">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#2b3327">
@@ -15,7 +15,8 @@
 :root{--claro:#e8e4cf;--fos:#7dffb0;--ama:#f2b01e;--roj:#d23420;--som:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #0009,0 3px 7px #000a}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;background:#1b2019}
-body{height:100%;overflow:hidden;font:500 18px/1.35 Saira,sans-serif;color:var(--claro);-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
+/* clip también en body: si algo tiembla o entra de lado, la página no se ensancha y Android no aleja la vista (pruebas/quieta.mjs) */
+html{overflow:hidden}body{height:100%;overflow:hidden;overflow:clip;font:500 18px/1.35 Saira,sans-serif;color:var(--claro);-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
 #fondo{position:fixed;inset:0;background:var(--chapa) center top/min(100vw,520px);z-index:-1}
 #fondo:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#fff1c414,#000a 80%)}
 #luzr{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(90% 60% at 50% 0,#ff2a10cc,#5a0500aa 60%,#1c0000cc)}
