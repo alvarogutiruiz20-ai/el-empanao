@@ -64,8 +64,7 @@ function suelta(ok){const r=arr;arr=null;if(!r)return;const o=vivoP();alumbra(""
 /* Guarda lo puesto y se lo cuenta a quien lleva la partida: si se acaba el tiempo, vale lo que haya */
 const junta=l=>{const m=new Map;for(const[a,n]of l)m.set(a,r1((m.get(a)||0)+n));return[...m]};
 function apuntaF(){quiero({rb:junta(fs())})}
-function poneF(a,n,de){S.fs=de?fs().filter(x=>x[0]!==de):fs();S.fs=[...S.fs,[a,n]];S.nue=a;Son.toca("ficha",sumaR(S.fs));vibra(14);apuntaF();S.nue="";if(!de)zanaR()}
-let tZ=0;const zanaR=()=>{if(Date.now()-tZ>2600){tZ=Date.now();zana()}};
+function poneF(a,n,de){S.fs=de?fs().filter(x=>x[0]!==de):fs();S.fs=[...S.fs,[a,n]];S.nue=a;Son.toca("ficha",sumaR(S.fs));vibra(14);apuntaF();S.nue="";}
 function noCabe(l){const p=pj(yo),t=techo(p);aviso(sumaR(l)>=t-1e-9?t<4?"Ya está puesto todo lo que tienes.":"Ya están los 4 puntos puestos.":"Ahí no cabe más: es el límite por casilla.");mueve(document.querySelector(".pano.vivo .pa"),[{transform:"translateX(-.5rem)"},{transform:"translateX(.5rem)"},{transform:"none"}],180)}
 document.addEventListener("pointerdown",e=>{if(arr||e.button>0||!vivoP()||pj(yo).ok||!$("#salida").hidden)return;const f=e.target.closest(".cajon [data-f]"),pa=e.target.closest(".pano.vivo .pa");if(!f&&!pa)return;
  if(f){S.fsel=+f.dataset.f;for(const b of document.querySelectorAll(".cajon [data-f]"))b.setAttribute("aria-pressed",b===f);coge(e,S.fsel,"");Son.toca("tic")}

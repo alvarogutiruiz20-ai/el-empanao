@@ -15,7 +15,7 @@ let cajaV=null;function montaViaje(){if(cajaV)return cajaV;const d=cajaV=documen
  d.innerHTML=`<div class="mundo"><img class="fn" src="${ARTE.dentro}" alt=""><img class="fh" src="${ARTE.horno}" alt=""><img class="za" src="${ARTE.za_feliz}" alt=""><img class="cu" src="${ARTE.cuarto}" alt=""><i class="res"></i><div class="hoja3 n"><div><i></i><img src="${ARTE.pu_nev}" alt=""></div></div><div class="hoja3 h"><div><i></i><img src="${ARTE.pu_hor}" alt=""></div></div></div><i class="fog"></i><p></p>`;
  $("#fondo").after(d);d.onclick=()=>vj?.acaba(true);return d}
 /* Deja las imágenes descifradas antes de que hagan falta */
-const calienta=()=>{if(calma)return;for(const e of montaViaje().querySelectorAll("img"))e.decode?.().catch(()=>{})};
+const calienta=()=>{Son.afina();if(calma)return;for(const e of montaViaje().querySelectorAll("img"))e.decode?.().catch(()=>{})};
 function viaje(ida,den,rotulo){if(calma||!Element.prototype.animate||document.hidden)return 0;vj?.acaba();
  const d=montaViaje(),q=s=>d.querySelector(s),G=guion(den),T=ida?DV:DR,N=70,w=innerWidth,h=innerHeight,an=[];d.hidden=false;d.style.opacity="";
  for(const[o,z,e]of[[NEV,G.zn,".fn"],[HOR,G.zh,".fh"]]){const k=Math.max(Math.max(w/o.iw,h/o.ih)/z,o.w/o.iw,o.h/o.ih),W=o.iw*k,H=o.ih*k,b=e===".fh"?Math.max(o.y+o.h,o.y+o.h/2+h/2/z):o.y+o.h/2+H/2;q(e).style.cssText=`width:${W}px;height:${H}px;left:${o.x+o.w/2-W/2}px;top:${b-H}px`}
@@ -35,5 +35,5 @@ function viaje(ida,den,rotulo){if(calma||!Element.prototype.animate||document.hi
  yo.r=setTimeout(()=>yo.acaba(),T*1000);return T}
 /* ¿Toca viajar? Solo si van todos: a la ruleta y a apostar por quien sale a la pizarra. Quien apuesta porque quiere entra con un fundido */
 let dentroH=false;function traslado(k){if(k===sitio||v!=="sala"||!P||calmaSitio){if(vj&&(v!=="sala"||!P||k!==sitio))vj.acaba();if(k!=="horno")dentroH=false;return 0}
- if(k==="horno"){if(!["ruleta","apuesta"].includes(P.f))return 0;dentroH=true;return viaje(true,sitio==="dentro",P.f==="ruleta"?"<b>¡Al casino!</b>Jugáis todos":`<b>¡Al casino!</b>${P.pz===yo?"Sales a la pizarra":N(P.pz)+" sale a la pizarra"}`)}
- if(sitio==="horno"&&dentroH){dentroH=false;return viaje(false,k==="dentro")}return 0}
+ if(k==="horno"){if(!["ruleta","apuesta"].includes(P.f))return 0;dentroH=P.f;return viaje(true,sitio==="dentro",P.f==="ruleta"?"<b>¡Al casino!</b>Jugáis todos":`<b>¡Al casino!</b>${P.pz===yo?"Sales a la pizarra":N(P.pz)+" sale a la pizarra"}`)}
+ if(sitio==="horno"&&dentroH){if(dentroH==="ruleta"&&!P.banca?.length)Son.toca("cuki","adios");dentroH=false;return viaje(false,k==="dentro")}return 0}

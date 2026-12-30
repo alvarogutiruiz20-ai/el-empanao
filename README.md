@@ -29,7 +29,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - `fuente/`: el código. Se cambia ahí y se monta con `python3 fuente/build.py`.
   - `cole.js` y `monton.js`: las preguntas, una por línea. `viaje.js`: el paso de la nevera al horno (su dibujo sale de `hornear/cuarto.py`). `textos.js`: lo que dicen la abuela, la zanahoria y el tutor.
   - `ruleta.js`: el viaje de la bola, la cámara y el arrastre de las fichas. Las reglas de la ruleta están en `mesa.js`. La rueda se dibuja con `hornear/ruleta.py`.
-  - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
+  - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `voces/`: la voz de Cuki, hecha con elevenlabs.io (plan gratis, sin uso comercial); `montar.py` prepara las frases. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
   - `android/apk.sh`: monta la app de Android (hay que subir `VERSION` cada vez).
   - `tutorial.js`: los pasos de «Cómo se juega» (textos y dibujos de ejemplo).
   - `pruebas/`: partidas simuladas con varios móviles. `equilibrio.mjs` juega cientos de golpe para ver cuánto duran y si las apuestas están equilibradas. `ruleta.mjs`, `cae.mjs` y `gira.mjs` prueban la ruleta.

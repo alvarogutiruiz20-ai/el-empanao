@@ -29,7 +29,7 @@ function estrena(nueva){const l=new Set();if(vivo()){if(P.f==="sala")for(const e
 const ojo=window.IntersectionObserver&&new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting&&x.target.matches(".med")){ojo.unobserve(x.target);x.target.classList.add("pum");setTimeout(()=>{Son.toca("sello");vibra(30)},230)}},{threshold:.6});
 
 /* ── Lo que suena y salta cuando la partida cambia ── */
-let ya=null,tCartel=0,tm=[];const luego=(s,f)=>tm.push(setTimeout(f,s*1000));
+let saluda=false,ya=null,tCartel=0,tm=[];const luego=(s,f)=>tm.push(setTimeout(f,s*1000));
 function cartel(h,ms=2300){const c=$("#cartel");c.innerHTML=h;c.hidden=false;c.classList.remove("va");void c.offsetWidth;c.classList.add("va");clearTimeout(tCartel);tCartel=setTimeout(()=>{c.hidden=true},ms)}
 function caeMigas(){for(const e of document.querySelectorAll(".fil.cae")){const b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;Fx.harina(x,y);luego(.32,()=>Fx.huevo(x,y));luego(.6,()=>Fx.migas(x,y))}}
 /* Los puntos salen volando hasta el plato de cada uno */
@@ -46,11 +46,11 @@ let tE=0;function efectos(){clearTimeout(tE);if(vj){tE=setTimeout(efectos,viajan
   if(P.av){cartel(`<img src="${ARTE.chopped}" alt=""><h2>¡Ojo!</h2><p>En las próximas ${P.ven} rondas hay chopped.</p>`,2900);Son.toca("aviso");vibra([200,100,200])}
   else if(P.rev){cartel(`<h2>Ronda al revés</h2><p>Puntúa el raro. El montón se queda a cero.</p>`,2400);Son.toca("aviso")}
   if(pv().ch)luego(P.av?3:.4,()=>{Son.toca("chopped");vibra([60,60,60,60,200])})}
- if(["directo","apuesta","ruleta"].includes(f)){luego(.1,()=>Son.toca("casino"));luego(.5,()=>Son.toca("zanahoria",4))}
+ if(["directo","apuesta","ruleta"].includes(f)){luego(.1,()=>Son.toca("casino"));const que=!saluda?"hola":f==="directo"?"":f==="ruleta"&&P.tir>1?"entra2":"entra";if(que)luego(.55,()=>Son.toca("cuki",que));saluda=true}else if(["sala","lista"].includes(f))saluda=false;
  if(f==="apuesta")luego(.9,()=>{Son.toca("escribe",(NIV[P.q.n]+P.q.as).length*.045+.2);tizas()});
  if(f==="ruleta"&&P.tir===1&&calma){cartel(`<img src="${ARTE.za_feliz}" alt=""><h2>¡Al casino!</h2><p>Jugáis todos. Arrastra tus fichas al tapete.</p>`,2300);vibra([120,60,120,60,300])}
- if(f==="gira"){const se=P.t*3+P.tir,J=tiro(P.num,se),ve=TIRO.ve;luego(0,()=>{giraRueda(P.num,se);Son.toca("ruleta",J)});for(const t of J.golpes)luego(t,()=>vibra(18));luego(J.tq,()=>vibra(45));luego(ve,()=>{const y=P.rr.find(x=>x.de===yo);Son.toca(y?y.g>0?"premio":"rastrillo":"campana");if(y?.g>0){Fx.fiesta();vibra([80,40,80,40,200])}zana(y?.ok);baja()});luego(ve+.8,baja);luego(ve+1.4,baja)}
- if(f==="otra")luego(.3,()=>Son.toca("zanahoria",5));if(f==="recuento"){Son.toca("redoble",1.1);luego(1.4,()=>{Son.toca(P.vot.ok?"premio":"apaga");zana()})}
+ if(f==="gira"){const se=P.t*3+P.tir,J=tiro(P.num,se),ve=TIRO.ve;luego(0,()=>{giraRueda(P.num,se);Son.toca("ruleta",J)});luego(.7,()=>Son.toca("cuki","bola"));for(const t of J.golpes)luego(t,()=>vibra(18));luego(J.tq,()=>vibra(45));luego(ve,()=>{const y=P.rr.find(x=>x.de===yo);Son.toca(y?y.g>0?"premio":"rastrillo":"campana");if(y?.g>0){Fx.fiesta();vibra([80,40,80,40,200])}baja()});luego(ve+.9,()=>Son.toca("cuki",P.rr.some(x=>x.g>0)?"gana":"nadie"));luego(ve+.8,baja);luego(ve+1.4,baja)}
+ if(f==="recuento"){Son.toca("redoble",1.1);luego(1.4,()=>{Son.toca(P.vot.ok?"premio":"apaga")})}
  if(f==="pizarra"){Son.toca("goma");luego(.35,()=>{Son.toca("escribe",Math.min(3,P.q.t.length*.03+.2));tizas()})}
  if(f==="abre")P.rows.forEach((r,i)=>luego(.75+i*1.15,()=>{Son.toca(r.ok?"taper":"moho",i);const e=document.querySelectorAll(".bal .tp")[i];if(e){mueve(e,r.ok?[{transform:"translateY(-3rem) rotate(-12deg)"},{transform:"scale(1.18,.8)",offset:.45},{transform:"none"}]:[0,1,2,3,4,5].map(k=>({transform:`rotate(${k%2?9:-9}deg) scale(${1.15-k*.03})`})).concat({transform:"none"}),520);if(r.ok)luego(.25,()=>Fx.chispa(...centro(e)))}if(i&&r.ok===false&&P.rows[i-1].ok)Son.toca("abuela",3)}));
  if(f==="abre"&&P.sol)luego(P.rows.length*1.15+.95,()=>Son.toca("bien"));
@@ -60,7 +60,7 @@ let tE=0;function efectos(){clearTimeout(tE);if(vj){tE=setTimeout(efectos,viajan
   luego(d+.9,()=>Son.toca(P.caz||P.mal||P.rotos.length?"furia":(P.emp||[]).length?"risa":"abuela",7));if(P.rotos.length)luego(d+1.1,()=>Son.toca("roto"));if(P.rdir.some(x=>x.de===yo&&x.g>0))luego(d+1.3,()=>Son.toca("moneda"));if(P.tapa)luego(d+1.6,()=>Son.toca("aluminio"))}
  if(f==="cuela"){Son.toca("chopped");luego(.9,()=>Son.toca("furia"))}
  if(f==="regalo"){luego(.3,()=>{Son.toca("empana");caeMigas()});luego(1.5,vuelaPuntos)}
- if(f==="acaba"&&P.banca?.length){cartel(`<img src="${ARTE.za_feliz}" alt=""><h2>¡La banca salta!</h2><p>${lista(P.banca.map(N))} ${P.banca.length>1?"llegan":"llega"} a la meta con el ${P.num}.</p>`,3600);Son.toca("premio");luego(.5,()=>Son.toca("premio"));luego(.9,()=>Son.toca("charanga",1));for(const t of[0,1.3,2.6])luego(t,()=>Fx.fiesta());vibra([120,60,120,60,120,60,500])}else if(f==="acaba"){Son.toca("campana");luego(.8,()=>Son.toca("aluminio"))}
+ if(f==="acaba"&&P.banca?.length){cartel(`<img src="${ARTE.za_feliz}" alt=""><h2>¡La banca salta!</h2><p>${lista(P.banca.map(N))} ${P.banca.length>1?"llegan":"llega"} a la meta con el ${P.num}.</p>`,3600);Son.toca("premio");luego(.5,()=>Son.toca("premio"));luego(.9,()=>Son.toca("cuki","banca"));luego(2.7,()=>Son.toca("charanga",1));for(const t of[0,1.3,2.6])luego(t,()=>Fx.fiesta());vibra([120,60,120,60,120,60,500])}else if(f==="acaba"){Son.toca("campana");luego(.8,()=>Son.toca("aluminio"))}
  if(f==="cobro"){Son.toca("redoble",1.15);luego(1.25,()=>{Son.toca("sello");vibra(80);mueve($("#app"),[{transform:"translate(.6rem,.5rem)"},{transform:"translate(-.5rem,-.3rem)"},{transform:"none"}],180)});luego(1.45,()=>Son.toca(P.gana?"moneda":"roto"))}
  if(f==="final"){const n=P.ordf.length,mx=Math.max(...P.pl.map(p=>p.pts)),r=P.ordf.filter(i=>pj(i).pts<mx).length,tu=r*1.3+2.6;for(let k=0;k<r;k++)luego(.6+k*1.3,()=>{Son.toca("plato",k);luego(.42,()=>Son.toca("pela"));baja()});luego(tu-1.5,()=>{Son.toca("redoble",1.4);baja()});luego(tu,()=>{Son.toca("corona");luego(.55,()=>Son.toca("charanga",1));Fx.fiesta();luego(2.6,()=>Fx.fiesta());baja();vibra([200,80,200,80,500])});luego(tu+1,()=>baja());luego(tu+3.7,()=>Son.toca("risa"))}
  if(f==="notas")Son.toca("cartas");if(f==="sala")Son.toca("pasos")}
@@ -103,7 +103,9 @@ document.addEventListener("keydown",e=>{if(e.target.id==="resp"&&e.key==="Enter"
 const contesta=t=>{S.edita=false;S.chu=false;S.visto=P.t+":"+(pv().av?.length||0);S.resp=null;quiero({r:[t,azar(3)]})};
 const nombre=()=>{gente[0].n=limpia(gente[0].n,14);if(!gente[0].n){$("#nombre").focus();aviso("Pon tu nombre para entrar.");return false}disco.pon("gente",gente);rato.pon("gente",gente);return true};
 let hs="";async function conecta(){hs=sec;net?.fin();librerias();net=await red(sec,host,host?recibe:oye,()=>host?emite():habla());history.replaceState(history.state,"","#"+sec);despierta();habla();pinta()}
-const zana=()=>setTimeout(()=>Son.toca("zanahoria",5),260);const voz=i=>Son.toca("quien",pj(i).c);let tD=0,tR=0;
+/* Mientras habla, Cuki da saltitos */
+const gesto=s=>{if(calma)return;for(const e of document.querySelectorAll("#app .cru img,#app .banca img")){const n=Math.max(2,Math.round(s/.2));for(let i=0;i<n;i++)e.animate([{transform:"none"},{transform:`translateY(-${3+i%3*1.5}%) scale(.98,1.03) rotate(${i%2?2:-2}deg)`},{transform:"none"}],{duration:200,delay:i*200,composite:"add",easing:"ease-in-out"})}};
+const voz=i=>Son.toca("quien",pj(i).c);let tD=0,tR=0;
 const TONTO=[["¿Eh?","eh"],["¿Qué día es hoy?","eh"],["<i>Buaaah…</i>","bostezo"],["¿Ya hemos empezado?","eh"],["Huele a mí.","huele"],["<i>¡Brrrp!</i>","eructo"],["¿Alguien ha dicho pan?","eh"],["Ah, que era una pregunta.","eh"],["Se me ha ido.","bostezo"]];
 /* Con qué suena cada botón. Vacío: ya suena lo que pasa después */
 const DEDO={ficha:"",directo:"",tira:"",otra:"",deshaz:"rastrillo",repite2:"",sinfichas:"",paso:"papel",nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
@@ -130,9 +132,9 @@ nota(){S.nota=!S.nota;Son.toca("papel");pinta()},cerrar(){Son.toca("moneda");qui
 pega(){const e=$("#resp"),t=limpia(e?.value,60);if(!t){e?.focus();return aviso("Pon algo, aunque sea una burrada.")}contesta(t)},digo(i){voz(i);contesta(i)},cambia(){S.edita=P.t;S.resp=[P.t,P.q.ti==="gente"?"":hecho().r?.[0]||""];pinta()},
 chuleta(){S.chu=P.t;Son.toca("susurro");pinta()},copia(i){voz(i);S.chu=false;quiero({ch:i})},
 ficha(n){S.mon=+n?r1(Math.min(techo(pj(yo)),(S.mon||0)+ +n)):0;Son.toca(+n?"ficha":"rastrillo",S.mon);pinta();mueve($(+n?".monto":".fis"),[{transform:"scale(1.12,.9)"},{transform:"none"}],180)},
-directo(i=""){if(i&&!S.mon)return A.sinfichas();if(i)Son.toca("fichas");quiero({d:i?[i,S.mon]:0});zana()},apuesto(x){if(!S.mon)return A.sinfichas();Son.toca("fichas");quiero({ap:[+x,S.mon]});zana()},
+directo(i=""){if(i&&!S.mon)return A.sinfichas();if(i)Son.toca("fichas");quiero({d:i?[i,S.mon]:0})},apuesto(x){if(!S.mon)return A.sinfichas();Son.toca("fichas");quiero({ap:[+x,S.mon]})},
 sinfichas(){aviso("Toca primero las fichas que te juegas.");mueve($(".fis"),[{transform:"scale(1.08)"},{transform:"none"}],260)},
-deshaz(){S.fs=fs().slice(0,-1);apuntaF()},repite2(){S.fs=S.ulR.map(x=>[...x]);Son.toca("fichas");apuntaF()},tira(){const l=junta(fs());if(!l.length)return;Son.toca("fichas");quiero({ru:l});zana()},otra(x){Son.toca(+x?"fichas":"rastrillo");quiero({ot:+x})},
+deshaz(){S.fs=fs().slice(0,-1);apuntaF()},repite2(){S.fs=S.ulR.map(x=>[...x]);Son.toca("fichas");apuntaF()},tira(){const l=junta(fs());if(!l.length)return;Son.toca("fichas");quiero({ru:l})},otra(x){Son.toca(+x?"fichas":"rastrillo");quiero({ot:+x})},
 valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includes(x)):[...S.va,...l];quiero({va:S.va})},
 voto(i){if(!P.ven){Son.toca("pincha");S.voto=i;return quiero({v:[i,""]})}S.voto=i;Son.toca("pincha");pinta();mueve($(".opc [aria-pressed=true]"),[{transform:"translateX(1.2rem) rotate(1.5deg)"},{transform:"translateX(-.7rem)"},{transform:"none"}],240)},acuso(i){S.ac=S.ac===i?"":i;if(S.ac)Son.toca("huele");pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
 endosa(i){Son.toca("chancla");quiero({da:{[i]:P.da.n}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("punto",s);if(s+1===P.da.n){const t=P.t;clearTimeout(tR);tR=setTimeout(()=>{if(P?.t===t&&Object.values(S.da).reduce((a,x)=>a+x,0)===P.da.n)A.reparto()},1300)}pinta()},nodoy(){clearTimeout(tR);S.da={};pinta()},reparto(){Son.toca("chancla");quiero({da:S.da})},
@@ -146,7 +148,7 @@ atras(){const h=$("#salida");if(yendo)return true;if(!$("#encuadre").hidden)retu
  h.dataset.k="";h.innerHTML=`<div class="caj">${salida()}</div>`;h.hidden=false;h.querySelector(".bt.ama").focus({preventScroll:true});return true},
 quedo(){$("#salida").hidden=true},alasala(){A.quedo();S.l=[];A.revancha()},
 /* Avisa a los demás varias veces, por si se pierde alguno, y se va */
-async cancela(){if(yendo)return;yendo=true;Mus.calla(.15);Son.toca("apaga");const h=$("#salida");h.innerHTML=`<div class="caj"><p class="c">Cerrando la cocina…</p></div>`;h.hidden=false;for(let i=0;i<20&&!net?.on();i++)await pausa(150);P.adios=1;for(let i=0;i<4;i++){P.k=Math.max(Date.now(),P.k+1);net?.di(P);await pausa(170)}A.salir()},
+async cancela(){if(yendo)return;yendo=true;Son.calla();Mus.calla(.15);Son.toca("apaga");const h=$("#salida");h.innerHTML=`<div class="caj"><p class="c">Cerrando la cocina…</p></div>`;h.hidden=false;for(let i=0;i<20&&!net?.on();i++)await pausa(150);P.adios=1;for(let i=0;i<4;i++){P.k=Math.max(Date.now(),P.k+1);net?.di(P);await pausa(170)}A.salir()},
 async olvida(){await A.sigue();A.cancela()},
 async salirme(){if(yendo)return;yendo=true;Mus.calla(.15);Son.toca("puerta");for(let i=0;i<3&&sec;i++){kU=Math.max(Date.now(),kU+1);net?.di({id:yo,k:kU,adios:1});await pausa(140)}A.salir()},
 salir(){yendo=true;net?.fin();net=null;if(host)disco.pon("mesa",null);rato.pon("en",null);sec="";location.replace(location.pathname)}};
