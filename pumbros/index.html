@@ -146,7 +146,7 @@ input[type=range]{width:100%;height:58px;appearance:none;-webkit-appearance:none
 /* Lo de darle a empezar, siempre a la vista */
 .v-desac .bl:has(>.pie),.v-sala .bl:has(>.pie),.v-final .bl:has(>.pie),.v-aj .bl:has(>.pie){position:sticky;bottom:calc(-1*max(14px,env(safe-area-inset-bottom)));z-index:3;margin-left:-14px;margin-right:-14px;padding:12px 14px max(14px,env(safe-area-inset-bottom));background:linear-gradient(#1b201900,#1b2019f2 22px)}
 /* Cómo se juega */
-.v-ayuda .bl:first-child{flex:1;display:grid;place-items:center;min-height:0}.lam{width:100%;animation:nue .35s cubic-bezier(.2,1.200,.5,1)}.lam .portada{height:min(44vh,54vw,300px);margin:0}.lam .artef{width:min(86%,42vh)}.lam .ojo{width:min(88%,42vh)}.v-ayuda .placa{padding:20px 22px}.v-ayuda .placa p{font-size:20px;line-height:1.300;margin-top:9px;text-wrap:pretty}.puntos{display:flex;justify-content:center;gap:9px;padding-top:4px}.puntos i{width:11px;height:11px;border-radius:50%;background:#0a0b0a;box-shadow:0 0 0 1px #fff3}.puntos .on{background:var(--ama);box-shadow:0 0 9px var(--ama)}.monedas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}.monedas b{font:400 20px "Black Ops One";padding:12px 18px;border-radius:7px;background:linear-gradient(#f0573f,#c22f1b 48%,#8d1a0c);box-shadow:var(--som),0 0 0 2px #0f110d}.monedas b:nth-child(n+3){background:linear-gradient(#676c5c,#3f4438 48%,#33372d)}
+.v-ayuda .portada{height:clamp(96px,19vh,190px);margin-bottom:-10px}
 /* En la cabina, el contador va en la misma fila que la barra */
 .v-busca:not(.soybomba) .bl:has(>.arr){margin-top:-48px}.v-busca .arr{position:relative;gap:12px;padding-top:5px}.v-busca .arr .reloj.gordo{width:140px;height:58px;padding:9px}.v-busca .pil3{max-width:72px}.v-busca .escu{position:absolute;right:2px;top:78px;z-index:2}
 /* Repaso final */
@@ -167,7 +167,13 @@ input[type=range]{width:100%;height:58px;appearance:none;-webkit-appearance:none
 .v-final .placa{animation:gol .5s .3s cubic-bezier(.3,1.500,.6,1) both}.v-final .trip li{animation:nue .4s both}.v-final .trip li:nth-child(1){animation-delay:.5s}.v-final .trip li:nth-child(2){animation-delay:.6s}.v-final .trip li:nth-child(3){animation-delay:.7s}.v-final .trip li:nth-child(n+4){animation-delay:.8s}
 .meda{list-style:none;padding:0;margin-top:8px}.meda li{display:flex;gap:14px;align-items:center;padding:9px 0;border-top:1px solid #ffffff1a}.meda svg{width:38px;flex:none;animation:sell .35s both cubic-bezier(.3,1.400,.6,1)}.meda li:nth-child(1) svg{animation-delay:1.050s}.meda li:nth-child(2) svg{animation-delay:1.400s}.meda li:nth-child(3) svg{animation-delay:1.750s}.meda li:nth-child(4) svg{animation-delay:2.100s}@keyframes sell{from{transform:scale(3) rotate(-30deg);opacity:0}}.meda b{font-size:20px}.meda span{display:block;font:400 18px/1.200 "Black Ops One";color:var(--ama)}.meda small{font-size:16px;color:#d3ceb6}
 @media(max-height:700px){#barra button{width:38px;height:38px}.conbarra #app{padding-top:calc(max(6px,env(safe-area-inset-top)) + 44px)}}
-@media(prefers-reduced-motion:reduce){#puerta i,.tiembla,.portada.llega .mu,.portada.rie .mu,.v-ini .logo,.rien .mu,.v-final .trip li,.meda svg,.lam{animation:none}#puerta i{display:none}#cuenta{animation:none}}
+@media(prefers-reduced-motion:reduce){#puerta i,.tiembla,.portada.llega .mu,.portada.rie .mu,.v-ini .logo,.rien .mu,.v-final .trip li,.meda svg{animation:none}#puerta i{display:none}#cuenta{animation:none}}
+
+/* Cómo se juega */
+.v-ayuda .portada{height:clamp(96px,19vh,190px);margin-bottom:-10px}
+.como ol{list-style:none;counter-reset:p;padding:0;margin-top:10px;display:grid;gap:11px}.como li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:1px 12px;align-items:start;font-size:19px;line-height:1.28}.como li::before{content:counter(p);grid-row:1/3;width:34px;height:34px;border-radius:50%;background:linear-gradient(#ffd45c,#dd9a10);color:#17140a;display:grid;place-items:center;font:400 19px "Black Ops One"}.como li b{font:400 19px/1.2 "Black Ops One"}.como>p{margin-top:12px;font-weight:700}
+.mas{padding-top:6px;padding-bottom:6px}.mas details:first-child summary{border-top:0}.mas ul{list-style:none;padding:0 0 13px;display:grid;gap:7px;font-size:18px;line-height:1.28;color:#e2ddc6}.mas li b{color:#ffd45c}
+.v-aj .pie .nota{margin:0}.v-aj .pie .bt{padding-left:8px;padding-right:8px}
 
 </style></head><body>
 <div id="fondo" aria-hidden="true"></div><div id="luzr" aria-hidden="true"></div>
@@ -2889,7 +2895,7 @@ const GRIETA=(()=>{let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;const c
 document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute">${DEFS}</svg>`);
 
 /* ══ Las pantallas ══ */
-let yo=disco.lee("yo",null)||azar(6);disco.pon("yo",yo);let net=null,sec=(location.hash.match(/[a-f0-9]{16}/)||[])[0]||null,nombre=disco.lee("nombre",""),CFG={...NORMAL,...disco.lee("cfg",{})},plan=disco.lee("plan","normal"),vista="ini",sel=0,visto=null,micro=null,firmado=-1,ultEv=null,ultVo=null,limpia=null,hablo=null,vuelta=0,antes="ini",paso=0,yendo=false,llegaEn=0,nuevoId=null,fuerteYa=false;Mus.vol=disco.lee("mus",2);Son.mudo=disco.lee("mudo",false);
+let yo=disco.lee("yo",null)||azar(6);disco.pon("yo",yo);let net=null,sec=(location.hash.match(/[a-f0-9]{16}/)||[])[0]||null,nombre=disco.lee("nombre",""),CFG={...NORMAL,...disco.lee("cfg",{})},plan="",guardado="",vista="ini",sel=0,visto=null,micro=null,firmado=-1,ultEv=null,ultVo=null,limpia=null,hablo=null,vuelta=0,antes="ini",yendo=false,llegaEn=0,nuevoId=null,fuerteYa=false;Mus.vol=disco.lee("mus",2);Son.mudo=disco.lee("mudo",false);
 if(CFG.pitidos===1)CFG.pitidos=30;/* antes era solo sí o no */
 const mio=()=>P?.pl.find(p=>p.id===yo),mb=()=>P?.bo.findIndex(b=>b.id===yo)??-1,di=(a,o={})=>{const m={a,i:yo,...o};if(host)H.llega(m);else net?.di(m)};
 const T=t=>t==="toni"?"TNToni":"Pepe Tardo",bt=(a,t,c="",x="")=>`<button class="bt ${c}" data-a="${a}" ${x}>${t}</button>`,mu=(n,c="",x="")=>`<img class="mu ${c}" src="${ARTE[n]}" alt="" ${x}>`;
@@ -2904,66 +2910,70 @@ const SI=[[1,"Sí"],[0,"No"]],AJ=[
  ["Desactivar",[["pruebas","Pruebas por bomba",[[0,"Una por persona"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]]],["dif","Tiempo de las pruebas",[[1.5,"De sobra"],[1,"Normal"],[.75,"Justito"]]],["ins","Instrucciones",[["trozo","Un trozo cada uno"],["todas","Enteras a todos"]]]]],
  ["Voces y música",[["ritmo","Cuánto hablan",[[0,"Callados"],[1,"Normal"],[2,"Insoportables"]]],["quien","Quién habla",[["dos","Los dos"],["pepe","Solo Pepe"],["toni","Solo Toni"]]],["tacos","Con tacos",SI],["mus","Música buscando",SI],["vib","Vibración (solo Android)",SI]]]];
 const DES={
- bombas:"Cuántos móviles se esconden. Si lo dejas solo: 1 hasta cuatro personas, 2 hasta siete y 3 si sois más.",
- esconde:"Lo que tienen para dejar las bombas en su sitio. Si acaban antes, se empieza antes.",
- busca:"Lo que falta para que explote. Pagar ruidos y fallar pruebas le quita segundos.",
- cambio:"Al darle a otra ronda se reparte de nuevo quién esconde y quién busca.",
- radar:"La bomba pita tan agudo que no se oye, y tu micro mide si está cerca o lejos.",
- cada:"Cuanto más seguido, antes ves si te acercas.",
- alcance:"Desde cuánto de lejos se nota la bomba. Corto es más difícil.",
- ruidos:"Los que buscan gastan segundos para que la bomba suene. Al principio suena flojo y al final fuerte.",
- volr:"Lo fuerte que suenan los que compráis y el que pita para despistar. La explosión no cambia.",
- precio:"Normal cuesta 10 s al empezar y sube hasta 45 s. Barato es la mitad.",
- piii:"Un pitido muy agudo, más fuerte que los demás, que cuesta 60 s en precio normal.",
- pitidos:"Cuando quedan esos segundos, la bomba hace ruido, cada vez más fuerte, para que podáis encontrarla de oído.",
- turbo:"El radar mide cada segundo durante 10 segundos, para todos. Cuesta 20 s.",
- luz:"La pantalla de la bomba parpadea en blanco 10 segundos. Mejor con la luz apagada. Cuesta 25 s.",
- preg:"Una pregunta de sí o no a los que esconden, y no pueden mentir. Cuesta 20 s.",
- escudo:"Te libra de la próxima trampa que te tiren. Cuesta 15 s y solo sale si hay saboteador.",
- reves:"A uno le sale frío cuando está caliente durante 20 segundos. Se entera cuando ya ha acabado.",
- humo:"A uno se le llena la pantalla de humo y tiene que limpiarla con el dedo.",
- tramp:"Uno de los que esconden se queda su móvil para fastidiar. Sale solo si sois cuatro o más.",
- apagon:"Deja a uno sin radar durante 25 segundos.",
- pita:"El móvil de uno que busca pita 15 segundos para despistar. Solo se le avisa a él.",
- tini:"Las que tiene el saboteador nada más empezar.",
- tmax:"Las que puede llegar a tener en toda la partida.",
- tcada:"Cada vez que los que buscan pagan estas compras, el saboteador gana una trampa.",
- pruebas:"Las que hay que pasar para apagar cada bomba. Una por persona son 4 como mucho.",
- dif:"Los segundos que hay para cada prueba.",
- ins:"Con un trozo cada uno tenéis que hablar entre vosotros. Enteras es más fácil.",
- quePr:"Quita las que no os gusten. El patrón cambia cada vez.",
- ritmo:"Cada cuánto sueltan una frase Pepe y Toni.",
- quien:"Las voces salen solo en los móviles de los que buscan, de uno en uno.",
- tacos:"En No, se quitan las frases con palabrotas.",
- mus:"Ambiente de submarino, flojito y en un solo móvil. Se calla cuando pagáis un ruido.",
- vib:"Vibra más seguido cuanto más cerca estás, y también al fallar y al explotar."};
+ bombas:"Una hasta cuatro personas, dos hasta siete y tres si sois más.",
+ esconde:"Si acaban antes, se empieza antes.",
+ busca:"Lo que falta para que explote.",
+ cambio:"Se reparte otra vez quién esconde y quién busca.",
+ radar:"El micro nota si la bomba está cerca o lejos.",
+ cada:"Cuanto más seguido, más fácil.",
+ alcance:"Corto es más difícil.",
+ ruidos:"Gastar segundos para que la bomba suene.",
+ volr:"La explosión no cambia.",
+ precio:"Normal: de 10 a 45 s, según avanza.",
+ piii:"El ruido más fuerte. Cuesta 60 s.",
+ pitidos:"Para encontrarla de oído.",
+ turbo:"El radar mide cada segundo durante 10 s.",
+ luz:"La bomba parpadea en blanco 10 s.",
+ preg:"Un sí o no a los que esconden, sin mentir.",
+ escudo:"Libra de la próxima trampa.",
+ reves:"El radar de uno miente 20 s.",
+ humo:"Tapa la pantalla de uno hasta que la limpia.",
+ tramp:"Uno de los que esconden se queda su móvil. Desde cuatro personas.",
+ apagon:"Deja a uno sin radar 25 s.",
+ pita:"A uno le suena el móvil 15 s para despistar.",
+ tini:"Las que tiene el saboteador al empezar.",
+ tmax:"Las que puede juntar en toda la partida.",
+ tcada:"Compras de los que buscan que le dan otra trampa.",
+ pruebas:"Una por persona son 4 como mucho.",
+ dif:"Los segundos de cada prueba.",
+ ins:"Enteras es más fácil.",
+ quePr:"Quita las que no os gusten.",
+ ritmo:"Cada cuánto hablan Pepe y Toni.",
+ quien:"Solo suenan en los móviles de los que buscan.",
+ tacos:"En No, sin palabrotas.",
+ mus:"Flojita y en un solo móvil.",
+ vib:"Más seguida cuanto más cerca."};
 const DPR={cables:"Cortarlos en orden",codigo:"Meter cuatro cifras",simon:"Repetir las luces con los colores cambiados",sinto:"Clavar la frecuencia",mecha:"Cortar en la marca justa",soplar:"Soplar al micro sin pasarse",pulso:"Llevar el dedo sin tocar las paredes",chispa:"Pasarla de móvil en móvil",todos:"Soltar la pantalla a la vez"};
-const PLAN={rapida:["Rápida","4 minutos para buscar y una sola prueba por bomba"],normal:["Normal","8 minutos para buscar y una prueba por persona"],saco:["A saco","6 minutos, menos radar, ruidos caros, más trampas y no se callan"]};
+const PLAN={rapida:["Rápida","4 minutos y una prueba por bomba"],normal:["Normal","8 minutos y una prueba por persona"],saco:["A saco","6 minutos, menos radar y más trampas"]};
 const ajustes=()=>`<section class="pan aj"><h2>Ajustes</h2><div class="planes">${Object.entries(PLAN).map(([k,[n,d]])=>`<button data-a="plan" data-v="${k}" class="${plan===k?"on":""}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>${AJ.map(([t,l])=>`<details ${abiertos.has(t)?"open":""} data-de="${t}"><summary>${t}</summary>${l.map(([k,n,o])=>`<div class="fila"><span>${n}</span><small>${DES[k]}</small><div class="ops">${o.map(([v,x])=>`<button data-a="aj" data-k="${k}" data-v='${JSON.stringify(v)}' class="${CFG[k]===v?"on":""}">${x}</button>`).join("")}</div></div>`).join("")}${t==="Desactivar"?`<div class="fila alto"><span>Qué pruebas salen</span><small>${DES.quePr}</small><div class="ops lp">${TODAS.map(k=>`<button data-a="prueba" data-v="${k}" class="${CFG.quePr.includes(k)?"on":""}" aria-pressed="${CFG.quePr.includes(k)}"><b>${PRUEBAS[k].n}</b><small>${DPR[k]}</small></button>`).join("")}</div></div>`:""}</details>`).join("")}</section>`;
 const abiertos=new Set;
+/* Los cambios valen para la partida que se crea; con «Guardar cambios» se quedan en el móvil para las siguientes */
+const deFabrica=()=>Object.keys(PLANES).find(k=>JSON.stringify(PLANES[k])===JSON.stringify(CFG))||"",sinGuardar=()=>JSON.stringify(CFG)!==guardado;
+guardado=JSON.stringify(CFG);plan=deFabrica();
+const pieAj=()=>{const s=sinGuardar();return`<div class="pie">${s?`<p class="nota cen">Si no los guardas, los cambios valen solo para esta partida.</p>`:""}<div class="dos">${bt("guardaj",s?"Guardar cambios":"Guardado","gris",s?"":"disabled")}${P?bt("cierraj","Listo","pel"):bt("abre","Crear la sala","pel")}</div></div>`};
 /* ── Pantallas por bloques: solo se vuelve a pintar lo que cambia ── */
 const placaT=(t,s="")=>`<header class="placa"><h2>${t}</h2>${s?`<p>${s}</p>`:""}</header>`;
-function inicio(){if(vista==="aj")return["",ajustes(),`<div class="pie">${P?bt("cierraj","Guardar","pel"):bt("abre","Crear la sala","pel")}${P?"":bt("ini","Volver","gris")}</div>`];
+function inicio(){if(vista==="aj")return["",ajustes(),pieAj()];
  return[`<div class="portada llega">${mu("pepe_hola","p1",'data-a="dice" data-v="pepe"')}${mu("toni_hola","p2",'data-a="dice" data-v="toni"')}</div>`,LOGO,`<p class="lema">Unos esconden los móviles. Otros los buscan antes de que exploten.</p>`,`<div class="pan entra"><label>Tu nombre<input id="nom" maxlength="14" autocomplete="off" enterkeyhint="done" value="${esc(nombre)}" placeholder="Escríbelo aquí"></label>${sec?bt("entra","Entrar en la partida","pel"):bt("crea","Crear partida","pel")}${bt("ayuda","Cómo se juega","gris")}${sec?`<p class="nota">Te pedirá el micro. Es para el radar: no se graba ni se manda nada.</p>`:`<p class="nota">Con un móvil crea la sala y los demás entran leyendo el QR.</p>`}${sec&&!APP&&/Android/.test(navigator.userAgent)?`<p class="nota"><a href="intent://sala/${sec}#Intent;scheme=pumbros;package=com.alvaro.pumbros;S.browser_fallback_url=${encodeURIComponent(location.href)};end">Tengo la app, abrir ahí</a></p>`:""}</div>`,`<p class="cred">Voces hechas con elevenlabs.io</p>`]}
-/* ── Cómo se juega: se pasa tocando la pantalla ── */
-const PASOS=[
- [()=>`<div class="portada">${mu("pepe_hola","p1")}${mu("toni_hola","p2")}</div>`,"Dos bandos","Unos convierten su móvil en bomba y lo esconden. Los demás las buscan antes de que exploten."],
- [()=>artefacto("pepe","demo"),"Esconder","Volumen al máximo y en un sitio donde no se pueda romper. Deja el dedo en la bomba hasta que se arme y no apagues la pantalla."],
- [()=>`${SONAR("demo",440)}`,"Buscar","La bomba pita tan agudo que solo la oyen los móviles. El radar te dice si te acercas o te alejas, pero no hacia dónde. Muévete despacio."],
- [()=>`<div class="arr">${reloj("demo","gordo")}</div><div class="monedas"><b>Que suene</b><b>¡PIIING!</b><b>Turbo</b><b>Fogonazo</b></div>`,"Pagar con tiempo","¿No aparece? Compra ruidos y ayudas. Se pagan con segundos del contador, y cada vez son más caros."],
- [()=>artefacto("toni","demo"),"Desactivar","Al encontrarla, apóyala. A uno le toca la bomba y los demás tienen las pistas en su móvil: decídselas en voz alta. Cada fallo son 20 segundos menos."],
- [()=>`<div class="portada">${mu("toni_risa","p2")}</div>`,"El saboteador","Si sois cuatro o más, uno de los que esconden se queda su móvil y fastidia: apaga radares, echa humo o hace que pite otro."],
- [()=>`<div class="portada">${mu("pepe_ko","p1")}${mu("toni_ko","p2")}</div>`,"Quién gana","Un punto para cada uno de los que buscan por bomba apagada. Si explota, el punto es para los que escondían."]];
-const ayuda=()=>{const[d,t,x]=PASOS[paso];return[`<div class="lam" data-n="${paso}">${d()}</div>`,`<header class="placa"><h2>${t}</h2><p>${x}</p></header>`,`<div class="puntos">${PASOS.map((_,i)=>`<i class="${i===paso?"on":""}"></i>`).join("")}</div>`,`<p class="guia">Toca para ${paso<PASOS.length-1?"seguir":"volver"}</p>`]};
+/* ── Cómo se juega: lo básico a la vista y el resto en desplegables ── */
+const MAS=[
+ ["El radar",["La bomba pita tan agudo que solo la oyen los móviles.","Te dice si te acercas o te alejas, no hacia dónde.","Muévete despacio."]],
+ ["Ruidos y ayudas",["Se pagan con segundos del contador.","<b>Que suene</b> y <b>¡PIIING!</b>: la bomba hace ruido.","<b>Turbo</b>: el radar mide cada segundo.","<b>Fogonazo</b>: la bomba parpadea.","<b>Pregunta</b>: un sí o no a los que esconden.","<b>Escudo</b>: te libra de una trampa."]],
+ ["El saboteador",["Sale si sois cuatro o más. Esconde y se queda su móvil.","<b>Apagón</b>: te deja sin radar.","<b>Que pite</b>: suena tu móvil para despistar.","<b>Al revés</b>: tu radar miente un rato.","<b>Humo</b>: límpialo con el dedo."]],
+ ["Desactivar",["Al encontrarla, deja el dedo en la bomba y apóyala.","Cada prueba le toca a uno. El reloj se para mientras leéis.","Cada fallo quita 20 segundos."]],
+ ["Puntos",["Bomba apagada: un punto para cada uno que busca.","Bomba explotada: un punto para cada uno que esconde."]],
+ ["Dónde esconderla",["Volumen al máximo y pantalla encendida.","Sin agua ni calor, y donde nadie la pise."]]];
+const ayuda=()=>[`<div class="portada">${mu("pepe_hola","p1")}${mu("toni_hola","p2")}</div>`,`<section class="pan como"><h2>Cómo se juega</h2><ol><li><b>Esconded.</b> Unos móviles son las bombas.</li><li><b>Buscad.</b> Los demás van a por ellas con el radar.</li><li><b>Desactivad.</b> Uno toca la bomba y el resto le dice las pistas en voz alta.</li></ol><p>Si el contador llega a cero, explota.</p></section>`,
+ `<section class="pan mas">${MAS.map(([t,l])=>`<details name="mas" ${abiertos.has("m"+t)?"open":""} data-de="m${t}"><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}</section>`];
 const ROL={bomba:["Bomba","Su móvil se esconde"],sabo:["Saboteador","Ayuda a esconder y tira trampas"],busca:["Busca","A buscar con el radar"],mira:["Mira","Entra en la próxima"]};
 function sala(){const y=mio(),l=P.pl,ok=l.some(p=>p.on&&p.rol==="bomba")&&buscan().length;return[
- host?`<div class="pan qr"><div id="qr">${qr()}</div><div><h2>Entrad con el QR</h2><p>Cada uno con su móvil. Si sobra una tablet, que entre también y la escondéis.</p>${bt("comparte","Mandar enlace","gris")}</div></div>`:`<div class="pan esp">${mu("pepe")}<div><h2>Estás dentro, ${esc(y?.n)}</h2><p>Cuando estéis todos, ${esc(l[0]?.n)} empieza la partida.</p></div></div>`,
+ host?`<div class="pan qr"><div id="qr">${qr()}</div><div><h2>Entrad con el QR</h2><p>Cada uno con su móvil.</p>${bt("comparte","Mandar enlace","gris")}</div></div>`:`<div class="pan esp">${mu("pepe")}<div><h2>Estás dentro, ${esc(y?.n)}</h2><p>Cuando estéis todos, ${esc(l[0]?.n)} empieza la partida.</p></div></div>`,
  `<section class="pan"><h2>Tripulación <em>${l.filter(p=>p.on).length}</em></h2><ul class="trip">${l.map(p=>`<li class="${p.on?"":"off"} ${p.id===nuevoId?"nuevo":""}"><b>${esc(p.n)}${p.id===yo?" (tú)":""}</b>${P.r?`<i>${p.pts}</i>`:""}<button class="rol ${p.rol}" ${host?`data-a="rol" data-x="${p.id}"`:"disabled"}>${ROL[p.rol][0]}</button>${host&&p.id!==yo?`<button class="echa" data-a="echa" data-x="${p.id}" aria-label="Echar a ${esc(p.n)}">✕</button>`:""}</li>`).join("")}</ul>${host?`<p class="nota">Toca un papel para cambiarlo.</p>`:`<p class="nota">${ROL[y?.rol||"busca"][1]}.</p>`}</section>`,
  host?`<div class="pie"><div class="dos">${bt("reparte","Repartir otra vez","gris")}${bt("veraj","Ajustes","gris")}</div>${bt("empieza",ok?"Empezar":"Falta gente: mínimo 2","pel",ok?"":"disabled")}</div>`:`<p class="nota cen">${micro===false&&y?.rol==="busca"?"No has dado permiso al micro: no tendrás radar. "+bt("mic","Activar el micro","gris"):"Sube el brillo y quita el modo ahorro de batería."}</p>`]}
 function esconde(){const y=mio(),b=mb(),l=P.bo.map(o=>esc(pj(o.id).n));
- if(b>=0){const o=P.bo[b];return o.listo?[artefacto(o.tipo),`<div class="pan cen"><h2>Bomba colocada</h2><p>No bloquees la pantalla ni la apagues. Déjala quieta.</p></div>`]:[placaT("Este móvil es la bomba","Escóndelo antes de que se acabe el tiempo."),artefacto(o.tipo,"fin","listo"),`<ol class="pan pasos"><li>${APP?"Quita el Bluetooth. El volumen se pone solo a tope.":"Sube el volumen al máximo y quita el Bluetooth."}</li><li>Busca un sitio sin agua, sin calor y donde nadie lo pise ni se siente.</li><li>Ponlo con cuidado y deja el dedo en la bomba hasta que se arme.</li></ol>`]}
- if(y?.rol==="sabo")return[placaT("Eres el saboteador","Tu móvil se queda contigo."),reloj("fin","gordo"),`<div class="pan"><p>Ayuda a esconder: ${lista(l)}. Con cuidado y en un sitio donde no se pueda romper.</p><p>Después, desde aquí, les apagas el radar o haces que les pite el móvil.</p></div>`,esquinas()];
- return[placaT("Ojos cerrados","Están escondiendo las bombas. Nada de mirar."),reloj("fin","gordo"),`<div class="pan"><p>Al acabar la cuenta se enciende el radar. Muévete despacio: mide cada ${P.cfg.cada} segundos.</p><p>Quien toque un móvil que no es suyo, con cuidado.</p></div>`,esquinas()]}
+ if(b>=0){const o=P.bo[b];return o.listo?[artefacto(o.tipo),`<div class="pan cen"><h2>Bomba colocada</h2><p>No apagues la pantalla.</p></div>`]:[placaT("Este móvil es la bomba","Escóndelo antes de que acabe el tiempo."),artefacto(o.tipo,"fin","listo"),`<ol class="pan pasos"><li>${APP?"Quita el Bluetooth. El volumen se pone solo a tope.":"Sube el volumen al máximo y quita el Bluetooth."}</li><li>Escóndelo sin agua ni calor, donde nadie lo pise.</li><li>Deja el dedo en la bomba hasta que se arme.</li></ol>`]}
+ if(y?.rol==="sabo")return[placaT("Eres el saboteador","Tu móvil se queda contigo."),reloj("fin","gordo"),`<div class="pan"><p>Ayuda a esconder a ${lista(l)}. Después, desde aquí, tiras trampas.</p></div>`,esquinas()];
+ return[placaT("Ojos cerrados","Están escondiendo las bombas. Nada de mirar."),reloj("fin","gordo"),`<div class="pan"><p>Al acabar la cuenta, muévete despacio: el radar mide cada ${P.cfg.cada} segundos.</p></div>`,esquinas()]}
 const esquinas=()=>{const m=t=>P.bo.some(b=>b.tipo===t)&&P.bo.every(b=>b.tipo!==t||b.est==="hecha"),q=quedaS()<60&&P.f==="busca";return`<div class="esq" aria-hidden="true"><div class="pj pepe ${m("pepe")?"ko":""}">${mu(m("pepe")?"pepe_ko":q?"pepe_miedo":["pepe","pepe_vacila"][P.t%2])}</div><div class="pj toni ${m("toni")?"ko":""}">${mu(m("toni")?"toni_ko":P.f==="esconde"?"toni_hola":q||P.t%2?"toni_risa":"toni")}</div></div>`};
 const TRA={apagon:"Apagón",pita:"Que pite",reves:"Al revés",humo:"Humo"},AYN={turbo:"Turbo",luz:"Fogonazo",preg:"Pregunta",escudo:"Escudo"},AYU=Object.keys(AYN);
 function cabina(){const c=P.cfg,y=mio(),vi=P.bo.map((o,i)=>[o,i]).filter(([o])=>o.est!=="hecha");if(P.bo[sel]?.est!=="armada")sel=vi[0]?.[1]??0;const pr=precio(),pp=precio("piii"),q=quedaS(),tr=y.rol==="sabo";
@@ -2978,7 +2988,7 @@ const cuenta=p=>`<div class="arr">${reloj("prueba","gordo")}<p class="tit"><smal
 const cab=(p,s)=>`<div class="arr">${s==="lee"?reloj("tope","gordo"):""}<p class="tit"><small>${T(P.bo[P.act].tipo)} · <span>prueba ${P.bo[P.act].hechas+1} de ${P.bo[P.act].tot}</span></small>${nomPr(p.t)}</p></div>`;
 const pistas=l=>`<section class="pan pistas"><h2>${l.length>1?"Tus pistas":"Tu pista"}</h2>${l.map(x=>`<p>${esc(x).replace(/\b(ROJO|AZUL|VERDE|AMARILLO|BLANCO|NEGRO|ROJA|AMARILLA|BLANCA|NEGRA)\b/g,m=>`<b class="co ${/^(BLANC|AMARILL)/.test(m)?"cl":""}" style="--c:${COL[m.replace(/A$/,"O")]||COL[m]}">${m}</b>`)}</p>`).join("")}</section>`;
 function desactiva(){const p=P.pr,b=mb()===P.act,y=mio(),d=PRUEBAS[p.t],op=p.op&&esc(pj(p.op).n);
- if(p.fase==="sitio")return b?[placaT("La has encontrado","El tiempo está parado un momento."),artefacto(P.bo[P.act].tipo,"fin","apoya"),`<div class="pan cen"><p>Déjala en un sitio plano y con cuidado. Se desactiva aquí, en este móvil.</p></div>`,`<p class="guia">Cuando esté apoyada, deja el dedo en la bomba</p>`]:[placaT("¡La han encontrado!",`Id todos con ${T(P.bo[P.act].tipo)}. Se desactiva entre todos.`),artefacto(P.bo[P.act].tipo,"tope"),`<div class="pan"><p>Dejadla en un sitio plano y con cuidado. Las instrucciones van a salir en vuestros móviles.</p></div>`,esquinas()];
+ if(p.fase==="sitio")return b?[placaT("La has encontrado","El tiempo está parado un momento."),artefacto(P.bo[P.act].tipo,"fin","apoya"),`<p class="guia">Apóyala en un sitio plano y deja el dedo en la bomba</p>`]:[placaT("¡La han encontrado!",`Id todos con ${T(P.bo[P.act].tipo)}.`),artefacto(P.bo[P.act].tipo,"tope"),`<div class="pan cen"><p>Las pistas salen en vuestros móviles.</p></div>`,esquinas()];
  if(p.fase==="lee"){const ya=p.ya.includes(yo);if(p.lee.includes(yo))return[cab(p,"lee"),pistas(P.pv[yo]||[]),`<div class="pan cen"><p>${d.todos?"Esta se juega en vuestros móviles.":op?`Manda ${op}: díselo en voz alta.`:"Léelas, que luego vas tú a la bomba."}</p></div>`,`<div class="pie">${ya?`<p class="nota cen">Esperando a ${lista(p.lee.filter(i=>!p.ya.includes(i)).map(i=>esc(pj(i).n)))||"nadie"}</p>`:bt("lee","Toca para comenzar","pel")}</div>`];
   if(b)return[cab(p,"lee"),artefacto(P.bo[P.act].tipo,"fin"),`<div class="pan cen"><h2>${d.todos?"Mirad vuestros móviles":op?`Le toca a ${op}`:"Lee las pistas en tu móvil"}</h2><p>${d.todos?"Esta es entre todos.":"Los demás tienen las pistas. No toques nada hasta que empiece."}</p></div>`];
   return[cab(p,"lee"),`<div class="pan cen"><h2>${p.op===yo?"Te toca a ti":`Le toca a ${op||"los demás"}`}</h2><p>${p.op===yo?`Ponte delante de ${T(P.bo[P.act].tipo)}. Los demás te van diciendo qué hacer.`:""}</p></div>`,artefacto(P.bo[P.act].tipo,"tope"),esquinas()]}
@@ -3069,20 +3079,20 @@ function bucle(una){const t=performance.now(),h=ahora();if(!una&&t-uM>120){uM=t;
   const rv=P.f==="busca"&&y?.rv>h;if(alreves&&!rv&&P.f==="busca"){Son.toca("aviso");aviso("Llevabas 20 segundos con el radar al revés","mal",4500)}alreves=rv;
   if(P.f==="busca"&&P.act<0&&y?.rol==="busca"&&P.cfg.radar){let mx=0;P.bo.forEach((o,i)=>{const ap=y.ap>h,v0=ap||o.est==="hecha"?0:Sonar.nivel(i,P.cfg.cada),v=rv&&v0>0?pinza(1.02-v0,.02,1):v0,sb=Sonar.sube(i)*(rv?-1:1);if(Sonar.nuevo(i)&&onda[i])onda[i].t=t;onda[i]={tipo:o.tipo,v,t:onda[i]?.t??-1e5,db:rv?95-Sonar.db(i):Sonar.db(i),sube:sb,n:corto(i)};mx=Math.max(mx,v);const a=$(`[data-ag="${i}"]`);if(a){a.querySelector(".ag").style.transform=`rotate(${ap?-85+Math.random()*30:-82+pinza(v,0,1)*164}deg)`;const x=ap?["¡Apagón!",0]:TEMP(v),s=a.querySelector("span");s.textContent=x[0]+(v>0?sb>0?" ▲":sb<0?" ▼":"":"");s.className="t"+x[1]}});
    if(mx>0&&t-ultL>2600-mx*1800){ultL=t;vibra(mx>.84?[25,90,25]:25)}if(!una&&t-(ultR.t||0)>3000){ultR={t};if(host)y.nv=TEMP(mx)[1];else net?.di({a:"niv",i:yo,v:TEMP(mx)[1]})}}}
- if(una)return;Humo.tic(t);const c=$("#sonar"),y=mio();if(c&&P?.f==="busca"){const ap=y?.ap>h?(y.ap-h)/1000:0;pintaSonar(c,t,onda.filter((x,i)=>P.bo[i]),ap)}const dm=$("#demo");if(dm){const v=.5+.46*Math.sin(t/2600);pintaSonar(dm,t,[{tipo:"pepe",v,t:t-t%1600,db:Math.round(17+v*60),sube:Math.cos(t/2600)>0?1:-1,n:"Pepe"}],0)}const rd=$('[data-r="demo"]');if(rd)ponReloj(rd,480-(t/90%470));
+ if(una)return;Humo.tic(t);const c=$("#sonar"),y=mio();if(c&&P?.f==="busca"){const ap=y?.ap>h?(y.ap-h)/1000:0;pintaSonar(c,t,onda.filter((x,i)=>P.bo[i]),ap)}const rd=$('[data-r="demo"]');if(rd)ponReloj(rd,480-(t/90%470));
  if(hablo){const k=Son.boca();$$(".pj.ha .mu,.portada .ha").forEach(m=>m.style.transform=`scale(${1+k*.05},${1+k*.13}) rotate(${(Math.sin(t/90)*3*k).toFixed(2)}deg)`)}
  requestAnimationFrame(()=>bucle())}
 /* ── Conexión ── */
 async function abre(){host=true;sec=sec||azar(8);history.replaceState(history.state,"","#"+sec);if(!P)H.nueva({...CFG});H.entra({i:yo,n:nombre,mic:null});vista="juego";net?.fin();net=await red(sec,true,o=>H.llega(o),()=>H.manda(true));ultVo=P.vo?.k??0;ultEv=P.ev?.k??null;H.manda();clearInterval(H.reloj);H.reloj=setInterval(()=>H.tic(),250);micro=null;Sonar.permiso().then(v=>{micro=v;di("mic",{v});guardaMicro();if(P.f==="busca"&&mio()?.rol==="busca")oido()})}
 async function entra(){const tk=entra.n=(entra.n||0)+1;vista="espera";pinta();micro=await Sonar.permiso();if(tk!==entra.n)return Sonar.suelta();guardaMicro();net?.fin();rato.pon("dentro",sec);const hola=()=>net?.di({a:"hola",i:yo,n:nombre,mic:micro});let oi=0;const mia=await red(sec,false,o=>{if(tk!==entra.n)return;oi=Date.now();if(o.P)recibe(o)},()=>hola());if(tk!==entra.n)return mia.fin();net=mia;setTimeout(hola,300);clearInterval(entra.r);entra.r=setInterval(()=>{const y=mio();if(!y||!y.on||Date.now()-oi>8000)hola();else net.di({a:"late",i:yo});$("#net").hidden=Date.now()-oi<9000&&net.on();$("#net").textContent="Sin conexión con la sala. Reconectando…"},2500)}
 /* Salir: quien lleva la partida la cierra para todos; los demás solo se salen ellos */
-function aCasa(borra){entra.n=(entra.n||0)+1;rato.pon("dentro",null);clearInterval(H.reloj);clearInterval(entra.r);net?.fin();net=null;P=null;host=false;vista="ini";rato.pon("host",null);visto=ultEv=ultVo=nuevoId=null;Sonar.suelta();Son.callaVoz();hablo=null;boca();Humo.quita();Fx.nada();$("#puerta").hidden=$("#cuenta").hidden=$("#flash").hidden=$("#net").hidden=$("#salida").hidden=true;if(borra){sec=null;history.replaceState(history.state,"",location.pathname+location.search)}pinta()}
+function aCasa(borra){entra.n=(entra.n||0)+1;rato.pon("dentro",null);clearInterval(H.reloj);clearInterval(entra.r);net?.fin();net=null;P=null;host=false;vista="ini";CFG=JSON.parse(guardado);plan=deFabrica();rato.pon("host",null);visto=ultEv=ultVo=nuevoId=null;Sonar.suelta();Son.callaVoz();hablo=null;boca();Humo.quita();Fx.nada();$("#puerta").hidden=$("#cuenta").hidden=$("#flash").hidden=$("#net").hidden=$("#salida").hidden=true;if(borra){sec=null;history.replaceState(history.state,"",location.pathname+location.search)}pinta()}
 const caja2=(h,k="")=>{const e=$("#salida");e.dataset.k=k;e.innerHTML=`<div class="pan">${h}</div>`;e.hidden=false};
 const sonidos=()=>caja2(`<h2>Sonido de este móvil</h2><div class="fila"><span>Música</span><div class="ops">${["Sin música","Flojita","Normal"].map((x,i)=>`<button data-a="mus" data-v="${i}" class="${Mus.vol===i?"on":""}">${x}</button>`).join("")}</div></div><div class="fila"><span>Efectos y voces</span><small>La bomba escondida suena siempre, aunque lo quites.</small><div class="ops">${["Sí","No"].map((x,i)=>`<button data-a="mudo" data-v="${i}" class="${+Son.mudo===i?"on":""}">${x}</button>`).join("")}</div></div>${bt("quedo","Vale","gris")}`,"son");
 window.atras=()=>{if(yendo)return true;if(!$("#salida").hidden)return AC.quedo(),true;if(vista==="ayuda")return AC.finayuda(),true;if(vista==="aj")return P?AC.cierraj():AC.ini(),true;if(vista==="espera")return aCasa(false),true;if(!P)return false;
  const j=P.f==="esconde"||P.f==="busca"||P.f==="boom"||P.f==="final";caja2(host?`<h2>${j?"¿Qué hacemos con la partida?":"¿Cancelas la partida?"}</h2><p>${j?"Si volvéis a la sala, seguís todos dentro. Si la cancelas, se cierra para todos.":"Se cierra para todos."}</p>${j?bt("alasala","Volver a la sala"):""}${bt("cancela","Cancelar la partida","roj")}${bt("quedo","Seguir","gris")}`:`<h2>¿Te sales?</h2><p>${mb()>=0&&P.f!=="final"?"Tu bomba se va contigo y deja de contar.":"Puedes volver a entrar con el mismo QR."}</p>${bt("melargo","Salirme","roj")}${bt("quedo","Seguir","gris")}`);return true};
 const AC={
- vuelve(){atras()},quedo(){$("#salida").hidden=true},ayuda(){Son.callaVoz();hablo=null;boca();antes=vista;paso=0;vista="ayuda";pinta()},finayuda(){vista=antes==="juego"&&!P?"ini":antes;pinta()},pasa(){if(++paso>=PASOS.length){paso=0;AC.finayuda()}else pinta()},
+ vuelve(){atras()},quedo(){$("#salida").hidden=true},ayuda(){Son.callaVoz();hablo=null;boca();antes=vista;for(const x of[...abiertos])if(x[0]==="m")abiertos.delete(x);vista="ayuda";pinta()},finayuda(){vista=antes==="juego"&&!P?"ini":antes;pinta()},
  sonido(){$("#salida").hidden||$("#salida").dataset.k!=="son"?sonidos():AC.quedo()},mus(e){Mus.vol=+e.dataset.v;disco.pon("mus",Mus.vol);sonidos();pinta()},mudo(e){Son.mudo=e.dataset.v==="1";disco.pon("mudo",Son.mudo);if(Son.mudo)Son.callaVoz();sonidos();pinta()},
  dice(e){if(hablo)return;const t=e.dataset.v,l=FR.ini.filter(n=>de(n)===t&&(CFG.tacos||!TACOS.has(n))&&n!==AC.ult);e.classList.remove("salta");void e.offsetWidth;e.classList.add("salta");Son.toca("salto",t==="pepe");habla(AC.ult=uno(l))},
  alasala(){AC.quedo();AC.sala()},melargo(){di("adios");setTimeout(()=>{di("adios");setTimeout(()=>aCasa(false),150)},150);AC.quedo()},
@@ -3090,13 +3100,13 @@ const AC={
  echa(e){caja2(`<h2>¿Echar a ${esc(pj(e.dataset.x).n)}?</h2><p>No podrá volver a entrar en esta partida.</p>${bt("fuera","Echar","roj",`data-x="${e.dataset.x}"`)}${bt("quedo","Que se quede","gris")}`)},
  fuera(e){AC.quedo();const i=e.dataset.x;(P.fuera||=[]).push(i);P.pl=P.pl.filter(p=>p.id!==i);if(P.auto)H.reparte();H.manda()},
  crea(){if(!pideN())return;vista="aj";pinta()},ini(){vista="ini";pinta()},async entra(){if(!pideN())return;await entra()},async abre(){await abre();pinta()},
- plan(e){plan=e.dataset.v;CFG={...PLANES[plan]};guarda()},aj(e){CFG={...CFG,[e.dataset.k]:JSON.parse(e.dataset.v)};plan="";guarda()},prueba(e){const v=e.dataset.v,l=CFG.quePr;if(l.includes(v)&&l.length<2)return aviso("Deja al menos una prueba");CFG={...CFG,quePr:l.includes(v)?l.filter(x=>x!==v):TODAS.filter(x=>l.includes(x)||x===v)};plan="";guarda()},
+ plan(e){CFG={...PLANES[e.dataset.v]};guarda()},guardaj(){disco.pon("cfg",CFG);guardado=JSON.stringify(CFG);aviso("Guardado para las próximas partidas","ok");pinta()},aj(e){CFG={...CFG,[e.dataset.k]:JSON.parse(e.dataset.v)};guarda()},prueba(e){const v=e.dataset.v,l=CFG.quePr;if(l.includes(v)&&l.length<2)return aviso("Deja al menos una prueba");CFG={...CFG,quePr:l.includes(v)?l.filter(x=>x!==v):TODAS.filter(x=>l.includes(x)||x===v)};guarda()},
  veraj(){vista="aj";pinta()},cierraj(){vista="juego";P.cfg={...CFG};if(P.auto)H.reparte();H.manda()},
  rol(e){const p=pj(e.dataset.x),s=["busca","bomba","sabo"],n=s[(s.indexOf(p.rol)+1)%3];di("rol",{x:p.id,v:n})},reparte(){P.auto=true;H.reparte();H.manda()},empieza(){H.empieza();H.manda()},mic(){Sonar.permiso().then(v=>{micro=v;di("mic",{v});if(v&&P.f==="busca")oido();else pinta()})},
  async comparte(){const u=enlace();if(APP?.comparte)return APP.comparte("Entra en la partida de Pum Bros: "+u);try{if(navigator.share)await navigator.share({title:"Pum Bros",text:"Entra en la partida de Pum Bros",url:u});else{await navigator.clipboard.writeText(u);aviso("Enlace copiado")}}catch{}},
  sel(e){sel=+e.dataset.v;pinta()},compra(e){di("compra",{b:sel,t:e.dataset.t})},trampa(e){di("trampa",{t:e.dataset.t,x:e.dataset.x})},responde(e){di("responde",{v:+e.dataset.v})},lee(){di("lee",{t:P.t})},otra(){H.otra();H.manda()},sala(){H.otra(true);H.manda()}};
-const guarda=()=>{disco.pon("cfg",CFG);disco.pon("plan",plan);pinta()},pideN=()=>{const n=($("#nom")?.value||"").trim();if(!n){$("#nom")?.focus();aviso("Ponte un nombre");return false}nombre=n;disco.pon("nombre",n);return true};
-document.addEventListener("click",v=>{Son.abre();const e=v.target.closest("[data-a]");if(!e){if(v.target.id==="salida"&&!yendo)AC.quedo();else if(vista==="ayuda"&&$("#salida").hidden&&!v.target.closest("a")){Son.toca("tecla");AC.pasa()}return}if(e.disabled)return;if(e.dataset.a!=="dice")Son.toca(e.classList.contains("pel")?"palanca":"tecla");AC[e.dataset.a]?.(e)});
+const guarda=()=>{plan=deFabrica();pinta()},pideN=()=>{const n=($("#nom")?.value||"").trim();if(!n){$("#nom")?.focus();aviso("Ponte un nombre");return false}nombre=n;disco.pon("nombre",n);return true};
+document.addEventListener("click",v=>{Son.abre();const e=v.target.closest("[data-a]");if(!e){if(v.target.id==="salida"&&!yendo)AC.quedo();return}if(e.disabled)return;if(e.dataset.a!=="dice")Son.toca(e.classList.contains("pel")?"palanca":"tecla");AC[e.dataset.a]?.(e)});
 document.addEventListener("toggle",v=>{const d=v.target.dataset?.de;if(d)v.target.open?abiertos.add(d):abiertos.delete(d)},true);
 /* Dejar el dedo en la bomba casi un segundo: así no se dispara sola con un roce dentro de una caja */
 let manT,PUL=false;const enTodos=()=>P?.pr?.t==="todos"&&P.pr.fase==="juega"&&P.f==="busca"&&P.pr.lee.includes(yo);
@@ -3109,7 +3119,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&P&&P.f!==
 /* El botón de atrás del móvil: en la app lo manda Android; en el navegador se deja una entrada de más en el historial y se recoge al volver */
 if(!APP){const arma=()=>{if(history.state!=="pb")history.pushState("pb","",location.href)};document.addEventListener("click",arma,true);addEventListener("popstate",()=>{if(history.state==="pb")return;if(atras())arma();else history.back()})}
 addEventListener("hashchange",()=>{const s=(location.hash.match(/[a-f0-9]{16}/)||[])[0];if(s&&s!==sec)location.reload()});
-const ant=rato.lee("host",null);if(ant&&ant.sec===sec){P=ant.P;H.dichas=new Set;H.prox=0;H.ult=0;H.cont=0;H.rot=mezcla(P.pl.map(p=>p.id));CFG=P.cfg;visto=P.f;vista="juego";host=true;abre()}
+const ant=rato.lee("host",null);if(ant&&ant.sec===sec){P=ant.P;H.dichas=new Set;H.prox=0;H.ult=0;H.cont=0;H.rot=mezcla(P.pl.map(p=>p.id));CFG=P.cfg;plan=deFabrica();visto=P.f;vista="juego";host=true;abre()}
 else if(sec&&nombre&&rato.lee("dentro",null)===sec)entra();/* se ha recargado a mitad: vuelve solo */
 else pinta();
 /* Tras recargar, el navegador no deja abrir el sonido hasta que se toca la pantalla */
