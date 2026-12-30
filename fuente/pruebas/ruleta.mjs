@@ -1,7 +1,7 @@
 /* La ruleta: la primera se vota, quién juega, arrastrar, mover, quitar, el límite por casilla, la votación, las tiradas y ganar de golpe */
 import {b,er,mk,sigue,foto,U,sitio,arrastra,dedo,toca} from './util.mjs';
 const ok=(n,c)=>console.log(c?'bien ':'MAL  ',n),P=p=>p.evaluate(()=>prueba.P()),es=(p,f)=>p.waitForFunction(f=>prueba.P()?.f===f,f),e=(s)=>H.evaluate(s=>prueba.llama(s),s),fs=p=>p.evaluate(()=>JSON.stringify(prueba.llama('junta(fs())')));
-const H=await mk(U,390,780,'localStorage.setItem("em_o",JSON.stringify({v:3,tope:25,chop:false,comb:false,piz:false,dir:false,tapar:0,rul:true}))');await H.click('[data-a="nueva:cole"]');await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const u=H.url(),ps=[H];for(const n of['Marta','Javi','Dani']){const p=await mk(u);await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
+const H=await mk(U,390,780,'localStorage.setItem("em_o",JSON.stringify({v:3,tope:25,apu:60,chop:false,comb:false,piz:false,dir:false,tapar:0,rul:true}))');await H.click('[data-a="nueva:cole"]');await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const u=H.url(),ps=[H];for(const n of['Marta','Javi','Dani']){const p=await mk(u);await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
 await H.waitForFunction(()=>prueba.P().pl.length===4);await H.click('[data-a=empieza]');for(const p of ps)await es(p,'preg');
 const vota=async(...l)=>{for(const[i,p]of ps.entries()){await es(p,'otra');await p.click(`[data-a="otra:${l[i]}"]`)}await es(H,'recuento')};
 await e('P.pl[0].pts=12;finRonda();cambio()');ok('con 12 de 25 todavía no salta',(await P(H)).f==='preg');

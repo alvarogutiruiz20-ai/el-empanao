@@ -1,0 +1,11 @@
+/* La primera ruleta obligatoria: se abre sin votar, y la segunda sí se vota; sin el ajuste, se vota la primera.  node primera-ruleta.mjs */
+import {b,er,mk,U} from './util.mjs';let mal=0;const ok=(t,x)=>{if(!x)mal++;console.log(x?'bien ':'MAL  ',t)};
+const p=await mk(U);await p.click('[data-a="nueva:cole"]');await p.fill('#nombre','A');await p.click('[data-a=crea]');await p.waitForSelector('.qr');await p.click('[data-a="ve:ajustes"]');await p.waitForTimeout(400);
+await p.click('[data-a="ex:rul"]');ok('de serie, la primera se vota',await p.getAttribute('[data-a="ex:rul1"]','aria-checked')==='false');await p.click('[data-a="ex:rul1"]');await p.waitForTimeout(200);await p.click('.volver');
+const e=s=>p.evaluate(s=>prueba.llama(s),s),F=()=>p.evaluate(()=>prueba.P().f);await e(`(()=>{for(let i=0;i<3;i++)P.pl.push({id:'00000000000'+(i+1),n:'J'+i,h:'',on:true,pts:3,ok:false,c:i+1});H.vis=new Proxy({},{get:()=>Date.now()});O.comb=false;empieza();P.pl[0].pts=P.x.tope/2;cambio()})()`);
+ok('el ajuste llega a la partida',await e('P.x.rul1')===true);await e('finRonda();cambio()');ok('se abre sin votar',await F()==='ruleta');await p.waitForSelector('.pano',{timeout:9000});await e('gira();trasGiro();cambio()');ok('la segunda se vota',await F()==='otra');
+await e('P.vot={ok:false};trasVoto();cambio()');ok('si sale que no, sigue la partida',['preg','apuesta'].includes(await F()));await e('P.tir=0;P.nor=0;P.x.rul1=false;P.pl[0].pts=P.x.tope/2;finRonda();cambio()');ok('sin el ajuste, la primera se vota',await F()==='otra');
+/* tiempo para apostar, y que no se espere si todos están listos */
+for(const x of[10,30,60]){await e(`P.x.apu=${x};P.tir=1;ruleta();cambio()`);ok(x+' s para apostar en la ruleta',await e('P.dur')===x);await e("cierra.call;P.dir=true;escena('preg',{q:LCOLE[0]});H.q=LCOLE[0];cierra();cambio()");ok(x+' s en la apuesta rápida',await F()==='directo'&&await e('P.dur')===x)}
+await e("P.dir=false;P.pl.forEach(p=>p.pts=5);P.tir=1;ruleta();for(const p of P.pl.slice(0,3))jugada({id:p.id,t:P.t},{ru:[['r',1]]});mira();cambio()");ok('falta uno por darle a listo: se espera',await F()==='ruleta');await e("jugada({id:P.pl[3].id,t:P.t},{ru:[['n',1]]});mira();cambio()");ok('todos listos: sale la bola sin esperar',await F()==='gira');
+console.log(mal?'MAL '+mal:'todo bien',er);await b.close();

@@ -17,8 +17,7 @@ function reparteVoz(de,tir){const f=P.f,l=[],T=H.vt??={},su=id=>id&&H.su?.[id]&&
  else if(f==="gira"){const r=P.rr;pon("bola",.7,r.reduce((a,b)=>b.n>a.n?b:a,r[0])?.de);if(r[0]?.g>0)pon("gana",8.8,r[0].de);else pon(cada("tiesos",2)?"ab_tiesos":"nadie",8.8,r.at(-1)?.de)}
  else if(f==="preg"){if(P.av)pon("ab_huele",1.5);if(P.dur>25&&P.r>1&&cada("frio",3))pon("ab_frio",P.dur-12)}
  else if(f==="abre"){if(P.rows?.length&&P.rows.every(r=>r.ok===false)&&cada("cruz",2))pon("ab_cruz",P.rows.length*1.15+1.3)}
- else if(f==="sarten"){if(!P.i&&cada("sarten",3))pon("ab_sarten",.7,P.ord[0])}
- else if(f==="vota"){if(cada("burrada",4))pon("ab_burrada",.9)}
+ else if(f==="vota"&&P.sa.length){const k=gira1("c_fuego",4);if(k===0)pon("ab_sarten",.9,P.sa[0]);else if(k===2)pon("ab_burrada",1.2)}
  else if(f==="res"){const s=1.1+.7*((P.caz?1:0)+(P.mal?1:0)+(P.rotos?.length||0)+(P.pz?1:0)),e=P.emp||[];
   if(P.caz)pon("ab_caz",s,P.caz.id);else if(P.mal)pon("ab_zapa",s,P.mal.de[0]);else if(P.rotos?.length)pon("ab_zapa",s,P.rotos[0]);
   else if(e.length===1){if(cada("empanao",2))pon("ab_empanao",s,e[0])}else if(!e.length&&!P.rev&&cada("listos",2))pon("ab_listos",s)}
