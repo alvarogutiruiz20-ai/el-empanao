@@ -1,6 +1,6 @@
 /* Seguir tocando la pantalla o el dibujo, sin botones */
 import {b,er,mk,sigue,U} from './util.mjs';const ok=(n,c)=>console.log(c?'bien ':'MAL  ',n),D=process.env.FOTOS;let k=0;
-const H=await mk(U,360,640,`localStorage.setItem("em_o",JSON.stringify({v:2,tope:10,seg:60,def:25,comb:false,chop:false,piz:false,dir:false}))`);await H.click('[data-a="nueva:cole"]');ok('en crear basta la flecha',!(await H.$('#app .end .txt')));await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');
+const H=await mk(U,360,640,`localStorage.setItem("em_o",JSON.stringify({v:3,tope:10,seg:60,def:25,comb:false,chop:false,piz:false,dir:false}))`);await H.click('[data-a="nueva:cole"]');ok('en crear basta la flecha',!(await H.$('#app .end .txt')));await H.fill('#nombre','Álvaro');await H.click('[data-a=crea]');await H.waitForSelector('.qr');
 const ps=[H];for(const n of['Marta','Javi']){const p=await mk(H.url(),360,640);await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}await H.waitForFunction(()=>prueba.P().pl.length===3);
 const F=()=>H.evaluate(()=>prueba.P().f),es=(f,p=H)=>p.waitForFunction(f=>prueba.P().f===f,f),foto=n=>D&&ps[1].screenshot({path:`${D}/${k++}${n}.png`}),tap=(p,x=180,y=330)=>p.touchscreen.tap(x,y);
 await H.click('[data-a="ve:ajustes"]');await H.click('.volver');await H.click('[data-a=empieza]');for(const p of ps)await es('preg',p);

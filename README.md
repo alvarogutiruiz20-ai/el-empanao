@@ -16,7 +16,8 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - **Montón:** no hay respuesta buena. Cada uno se lleva tantos puntos como gente haya puesto lo mismo. Quien va solo no suma y va a la sartén.
 - Quien va a la sartén defiende lo suyo en voz alta y se vota cuál es la más mierda: pierde un punto.
 - **El casino del horno:** apuestas con fichas de 0,2, 0,5 y 1, hasta 4 puntos, con una zanahoria de crupier. Si aciertas se multiplica lo apostado por la cuota, que calcula la app según lo que ha fallado cada uno en la partida. Si no, lo pierdes. A quien está a cero, la casa le fía 1.
-- **La ruleta del horno** (se activa en Ajustes): cuando alguien llega a la mitad de la meta juegan todos. Rojo, negro, par o impar pagan ×2, las docenas ×3 y un número ×36, con un premio máximo. Después se vota si hay otra: por defecto hace falta el 80 % y son 3 tiradas como mucho.
+- **La ruleta del horno** (se activa en Ajustes): cuando alguien llega a la mitad de la meta se vota si abre el casino, y si sale que sí juegan todos. Es una ruleta europea con el tapete entero: se arrastra la ficha (o se toca) y se deja en un número (×36), entre dos (×18), en una fila de tres (×12), en una esquina de cuatro (×9), en dos filas (×6), en una docena o columna (×3) o en color, par, impar o mitad (×2). Mientras se lleva la ficha se ve lo que cubre, lo que multiplica, lo que se gana y lo que cabe. **Límite por casilla** (ajuste): puesto, ninguna jugada puede dar más de la mitad de la meta; quitado, un número puede ganar la partida. Después de cada tirada se vota si hay otra: por defecto hace falta el 80 % y son 3 como mucho.
+- **La meta** se recomienda sola: 25 en Cole; en Montón, 25 hasta 4 personas, 40 de 5 a 7 y 60 desde 8. Se puede elegir otra.
 - **El chopped:** la app avisa de que en las próximas rondas hay uno. Le sale otra pregunta y disimula. Si le pillan pierde puntos, y si no, se los quita a quien quiera.
 - **Combinadas:** una lista de la compra secreta con 2 a 4 cosas que crees que van a pasar. Si salen todas, les quitas esos puntos a quien quieras. Si no, los pierdes tú.
 - Casi todo se cambia o se apaga en Ajustes.
@@ -26,10 +27,11 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 - `firma/`: la firma de la app y su contraseña. No se publica nunca, y sin ella no se puede actualizar la app instalada.
 - `fuente/`: el código. Se cambia ahí y se monta con `python3 fuente/build.py`.
   - `cole.js` y `monton.js`: las preguntas, una por línea. `textos.js`: lo que dicen la abuela, la zanahoria y el tutor.
+  - `ruleta.js`: el viaje de la bola, la cámara y el arrastre de las fichas. Las reglas de la ruleta están en `mesa.js`. La rueda se dibuja con `hornear/ruleta.py`.
   - `mesa.js`: las reglas. `pantallas.js`: las pantallas. `estilo.css`: el aspecto. `sonido.js`: los sonidos. `musica.js`: las piezas de música, escritas nota a nota, y cuándo suena cada una (`sintonia` en `juego.js`). `escena.js`: el fondo y las migas.
   - `android/apk.sh`: monta la app de Android (hay que subir `VERSION` cada vez).
   - `tutorial.js`: los pasos de «Cómo se juega» (textos y dibujos de ejemplo).
-  - `pruebas/`: partidas simuladas con varios móviles. `equilibrio.mjs` juega cientos de golpe para ver cuánto duran y si las apuestas están equilibradas.
+  - `pruebas/`: partidas simuladas con varios móviles. `equilibrio.mjs` juega cientos de golpe para ver cuánto duran y si las apuestas están equilibradas. `ruleta.mjs`, `cae.mjs` y `gira.mjs` prueban la ruleta.
 
 ## Cómo añadir preguntas
 - Cole: `nivel|asignatura|pregunta|respuesta;otra forma de decirla|tipo|pregunta para el chopped`. Nivel: P (primaria), E (ESO) o B (bachiller).

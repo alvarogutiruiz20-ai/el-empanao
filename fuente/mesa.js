@@ -3,8 +3,8 @@
  pv: lo que solo enseña el móvil de cada uno (la pregunta del chopped, la chuleta). */
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
-const REGLAS=2,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:25,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,rul:false,rulp:80,ruln:3,rulc:2,wifi:false};
+const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
+const SERIE={tope:0,seg:30,def:15,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,C:true,K:true,B:true,A:true,rul:false,rulp:80,ruln:3,lim:true,wifi:false};
 let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
 /* Los de los ejemplos de «Cómo se juega» */
 const EJ={ejl:{n:"Lola",c:2,pts:0},ejc:{n:"Curro",c:4,pts:0},ejr:{n:"Rocío",c:6,pts:0},ejm:{n:"Manu",c:1,pts:0}};
@@ -14,12 +14,14 @@ let eK=0,eT=0;
 function emite(){if(!host||!P)return;const e=Date.now()-eK;if(e<160){eT||=setTimeout(()=>{eT=0;emite()},165-e);return}
  P.left=H.fin?Math.max(0,H.fin-Date.now()):0;eK=P.k=Math.max(Date.now(),(P.k||0)+1);guardaMesa();net?.di(P)}
 let gT=0;function guardaMesa(){gT||=setTimeout(()=>{gT=0;if(host&&P)disco.pon("mesa",P.f==="notas"||P.adios?null:{sec,P,H:{...H,fotos:{},vis:{}},k:Date.now()})},500)}
-function cambio(){if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
+function cambio(){if(host&&P.f==="sala")ajustes();if(host)P.left=H.fin?Math.max(0,H.fin-Date.now()):0;ponReloj();emite();pinta()}
 /* Cambia de escena. seg: segundos de reloj (0, sin reloj) */
 const escena=(f,o={},seg=0)=>{P.f=f;P.t++;P.pl.forEach(p=>p.ok=false);H.fin=seg?Date.now()+seg*1000:0;P.dur=seg;H.t0=Date.now();Object.assign(P,o)};
 const mesaNueva=modo=>{P={v:REGLAS,modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
-const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]))};
-function limpiaPartida(){Object.assign(P,{r:0,tir:0,ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
+/* La meta recomendada, si no se ha elegido a mano (tope 0). En Cole lo que se gana no depende de cuántos seáis; en Montón, cuantos más, más puntos por ronda */
+const metaDe=(n,m=P?.modo)=>m==="cole"||n<5?25:n<8?40:60;
+const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]));P.x.tope||=metaDe(P.pl.length)};
+function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
 
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
@@ -47,7 +49,7 @@ function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=num
  const n=norma(s).split(" "),w=plural(norma(s)).split(" ");return q.r.some(r=>{if(mismo(r,s,q.as!=="Inglés"))return true;const t=norma(r);return t.length>3&&n.length<=6&&!n.includes("no")&&plural(t).split(" ").every(x=>w.includes(x))})}
 
 /* ── La partida ── */
-function empieza(){ajustes();P.pl=P.pl.filter(p=>p.on);limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
+function empieza(){P.pl=P.pl.filter(p=>p.on);ajustes();limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
 function ronda(){ajustes();P.r++;const x=P.x,n=vivos().length;P.av=false;
  if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
  H.resp={};H.rn={};H.va={};H.d={};H.ap={};H.no=[];H.ob=[];Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
@@ -117,23 +119,37 @@ function empanaos(l){const g=P.gan??={},c=H.cho;P.emp=l;for(const i of l){const 
 function resultado(){H.v={};boletos();tapa();escena("res")}
 const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),minimo=()=>Math.min(...P.pl.map(p=>p.pts)),tapa=()=>{P.tapa=P.x.tapar===2||P.x.tapar===1&&(P.tapa||maximo()>=Math.ceil(P.x.tope*2/3))};
 function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts=r1(pj(c.id).pts+c.pts);return escena("cuela",{da:{de:c.id,n:2},re:c},30)}}}finRonda()}
-const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&maximo()>=P.x.tope/2?ruleta():ronda();
+const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&!P.nor&&maximo()>=P.x.tope/2?escena("otra",{},25):ronda();
 
 /* ── La ruleta del horno ── Se abre una vez por partida, cuando alguien llega a la mitad de la meta. Juegan todos.
- Es una ruleta europea de verdad (37 casillas) y paga como las de verdad. Jugadas: r rojo, n negro, p par, i impar, d1 d2 d3 docenas, o el número */
+ Es una ruleta europea de verdad (37 casillas), con el tapete entero, y paga como las de verdad.
+ Un sitio del tapete es la lista de números que cubre: "17", "17-20" (entre dos), "16-17-18" (fila), "17-18-20-21" (esquina), "16-17-…-21" (dos filas),
+ y fuera: r rojo, n negro, p par, i impar, f 1 a 18, g 19 a 36, d1 d2 d3 docenas y c1 c2 c3 columnas. Paga 36 entre los números que cubre.
+ SITIO[id]=[números, x, y] con x,y en casillas: las columnas van de 0 a 3 y las filas de 0 (el cero) a 13 (el ×3 de cada columna) */
 const RUEDA=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],ROJOS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-const esNum=a=>/^([0-9]|[12]\d|3[0-6])$/.test(a),pagaR=a=>esNum(a)?36:{r:2,n:2,p:2,i:2,d1:3,d2:3,d3:3}[a]||0;
-const sale=(a,n)=>esNum(a)?+a===n:n>0&&(a==="r"?ROJOS.includes(n):a==="n"?!ROJOS.includes(n):a==="p"?n%2===0:a==="i"?n%2===1:Math.ceil(n/12)===+a[1]);
-/* Lo que se gana si sale, con el tope de los ajustes para que un número no acabe la partida de golpe */
-const premioMax=()=>P.x.rulc?r1(P.x.tope/P.x.rulc):0,premio=(a,n)=>{const g=r1(n*(pagaR(a)-1)),m=premioMax();return m?Math.min(g,m):g};
-function ruleta(){H.ru={};H.ot={};escena("ruleta",{tir:P.tir+1,gan:null},40)}
-/* A quien se queda pensando le pone la zanahoria 1 al rojo. Quien está a cero, mira */
-function gira(){const num=dado(37),g=P.gan={},rr=[];for(const p of P.pl){let x=H.ru[p.id],c=0;if(!x){if(!p.on||p.pts<=0)continue;x=["r",Math.min(1,p.pts)];c=1}const ok=sale(x[0],num);rr.push({de:p.id,a:x[0],n:x[1],ok,c,g:suma(g,p.id,ok?premio(...x):-x[1])})}
- rr.sort((a,b)=>b.g-a.g);tapa();escena("gira",{num,rr})}
-const trasGiro=()=>P.tir<P.x.ruln&&P.pl.some(p=>p.on&&p.pts>0)?escena("otra",{},25):finRonda();
+const SITIO=(()=>{const s={},T=[...Array(36).keys()].map(i=>i+1),pon=(l,x,y,k=l.join("-"))=>s[k]=[l,x,y];pon([0],1.5,.5);
+ for(const n of T){const c=(n-1)%3,f=(n-1)/3|0;pon([n],c+.5,f+1.5);if(c<2)pon([n,n+1],c+1,f+1.5);if(f<11)pon([n,n+3],c+.5,f+2);if(c<2&&f<11)pon([n,n+1,n+3,n+4],c+1,f+2);if(!c){pon([n,n+1,n+2],0,f+1.5);if(f<11)pon([0,1,2,3,4,5].map(k=>n+k),0,f+2)}}
+ for(const n of[1,2,3])pon([0,n],n-.5,1);pon([0,1,2],1,1);pon([0,2,3],2,1);pon([0,1,2,3],0,1);
+ [["f",n=>n<19],["p",n=>n%2===0],["r",n=>ROJOS.includes(n)],["n",n=>!ROJOS.includes(n)],["i",n=>n%2],["g",n=>n>18]].forEach(([k,f],i)=>pon(T.filter(f),-.93,2+i*2,k));
+ for(const k of[0,1,2]){pon(T.filter(n=>n>k*12&&n<=k*12+12),-.31,3+k*4,"d"+(k+1));pon(T.filter(n=>n%3===(k+1)%3),k+.5,13.5,"c"+(k+1))}return s})();
+const hayS=a=>typeof a==="string"&&Object.hasOwn(SITIO,a),pagaR=a=>36/SITIO[a][0].length,gR=(a,n)=>r1(n*(pagaR(a)-1)),sumaR=l=>r1(l.reduce((s,x)=>s+x[1],0));
+/* El límite de la mesa: paga lo de verdad, pero ningún número puede dar más que esto. Así un pelotazo te mete en la partida y no la acaba de golpe */
+const limite=(x=P.x)=>x.lim?r1(x.tope/2):0;
+const siSale=(l,k)=>r1(l.reduce((s,[a,n])=>s+(SITIO[a][0].includes(k)?gR(a,n):0),0));
+/* Cuánto cabe todavía en un sitio, con lo que ya hay puesto (l) y lo que tiene */
+function hueco(l,a,p){const m=limite();let n=r1(techo(p)-sumaR(l));if(m)for(const k of SITIO[a][0])n=Math.min(n,(m-siSale(l,k))/(pagaR(a)-1));return Math.max(0,Math.floor(n*10+1e-6)/10)}
+function legalR(l,p){if(!Array.isArray(l)||!l.length||l.length>40)return false;const s=[];for(const x of l){if(!Array.isArray(x)||!hayS(x[0])||typeof x[1]!=="number"||x[1]<.1||r1(x[1])!==x[1]||x[1]>hueco(s,x[0],p)+1e-9)return false;s.push([x[0],x[1]])}return s}
+function ruleta(){H.ru={};H.rb={};H.ot={};escena("ruleta",{tir:P.tir+1,gan:null,fic:{}},75)}
+/* No va más. Vale lo que cada uno tenga puesto en el tapete aunque no haya dado a listo; a quien no ha puesto nada, la zanahoria le pone 1 al rojo. Quien está a cero, mira */
+function gira(){const num=dado(37),g=P.gan={},rr=[];for(const p of P.pl){let x=H.ru[p.id]||legalR(H.rb[p.id],p),c=0;if(!x){if(!p.on||p.pts<=0)continue;x=[["r",Math.min(1,p.pts)]];c=1}
+  const n=sumaR(x),b=x.filter(y=>SITIO[y[0]][0].includes(num)),k=r1(b.reduce((s,y)=>s+y[1]+gR(...y),0)-n);rr.push({de:p.id,l:x,n,b,c,g:suma(g,p.id,k)})}
+ rr.sort((a,b)=>b.g-a.g);P.banca=rr.filter(x=>x.g>0&&pj(x.de).pts>=P.x.tope).map(x=>x.de);tapa();escena("gira",{num,rr,fic:{}})}
+/* Si alguien llega a la meta en la ruleta, ha ganado: no hay más tiradas */
+const trasGiro=()=>maximo()>=P.x.tope?finRonda():P.tir<P.x.ruln&&P.pl.some(p=>p.on&&p.pts>0)?escena("otra",{},25):finRonda();
 /* Quien no contesta cuenta como que no */
-function recuento(){const l=vivos(),s=l.filter(p=>H.ot[p.id]).length,q=l.length?s/l.length*100:0;escena("recuento",{vot:{s,n:l.length,q:Math.round(q),ok:q>=P.x.rulp-1e-6}},6)}
-const trasVoto=()=>P.vot.ok?ruleta():finRonda();
+function recuento(){H.ot??={};const l=vivos(),s=l.filter(p=>H.ot[p.id]).length,q=l.length?s/l.length*100:0;escena("recuento",{vot:{s,n:l.length,q:Math.round(q),ok:q>=P.x.rulp-1e-6}},6)}
+/* La primera también se vota. Si sale que no, no se vuelve a preguntar en toda la partida */
+const trasVoto=()=>{if(P.vot.ok)return ruleta();if(!P.tir)P.nor=1;finRonda()};
 /* Quien gana unos puntos se los quita a los demás. r: {id:n} o null (al azar, si no contesta) */
 function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let i=0;i<n;i++){const x=uno(l);r[x]=(r[x]||0)+1}}const g={};suma(g,de,n);for(const i in r)suma(g,i,-r[i]);tapa();const cb=P.f==="cobro";escena("regalo",{gan:g,cb,qu:r})}
 
@@ -164,13 +180,13 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
   return c}
  if(f==="directo"&&!p.ok&&a.d!=null){if(Array.isArray(a.d)&&a.d[0]!==m.id&&hay(a.d[0])&&cabe(p,a.d[1]))H.d[m.id]=[a.d[0],a.d[1]];p.ok=true;return 1}
  if(f==="apuesta"&&!p.ok&&a.ap!=null&&m.id!==P.pz){if(!Array.isArray(a.ap)||a.ap[0]!==0&&a.ap[0]!==1||!cabe(p,a.ap[1]))return;H.ap[m.id]=[a.ap[0],a.ap[1]];p.ok=true;return 1}
- if(f==="ruleta"&&!p.ok&&Array.isArray(a.ru)){if(p.pts<=0||!pagaR(a.ru[0])||!cabe(p,a.ru[1]))return;H.ru[m.id]=[a.ru[0],a.ru[1]];p.ok=true;return 1}
+ if(f==="ruleta"&&!p.ok&&p.pts>0){if(Array.isArray(a.rb))H.rb[m.id]=a.rb;const l=a.ru&&legalR(a.ru,p);if(l){H.ru[m.id]=P.fic[m.id]=l;p.ok=true;return 1}return}
  if(f==="otra"&&!p.ok&&a.ot!=null){H.ot[m.id]=a.ot?1:0;p.ok=true;return 1}
  if(f==="abre"&&!P.rev&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&!p.ok&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";(H.v??={})[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
  if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}
- if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:f==="gira"?6500:f==="recuento"?2200:900)){
+ if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:f==="gira"?9000:f==="recuento"?2200:900)){
   if(f==="abre")return trasAbrir(),1;if(f==="sarten")return siguienteSarten(),1;if(f==="res")return sigue(),1;if(f==="gira")return trasGiro(),1;if(f==="recuento")return trasVoto(),1;if(f==="regalo")return P.cb?cobros():finRonda(),1;if(f==="acaba")return cobros(),1;if(f==="cobro"&&!P.gana)return cobros(),1;if(f==="final")return escena("notas"),1}}
 
 /* ── Llega lo que quiere hacer un móvil (el propio incluido) ── */

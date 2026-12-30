@@ -1,0 +1,6 @@
+/* La tirada, foto a foto.  node gira.mjs ancho alto numero */
+import {b,er,mk,foto,U} from './util.mjs';const[,,w='390',h='780',num='20',cada='450']=process.argv;
+const p=await mk(U,+w,+h,`localStorage.setItem("em_o",JSON.stringify({v:3,tope:40,rul:true,comb:false}))`);await p.click('[data-a="nueva:cole"]');await p.fill('#nombre','Álvaro');await p.click('[data-a=crea]');await p.waitForSelector('.qr');
+await p.evaluate(()=>prueba.llama(`(()=>{const N=['Marta','Javi','Mari Carmen','Dani'];for(let i=0;i<4;i++){const id=('00000000000'+(i+1).toString(16)).slice(-12);P.pl.push({id,n:N[i],h:'',on:true,pts:3+i*1.3,ok:false,c:i+1})}H.vis=new Proxy({},{get:()=>Date.now()});empieza();P.pl.forEach(p=>p.pts=9);ruleta();for(const x of P.pl)jugada({id:x.id,t:P.t},{ru:[['r',.5],['17',.1],['20-23',.2],['19-20-21',.2]]});H.fin=0;cambio()})()`));
+await p.waitForTimeout(3000);await p.evaluate(n=>prueba.llama(`(()=>{const r=Math.random;Math.random=()=>${n}.5/37;if(P.f==='ruleta')gira();Math.random=r;cambio()})()`),+num);await p.waitForTimeout(100);
+for(let t=300;t<9900;t+=+cada){await p.evaluate(t=>{for(const a of document.getAnimations())if(a.effect.target.closest('.cam')){a.pause();a.currentTime=t}},t);await foto(p,`t${String(t).padStart(5,'0')}`)}console.log(er.filter(x=>!/9101|9102/.test(x)));await b.close();

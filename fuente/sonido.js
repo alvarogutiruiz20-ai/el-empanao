@@ -58,9 +58,11 @@ const Son=(()=>{const R=Math.random;let ac,sal,eco,ru,F={},mudo=false,frito=null
  rastrillo(){ruido(1500,.8,.24,.05,.3,{f2:2600});for(let i=0;i<6;i++)tono(2300+R()*700,2100+R()*600,.07,.001,.03,{t:.06+i*.05,tipo:"triangle"})},
  casino(){[1046.5,1318.5,1568,2093].forEach((f,i)=>metal(f,i*.07,.1,.5));for(let i=0;i<4;i++)tono(2500+R()*600,2400+R()*500,.1,.001,.03,{t:.36+i*.05,tipo:"triangle"})},
  premio(){[784,988,1174.7,1568].forEach((f,i)=>metal(f,i*.09,.17,.7));for(let i=0;i<14;i++)metal(2200+R()*1500,.35+i*.055,.07,.25)},
- /* La bola (un garbanzo) rueda por el aro y cada vez da los golpes más despacio, hasta que cae */
- ruleta(s=5.6){ruido(900,1.2,.1,.2,s*.72,{f2:380,eco:0});let t=0,k=.045;while(t<s-.5){tono(1500+R()*500,1300,.05+t/s*.07,.001,.022,{t,tipo:"triangle",eco:0});t+=k;k*=1.045}[0,.13,.23,.31,.36].forEach((x,i)=>{tono(1900-i*120,1500-i*90,.2-i*.03,.001,.04,{t:s-.42+x,tipo:"triangle"});ruido(3200,2,.25-i*.04,.001,.025,{t:s-.42+x})})},
- zanahoria(n=5){habla(n,150,.8)},
+ /* La bola rueda por el aro cada vez más despacio, choca con un tope, pega sus botes y se queda en su casilla. J viene de tiro(): suena justo cuando se ve */
+ ruleta(J){const{td,t1,tq,golpes}=J,G=(t,v)=>{tono(2300+R()*300,1700,v,.001,.05,{t,tipo:"triangle"});tono(3900+R()*500,3100,v*.4,.001,.03,{t,tipo:"triangle"});ruido(3400,2,v*1.1,.001,.022,{t})};
+  ruido(1150,1.1,.13,.25,td-.2,{f2:520,eco:0});ruido(300,.9,.12,.3,td+.4,{f2:170,eco:0});let t=.05;while(t<td){const u=t/td;tono(1250+R()*260-u*350,1050-u*250,.035+.03*u,.001,.02,{t,tipo:"triangle",eco:0});t+=.035+.075*u*u}
+  ruido(520,1.2,.08,.02,t1-td,{t:td,f2:900,eco:0});golpes.forEach((g,i)=>G(g,[.17,.26,.2,.15,.1][i]));G(tq,.12);G(tq+.09,.06);for(let k=0;k<5;k++)tono(1900,1700,.02,.001,.015,{t:tq+.3+k*.2+k*k*.02,tipo:"triangle",eco:0})},
+ zanahoria(n=4){habla(n,330,.6)},
  portón(x){if(x){ruido(420,.8,.4,.02,.2);golpe(.16,84,1);return}metal(720,0,.07,.3);ruido(260,.9,.5,.08,.4,{f2:620});golpe(.34,66,.9);ruido(3800,.5,.14,.2,.9,{t:.3,f2:1500})},
  moneda(){metal(2300,0,.13,.4);metal(3050,.08,.13,.5)},
  susurro(){for(let i=0;i<5;i++)ruido(3600+R()*1800,1.6,.09,.02,.07,{t:i*.11,eco:0})},

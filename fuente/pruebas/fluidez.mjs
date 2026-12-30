@@ -1,0 +1,5 @@
+import {b,mk,U} from './util.mjs';
+const p=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({v:2,tope:25,rul:true,comb:false}))`);await p.click('[data-a="nueva:cole"]');await p.fill('#nombre','Álvaro');await p.click('[data-a=crea]');await p.waitForSelector('.qr');const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:6});
+await p.evaluate(()=>prueba.llama(`(()=>{for(let i=0;i<7;i++){const id=('00000000000'+(i+1).toString(16)).slice(-12);P.pl.push({id,n:'J'+i,h:'',on:true,pts:3+i*1.3,ok:false,c:i+1})}H.vis=new Proxy({},{get:()=>Date.now()});P.x.comb=false;empieza();P.pl[0].pts=13;ruleta();cambio()})()`));
+const fps=()=>p.evaluate(async()=>{let n=0,pe=0,u=performance.now(),t=u;while(u-t<4000){await new Promise(requestAnimationFrame);const x=performance.now();pe=Math.max(pe,x-u);u=x;n++}return[Math.round(n/4),Math.round(pe)]});
+await p.waitForTimeout(3500);console.log('ruleta',await fps());await p.evaluate(()=>prueba.llama('gira();cambio()'));await p.waitForTimeout(300);console.log('gira',await fps());await b.close();
