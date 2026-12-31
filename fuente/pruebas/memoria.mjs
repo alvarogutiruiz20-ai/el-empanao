@@ -1,0 +1,7 @@
+/* Megas de capas que tiene que pintar la gráfica del móvil al pasar de la portada a otros sitios.  node memoria.mjs [dirección] */
+import {b,er,U} from './util.mjs';const c=await b.newContext({viewport:{width:393,height:820},deviceScaleFactor:2.75,hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));const s=await c.newCDPSession(p);await s.send('DOM.enable');let M={};
+s.on('LayerTree.layerTreeDidChange',({layers})=>{for(const l of layers||[])if(l.drawsContent){const mb=l.width*l.height*2.75*2.75*4/1e6;if(mb>3&&!(M[l.layerId]?.mb>mb))M[l.layerId]={w:l.width,h:l.height,mb:Math.round(mb),n:l.backendNodeId}}});
+const fin=async n=>{const r=Object.values(M).sort((a,b)=>b.mb-a.mb);console.log(n.padEnd(26),r.reduce((a,x)=>a+x.mb,0),'MB, la mayor',r[0]?`${r[0].w|0}x${r[0].h|0} (${r[0].mb})`:'-');M={}};
+await p.goto(process.argv[2]||U);await p.waitForTimeout(3500);await s.send('LayerTree.enable');await p.waitForTimeout(800);await fin('portada');const toca=q=>p.evaluate(q=>document.querySelector(q).click(),q);
+await toca('[data-a="ve:reglas"]');await p.waitForTimeout(900);await fin('→ cómo se juega');for(let i=2;i<6;i++){await toca('[data-a="paso:1"]');await p.waitForTimeout(1500);await fin('paso '+i)}
+await toca('.volver');await p.waitForTimeout(900);await fin('volver');await toca('[data-a="nueva:cole"]');await p.waitForTimeout(900);await fin('→ Cole');console.log(er);await b.close();

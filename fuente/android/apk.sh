@@ -6,7 +6,7 @@ set -e
 A=$(cd "$(dirname "$0")" && pwd); W="$A/../.."; T=$(mktemp -d)
 SDK=${SDK:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 mkdir "$T/assets" "$T/clases"
-cp "$W/index.html" "$W/icono.png" "$W/manifest.json" "$T/assets/"
+cp "$W/index.html" "$W/icono.png" "$W/manifest.json" "$A/../arte/portada.webp" "$T/assets/"
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK" -d "$T/clases" "$A"/src/com/alvaro/empanao/*.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/clases"
 aapt package -f -M "$A/AndroidManifest.xml" -S "$A/res" -A "$T/assets" -I "$SDK" -F "$T/a.apk" \

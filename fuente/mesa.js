@@ -4,7 +4,7 @@
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
 const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,sube:true,piz:true,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
+const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,sube:true,piz:true,pizp:20,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
 /* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
 const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
 let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
@@ -63,7 +63,7 @@ function ronda(){const deCasa=["gira","recuento"].includes(P.f)&&P.tir;ajustes()
  if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
  H.resp={};H.rn={};H.w={};H.chs=[];H.va={};H.d={};H.ap={};H.no=[];H.ob=[];Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
  const q=H.q=saca();
- if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);const f=falla(P.pz,q);return escena("apuesta",{q:{n:q.n,as:q.as},cu:{1:cuota(1-f),0:cuota(f)},est:lleva(P.pz)},paraApostar()+4)}
+ if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()*100<(x.pizp||20)){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);const f=falla(P.pz,q);return escena("apuesta",{q:{n:q.n,as:q.as},cu:{1:cuota(1-f),0:cuota(f)},est:lleva(P.pz)},paraApostar()+4)}
   if(!cole()&&x.rev&&q.ti!=="num"&&Math.random()<.26){H.lp=P.r;P.rev=true}}
  if(!P.rev&&x.dir&&P.r>1&&Math.random()*100<x.dirp)P.dir=true;
  if(P.ven&&P.r>=H.cr&&!H.cho){const l=vivos().filter(p=>p.id!==H.uch),c=uno(l.length?l:vivos()),cq=paraChopped(q);H.uch=c.id;H.cho={id:c.id,r:P.r,q:q.t,cq:cq.t,pts:0};P.pv[c.id]={ch:1,q:cq.t}}

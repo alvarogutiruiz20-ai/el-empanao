@@ -1,36 +1,51 @@
-"""Hornea el fondo de la portada: la cocina entera con la nevera cerrada y el horno abierto con el casino dentro. Sale de cuarto, pu_nev, pu_hor, horno y la ruleta.  python portada.py
-Medidas en píxeles de cuarto.webp; se añaden AR por arriba, AB por abajo y LA a cada lado para que tape cualquier pantalla."""
+"""Hornea el fondo de la portada: la cocina de cocina-portada.webp (Canva MAHfSx8LT34: nevera, encimera con el horno debajo y la abuela fregando de espaldas), con las notas de la nevera y más pared, suelo y lados para que tape cualquier pantalla.  python portada.py
+Medidas en píxeles de cocina-portada.webp. En estilo.css, 1 px de aquí son 0,0297 em de .masc; el centro es x=750 y .masc empieza en y=455."""
 import os, numpy as np, cv2
 from PIL import Image
-S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','arte'); AR,AB,LA,F=1500,900,620,.6
+A=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(A,'..','arte'); AR,AB,LA,F=1500,700,620,.66
 OS=[29,15,6]  # en lo que se funde por abajo y por los lados (el mismo #1d0f06 de .esc)
-def lee(n): a=np.array(Image.open(f'{S}/{n}.webp').convert('RGBA')).astype(np.float32); return a[...,:3],a[...,3:]/255
-C,ca=lee('cuarto'); H,W=C.shape[:2]
-# dentro del horno: el casino, con la ruleta encima de la mesa
-h,_=lee('horno'); x0,x1,y0,y1=1250,1756,832,1800; e=(y1-y0)/h.shape[0]*1.02; h=cv2.resize(h,None,fx=e,fy=e,interpolation=cv2.INTER_AREA); q=(h.shape[1]-(x1-x0))//2; D=np.zeros_like(C)
-def pon(I,o,a,x,y): z=I[y:y+o.shape[0],x:x+o.shape[1]]; z[:]=z*(1-a)+o*a
-D[y0:y1,x0:x1]=h[:y1-y0,q:q+x1-x0]
-r=np.zeros((900,900,3),np.float32); ra=np.zeros((900,900,1),np.float32)
-for n in('ru_plato','ru_cuenco'):
-    o,a=lee(n); r=r*(1-a)+o*a; ra=ra+a*(1-ra)
-w,al=300,112; r=cv2.resize(r*ra,(w,al),interpolation=cv2.INTER_AREA); ra=cv2.resize(ra,(w,al),interpolation=cv2.INTER_AREA)[...,None]; r=r/np.maximum(ra,1e-3)
-X,Y=(x0+x1)//2-w//2,1512; so=np.zeros((H,W),np.float32); cv2.ellipse(so,(X+w//2,Y+al//2+16),(w//2+8,al//2+6),0,0,360,.75,-1); D*=1-cv2.GaussianBlur(so,(0,0),9)[...,None]; pon(D,r*1.12,ra,X,Y)
-D[y0:y1,x0:x1]*=1.18
-I=C*ca+D*(1-ca)
-# la nevera, cerrada
-n,na=lee('pu_nev'); pon(I,n,na,205,605)
-# la puerta del horno, abierta hacia nosotros
-p,pa=lee('pu_hor'); ph,pw=p.shape[:2]; M=cv2.getPerspectiveTransform(np.float32([[pw,0],[0,0],[0,ph],[pw,ph]]),np.float32([[1764,822],[1884,772],[1884,1892],[1764,1814]]))
-so=np.zeros((H,W),np.float32); cv2.fillConvexPoly(so,np.int32([[1760,1850],[1880,1920],[1900,1935],[1770,1880]]),.6); I*=1-cv2.GaussianBlur(so,(0,0),12)[...,None]
-o=cv2.warpPerspective(p*pa,M,(W,H),flags=cv2.INTER_AREA); a=cv2.warpPerspective(pa,M,(W,H),flags=cv2.INTER_AREA)[...,None]; I=I*(1-a)+o*(.62+.0*a)
-# luz de neón en la pared, encima del horno
-yy,xx=np.mgrid[0:H,0:W].astype(np.float32); I=I+np.array([255,46,92])*(.30*np.exp(-((xx-1503)/330)**2-((yy-440)/150)**2))[...,None]
-# más pared y más suelo
-u=np.clip((350-np.arange(H))/350,0,1)[:,None,None]; I=I*((1-.30*u**1.2)/(1-.62*u**1.2))
-g=I[:370]; d=(g-cv2.GaussianBlur(g,(0,0),45,borderType=cv2.BORDER_REFLECT)); f=cv2.GaussianBlur(I[:6].mean(0)[None],(0,0),45)[0]; T=np.repeat(f[None],AR,0)+np.concatenate([d[::-1],d,d[::-1],d,d[::-1]])[-AR:]; T*=(1-.35*np.linspace(1,0,AR)**1.5)[:,None,None]
-s=I[H-330:]; B=np.concatenate([s[::-1],s,s[::-1]])[:AB]; k=np.clip((np.arange(AB)-60)/(AB-60),0,1)[:,None,None]**1.4; B=B*(1-k)+np.array(OS)*k
-I=np.concatenate([T,I,B])
-def lado(I):  # sigue la pared hacia la derecha: la ristra en espejo y el trozo de la repisa, sin repetir la nevera ni el horno
-    a,b=I[:,:206],I[:,775:1240].copy(); q=lambda z:cv2.GaussianBlur(z,(0,0),25); g=(q(a)[:,-40:].mean(1,keepdims=True)+8)/(q(b)[:,:40].mean(1,keepdims=True)+8); b*=1+(np.clip(g,.5,2)-1)*np.linspace(1,.25,b.shape[1])[None,:,None]; k=np.linspace(0,1,40)[None,:,None]; return np.concatenate([a[:,:-40],a[:,-40:]*(1-k)+b[:,:40]*k,b[:,40:]],1)[:,:LA]
-k=np.clip((np.arange(LA)-150)/(LA-150),0,1)[None,:,None]**1.2; o=lado(I)*(1-k)+np.array(OS)*k; I=np.concatenate([o[:,::-1],I,o],1)
-I=cv2.resize(I,None,fx=F,fy=F,interpolation=cv2.INTER_AREA); Image.fromarray(I.clip(0,255).round().astype(np.uint8)).save(f'{S}/portada.webp',quality=74,method=6); print(I.shape,os.path.getsize(f'{S}/portada.webp')//1024,'KB')
+def lee(n): a=np.array(Image.open(n if n[0]=='/' else f'{S}/{n}.webp').convert('RGBA')).astype(np.float32); return a[...,:3],a[...,3:]/255
+I,_=lee(os.path.abspath(f'{A}/cocina-portada.webp')); H,W=I.shape[:2]; bor=lambda z,s:cv2.GaussianBlur(z,(0,0),s)
+az=np.random.default_rng(7)
+
+# ---- las notas de la nevera: papel con rayas onduladas en vez de letras
+K=4; luz=bor(I,16).mean(2); luz=luz/np.percentile(luz[500:1400,100:460],70)  # la luz de la ventana también les da a ellas
+def nota(x,y,w,h,g,c,lin,tin=(47,58,92),iman=None,cuad=False,gr=2.3):
+    global I
+    P=np.ones((h*K,w*K,3),np.float32)*np.array(c,np.float32); yy=np.linspace(0,1,h*K)[:,None,None]; P*=1.03-.10*yy**2; P+=bor(az.normal(0,1,P.shape[:2]).astype(np.float32),2)[...,None]*9
+    if cuad:
+        for i in range(0,w*K,12*K): P[:,i:i+3]*=np.array([.86,.92,.97])
+        for i in range(0,h*K,12*K): P[i:i+3]*=np.array([.86,.92,.97])
+    m=int(w*.11); Y=int(h*(.24 if iman else .19)); paso=(h-Y-h*.10)/lin
+    for l in range(lin):
+        u=(w-2*m)*(az.uniform(.45,.65) if l==lin-1 else az.uniform(.88,1)); t=np.linspace(0,u,900); lo=paso*az.uniform(.62,.78)
+        am=paso*.21*(1+.35*np.sin(t/u*az.uniform(5,9)+az.uniform(0,6))); fa=np.cumsum(1+.28*np.sin(t/lo*1.7+az.uniform(0,6)))*(t[1]-t[0])/lo*2*np.pi
+        p=np.stack([m+t,Y+l*paso+am*np.sin(fa)+1.2*np.sin(t/u*4+l)],1)*K; cv2.polylines(P,[p.round().astype(np.int32)],False,tin,int(gr*K),cv2.LINE_AA)
+    a=np.ones((h*K,w*K),np.float32); M=cv2.getRotationMatrix2D((w*K/2,h*K/2),g,1/K); M[:,2]+=np.array([x+w/2-w*K/2,y+h/2-h*K/2])
+    o=cv2.warpAffine(cv2.GaussianBlur(P,(0,0),1.6),M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE); a=cv2.warpAffine(cv2.GaussianBlur(a,(0,0),1.6,borderType=cv2.BORDER_CONSTANT),M,(W,H),flags=cv2.INTER_LINEAR)
+    s=np.zeros_like(a); s[6:,4:]=a[:-6,:-4]; q=np.zeros_like(a); q[13:,7:]=a[:-13,:-7]; I*=(1-np.maximum(bor(s,3)*.34,bor(q,9)*.30))[...,None]
+    I=I*(1-a[...,None])+o*np.clip(luz,.62,1.12)[...,None]*np.array([1,.965,.89])*a[...,None]
+    if iman:
+        X,Z,R=int(x+w/2+az.uniform(-4,4)),int(y+h*.075),13; b=np.zeros((H,W),np.float32); cv2.circle(b,(X+4,Z+6),R,1,-1,cv2.LINE_AA); I*=1-bor(b,4)[...,None]*.5
+        gy,gx=np.mgrid[0:H,0:W].astype(np.float32); d=np.hypot(gx-X,gy-Z); b=np.clip(R+.5-d,0,1)[...,None]; br=np.clip(1-np.hypot(gx-X+4,gy-Z+5)/6,0,1)[...,None]; I=I*(1-b)+(np.array(iman)*(1.05-.35*(d/R)[...,None]**2)+br*150)*b
+AM,RO,VE,BL=(250,216,96),(244,160,158),(176,206,150),(250,244,228)
+nota(116,548,186,226,2.6,BL,5,iman=(196,42,34),cuad=True)
+nota(318,560,122,122,-4,AM,4)
+nota(120,822,124,124,-3.5,RO,4)
+nota(262,985,170,214,-2.2,(246,236,206),6,tin=(88,58,40),iman=(46,104,168))
+nota(112,1012,118,118,4,AM,4)
+nota(140,1216,122,122,-3,VE,4)
+
+# ---- la sombra del filete en los fogones
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32); I*=1-(.62*np.exp(-((xx-703)/86)**4-((yy-911)/15)**2))[...,None]
+
+# ---- más pared, más suelo y más lados
+f=bor(I[:40].mean(0)[None],12)[0]; g=I[:215,230:1560]; d=g-bor(g,9); d=np.concatenate([d[:,::-1],d,d[:,::-1]],1)[:,1100:1100+W]  # solo el grano del yeso; las manchas grandes, al azar, para que no se note que se repite
+R=lambda e:cv2.resize(az.normal(0,1,(AR//e+3,W//e+3)).astype(np.float32),(W,AR),interpolation=cv2.INTER_CUBIC)[...,None]
+T=np.repeat(f[None],AR,0)*(1+(.022*R(240)+.014*R(90))*np.clip(np.linspace(AR/260,0,AR),0,1)[:,None,None])+np.concatenate([d[::-1],d]*4)[-AR:]; q=np.linspace(1,0,170)[:,None,None]; z=I[:170]-np.repeat(f[None],170,0); z=(z-(z-bor(z,9))*q)[::-1]; T[-170:]+=(bor(z,6))*(1-q)
+T*=(1-.62*np.clip(np.linspace(1.05,0,AR),0,1)**1.1)[:,None,None]
+s=I[H-300:]; B=np.concatenate([s[::-1],s,s[::-1]])[:AB]; k=np.clip((np.arange(AB)+40)/(AB-200),0,1)[:,None,None]**1.1; B=B*(1-k)+np.array(OS)*k; I=np.concatenate([T,I,B])
+def lado(z,n0,n1):  # sigue por el lado con el trozo de la orilla en espejo, sin repetir la nevera ni a la abuela, y se funde en lo oscuro
+    q=np.concatenate([z[:,::-1],z]*(LA//(2*z.shape[1])+1),1)[:,:LA]; k=np.clip((np.arange(LA)-n0)/(n1-n0),0,1)[None,:,None]**.9; return q*(1-k)+np.array(OS)*k
+I=np.concatenate([lado(I[:,:70][:,::-1],0,120)[:,::-1],I,lado(I[:,1425:],20,420)],1)
+I=cv2.resize(I,None,fx=F,fy=F,interpolation=cv2.INTER_AREA); Image.fromarray(I.clip(0,255).round().astype(np.uint8)).save(f'{S}/portada.webp',quality=78,method=6); print(I.shape,os.path.getsize(f'{S}/portada.webp')//1024,'KB')

@@ -19,6 +19,8 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -35,6 +37,8 @@ public class Principal extends Activity {
     private static int puerto;
     private static final int GALERIA = 1, CAMARA = 2;
     private WebView web;
+    private FrameLayout caja;
+    private ImageView telon;
     private ValueCallback<Uri[]> espera;
 
     @Override protected void onCreate(Bundle b) {
@@ -45,6 +49,50 @@ public class Principal extends Activity {
             finish();
             return;
         }
+        caja = new FrameLayout(this);
+        caja.setBackgroundColor(OSCURO);
+        getWindow().setStatusBarColor(0xff66472c);
+        getWindow().setNavigationBarColor(0xff7d4521);
+        baja();
+        setContentView(caja);
+        // Primero sale la cocina y después se monta el navegador, que tarda un rato: así no hay pantalla vacía al abrir.
+        caja.postDelayed(new Runnable() { public void run() { if (!isDestroyed()) monta(); } }, 32);
+    }
+
+    private static final int OSCURO = 0xff1d0f06;
+
+    /** La cocina de la portada, puesta donde la dibujó el juego la última vez (o donde suele caer, si es la primera). */
+    private void baja() {
+        try {
+            InputStream in = getAssets().open("portada.webp");
+            Bitmap b;
+            try { b = BitmapFactory.decodeStream(in); } finally { in.close(); }
+            float d = getResources().getDisplayMetrics().density, w = getResources().getDisplayMetrics().widthPixels / d, h = getResources().getDisplayMetrics().heightPixels / d;
+            float rem = Math.max(7.6f, Math.min(Math.min(w, 460) / 39, h / 72)), em = Math.min(.955f * rem, .44f * h / 32);
+            float x = w / 2 - 40.69f * em, y = h * .43f - 58.06f * em, a = 83.99f * em;
+            String[] s = getSharedPreferences("empanao", Context.MODE_PRIVATE).getString("telon", "").split(",");
+            if (s.length == 4 && s[3].equals(String.valueOf(Math.round(w)))) { x = Float.parseFloat(s[0]); y = Float.parseFloat(s[1]); a = Float.parseFloat(s[2]); }
+            Matrix m = new Matrix();
+            m.setScale(a * d / b.getWidth(), a * d / b.getWidth());
+            m.postTranslate(x * d, y * d);
+            telon = new ImageView(this);
+            telon.setScaleType(ImageView.ScaleType.MATRIX);
+            telon.setImageMatrix(m);
+            telon.setImageBitmap(b);
+            caja.addView(telon);
+            caja.postDelayed(new Runnable() { public void run() { sube(); } }, 7000);
+        } catch (Exception e) { telon = null; }
+    }
+
+    /** El juego ya está pintado debajo: la cocina se quita con un fundido. */
+    private void sube() {
+        final ImageView t = telon;
+        if (t == null) return;
+        telon = null;
+        t.animate().alpha(0).setDuration(160).withEndAction(new Runnable() { public void run() { caja.removeView(t); t.setImageDrawable(null); } });
+    }
+
+    private void monta() {
         web = new WebView(this);
         web.setBackgroundColor(0xff7a4a22);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
@@ -69,7 +117,7 @@ public class Principal extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return !url.startsWith(casa()); }
         });
         web.addJavascriptInterface(new Puente(), "EmpanaoApp");
-        setContentView(web);
+        caja.addView(web, 0, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         web.loadUrl(casa());
     }
 
@@ -123,7 +171,7 @@ public class Principal extends Activity {
             if (b == null) { Toast.makeText(this, "Esa foto no se ha guardado bien. Prueba otra vez.", Toast.LENGTH_LONG).show(); return; }
             ByteArrayOutputStream o = new ByteArrayOutputStream();
             b.compress(Bitmap.CompressFormat.JPEG, 88, o);
-            web.evaluateJavascript("fotoApp('data:image/jpeg;base64," + android.util.Base64.encodeToString(o.toByteArray(), android.util.Base64.NO_WRAP) + "')", null);
+            if (web != null) web.evaluateJavascript("fotoApp('data:image/jpeg;base64," + android.util.Base64.encodeToString(o.toByteArray(), android.util.Base64.NO_WRAP) + "')", null);
         }
     }
 
@@ -146,6 +194,7 @@ public class Principal extends Activity {
 
     /** Atrás hace lo que diga el juego: volver, o preguntar si se cancela. En la pantalla de inicio, deja la app en segundo plano. */
     @Override public void onBackPressed() {
+        if (web == null) { moveTaskToBack(true); return; }
         web.evaluateJavascript("window.atras?atras():false", new ValueCallback<String>() {
             @Override public void onReceiveValue(String r) { if (!"true".equals(r)) moveTaskToBack(true); }
         });
@@ -176,6 +225,18 @@ public class Principal extends Activity {
     /** Lo que el juego puede pedirle a la app. */
     class Puente {
         @JavascriptInterface public String ip() { String d = direccion(); return d.isEmpty() ? "" : d + ":" + puerto; }
+        @JavascriptInterface public void lista(final String sitio) {
+            runOnUiThread(new Runnable() { public void run() {
+                if (!sitio.isEmpty()) cajon().edit().putString("telon", sitio + "," + Math.round(getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density)).apply();
+                sube();
+            } });
+        }
+        // Las franjas de arriba y abajo del móvil, del color de lo que haya en pantalla.
+        @JavascriptInterface public void color(final String arriba, final String abajo) {
+            runOnUiThread(new Runnable() { public void run() {
+                try { getWindow().setStatusBarColor(android.graphics.Color.parseColor(arriba)); getWindow().setNavigationBarColor(android.graphics.Color.parseColor(abajo)); } catch (RuntimeException e) { /* color raro */ }
+            } });
+        }
         @JavascriptInterface public void wifi(boolean si) { servidor.wifi(si); }
         @JavascriptInterface public void selfie() { runOnUiThread(new Runnable() { public void run() { Principal.this.selfie(); } }); }
         @JavascriptInterface public void ajustes() { abre(new Intent(Settings.ACTION_WIRELESS_SETTINGS)); }
