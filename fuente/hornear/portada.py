@@ -3,7 +3,7 @@ Medidas en píxeles de cocina-portada.webp. En estilo.css, 1 px de aquí son 0,0
 import os, numpy as np, cv2
 from PIL import Image
 A=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(A,'..','arte'); AR,AB,LA,F=1500,700,620,.66
-OS=[29,15,6]  # en lo que se funde por abajo y por los lados (el mismo #1d0f06 de .esc)
+OS=[29,15,6]  # en lo que se funde por abajo y por los lados (el mismo #1d0f06 de .cocip)
 def lee(n): a=np.array(Image.open(n if n[0]=='/' else f'{S}/{n}.webp').convert('RGBA')).astype(np.float32); return a[...,:3],a[...,3:]/255
 I,_=lee(os.path.abspath(f'{A}/cocina-portada.webp')); H,W=I.shape[:2]; bor=lambda z,s:cv2.GaussianBlur(z,(0,0),s)
 az=np.random.default_rng(7)

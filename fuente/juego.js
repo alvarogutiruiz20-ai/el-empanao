@@ -176,7 +176,7 @@ addEventListener("resize",mide);Son.mudo=disco.lee("mudo",false);Mus.vol=disco.l
 {const h=location.hash.slice(1);if(/^[0-9a-f]{16}$/.test(h)){const g=disco.lee("mesa");if(g?.sec===h&&g.P?.v===REGLAS)A.sigue();else{sec=h;v=rato.lee("en")===h&&gente[0].n?"sala":"entrar";conecta()}}}
 mide();pinta();S.titulo=1;
 /* La app enseña la portada mientras se abre, en el mismo sitio donde quedó la última vez: se le dice dónde está y que ya puede quitarla */
-document.body.classList.add("lista");if(APP?.lista)requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$(".esc img")?.getBoundingClientRect();APP.lista(r?[r.left,r.top,r.width].map(x=>x.toFixed(1)).join():"")}));
+document.body.classList.add("lista");if(APP?.lista)requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$(".cocip img")?.getBoundingClientRect();APP.lista(r?[r.left,r.top,r.width].map(x=>x.toFixed(1)).join():"")}));
 if(!entera)cargado.then(()=>{if(faltaba){trozos=[];pinta()}});
 addEventListener("hashchange",()=>{if(location.hash.slice(1)!==hs)location.reload()});
 /* El botón de atrás del móvil: en la app lo manda Android; en el navegador se deja una entrada de más en el historial y se recoge al volver */
