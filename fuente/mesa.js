@@ -4,7 +4,7 @@
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
 const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulp:80,ruln:3,lim:true,wifi:false};
+const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulp:80,ruln:3,lim:true,wifi:false};
 /* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
 const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
 let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
@@ -63,7 +63,7 @@ function ronda(){const deCasa=["gira","recuento"].includes(P.f)&&P.tir;ajustes()
  const q=H.q=saca();
  if(!P.ven&&P.r>2&&H.lp!==P.r-1){if(cole()&&x.piz&&Math.random()<.3){H.lp=P.r;const l=vivos().filter(p=>p.id!==H.upz);P.pz=H.upz=uno(l.length?l:vivos()).id;H.ob=vivos().map(p=>p.id);const f=falla(P.pz,q);return escena("apuesta",{q:{n:q.n,as:q.as},cu:{1:cuota(1-f),0:cuota(f)},est:lleva(P.pz)},paraApostar()+4)}
   if(!cole()&&x.rev&&q.ti!=="num"&&Math.random()<.26){H.lp=P.r;P.rev=true}}
- if(!P.rev&&x.dir&&P.r>1&&Math.random()<.35)P.dir=true;
+ if(!P.rev&&x.dir&&P.r>1&&Math.random()*100<x.dirp)P.dir=true;
  if(P.ven&&P.r>=H.cr&&!H.cho){const l=vivos().filter(p=>p.id!==H.uch),c=uno(l.length?l:vivos()),cq=paraChopped(q);H.uch=c.id;H.cho={id:c.id,r:P.r,q:q.t,cq:cq.t,pts:0};P.pv[c.id]={ch:1,q:cq.t}}
  escena("preg",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti,pk:q.pk}},x.seg&&x.seg+(deCasa?3:0))}
 const todos=(l=vivos())=>l.length>0&&l.every(p=>p.ok);
@@ -116,7 +116,9 @@ function trasAbrir(){const g=P.gan={},cero=i=>pj(i).pts<=0,fia=Object.fromEntrie
  P.sa=mezcla(P.sa);aFreir()}
 /* Todos los que pringan, juntos en la sartén: se defienden hablando y mientras se vota tocando el filete. Acaba cuando han votado todos */
 /* Tiempo para apostar; si todos dan antes a listo, no se espera (mira). Los 4 de más son el viaje de la nevera al horno */
-const paraApostar=()=>P.x.apu||30;const conSar=()=>P.x.sar!==false;function aFreir(){const n=conSar()?P.sa.length:0;escena("vota",{},n?Math.min(120,20+n*P.x.def):45)}
+const paraApostar=()=>P.x.apu||30;const conSar=()=>P.x.sar!==false;function aFreir(){const n=conSar()?P.sa.length:0;const jur=n>1?vivos().filter(p=>!P.sa.includes(p.id)).length:0;escena("vota",{jur},n?Math.min(120,20+n*P.x.def):45);if(jur&&!P.ven)P.pl.forEach(p=>{if(P.sa.includes(p.id))p.ok=true})}
+/* Quien está en la sartén no vota la más mierda (con chopped, sí puede acusar). Si han caído todos (jur a 0), votan todos menos a sí mismos */
+const vota1=i=>!P.jur||!P.sa.includes(i);
 const apunta=(id,fallo,piz)=>(H.hist[id]??=[]).push({r:P.r,f:fallo?1:0,n:H.q.n,as:H.q.as,p:piz?1:0,c:H.cho?.r===P.r&&H.cho.id===id?1:0});
 const marca=(id,k)=>{const h=H.hist[id];if(h?.length)h.at(-1)[k]=1};
 const primeros=c=>{const m=Math.max(0,...Object.values(c));return m?Object.keys(c).filter(i=>c[i]===m):[]};
@@ -193,7 +195,7 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
  if(f==="ruleta"&&!p.ok&&p.pts>0){if(Array.isArray(a.rb))H.rb[m.id]=a.rb;const l=a.ru&&legalR(a.ru,p);if(l){H.ru[m.id]=P.fic[m.id]=l;p.ok=true;return 1}return}
  if(f==="otra"&&!p.ok&&a.ot!=null){H.ot[m.id]=a.ot?1:0;p.ok=true;return 1}
  if(f==="abre"&&valen()&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
- if(f==="vota"&&(!p.ok||!P.ven)&&Array.isArray(a.v)){const x=P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";H.v??={};/* sin chopped se puede cambiar el voto hasta que estén todos */if(p.ok&&(H.v[m.id]?.[0]===x||!x))return;H.v[m.id]=[x,y];p.ok=true;return 1}
+ if(f==="vota"&&(!p.ok||!P.ven)&&Array.isArray(a.v)&&(P.ven||vota1(m.id))){const x=vota1(m.id)&&P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";H.v??={};/* sin chopped se puede cambiar el voto hasta que estén todos */if(p.ok&&(H.v[m.id]?.[0]===x||!x))return;H.v[m.id]=[x,y];p.ok=true;return 1}
  if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
  if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}
  if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:f==="gira"?9000:f==="recuento"?2200:900)){

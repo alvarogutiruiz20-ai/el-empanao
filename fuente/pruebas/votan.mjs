@@ -1,0 +1,13 @@
+/* Cuatro móviles: quien está en la sartén no vota, decide el resto, y con chopped sí puede acusar. Y cada cuánto sale la apuesta.  node votan.mjs */
+import {b,er,mk,U} from './util.mjs';let mal=0;const ok=(t,x)=>{if(!x)mal++;console.log(x?'bien ':'MAL  ',t)};
+const H=await mk(U,390,780,`localStorage.setItem("em_o",JSON.stringify({v:3,comb:false,chop:false,rul:false,rev:false,val:false,tapar:0,seg:60}))`);
+await H.click('[data-a="nueva:monton"]');await H.fill('#nombre','A');await H.click('[data-a=crea]');await H.waitForSelector('.qr');const ps=[H];for(const n of['B','C','D']){const p=await mk(H.url());await p.fill('#nombre',n);await p.click('[data-a=entra]');ps.push(p)}
+await H.waitForFunction(()=>prueba.P().pl.length===4);await H.click('[data-a=empieza]');for(const p of ps)await p.waitForFunction(()=>prueba.P()?.f==='preg');
+const L=x=>H.evaluate(x=>prueba.llama(x),x),ids=await H.evaluate(()=>prueba.P().pl.map(p=>p.id)),pone=async ven=>{await L(`H.v={};P.ven=${ven};P.pl.forEach(p=>p.pts=3);P.gan={};P.rows=[{t:'mesa',ids:['${ids[0]}','${ids[1]}'],ok:true},{t:'pera',ids:['${ids[2]}'],ok:false},{t:'cuerda',ids:['${ids[3]}'],ok:false}];P.sa=['${ids[2]}','${ids[3]}'];aFreir();cambio()`);for(const p of ps)await p.waitForSelector('.junta .frito');await H.waitForTimeout(1200)};
+const libres=p=>p.locator('.frito:not(:disabled)').count(),v=(p,i)=>p.locator(`[data-a="voto:${ids[i]}"]`).tap();
+await pone(0);ok('los de la sartén no pueden votar',await libres(ps[2])===0&&await libres(ps[3])===0);ok('los demás, a los dos',await libres(ps[0])===2&&await libres(ps[1])===2);await ps[2].screenshot({path:'/tmp/em/vo1.png'});await H.screenshot({path:'/tmp/em/vo2.png'});
+await ps[2].evaluate(i=>prueba.llama(`quiero({v:['${i}','']})`),ids[3]);await H.waitForTimeout(700);ok('aunque lo manden a mano, no cuenta',await L(`!H.v?.['${ids[2]}']`));
+await v(ps[0],2);await H.waitForTimeout(500);ok('falta un voto: se sigue',await L("P.f")==='vota');await v(ps[1],2);await H.waitForFunction(()=>prueba.P().f==='res');ok('con los dos votos acaba y pierde el votado',await L("P.emp.join()")===ids[2]);
+await pone(1);ok('con chopped tampoco vota, pero acusa',await libres(ps[2])===0&&await ps[2].locator('[data-a^="acuso:"]').count()===3&&await ps[2].locator('[data-a=vota]').isEnabled()&&!await ps[0].locator('[data-a=vota]').isEnabled());await ps[2].screenshot({path:'/tmp/em/vo3.png'});
+for(const d of[10,20,50]){const n=await L(`(()=>{const o=escena;let n=0;const g={...P.x};for(let i=0;i<1500;i++){O.dirp=${d};P.ven=0;P.r=1;H.prox=1e9;ronda();n+=P.dir?1:0}return n/15})()`);ok(`apuesta al ${d} %: sale ${n.toFixed(0)} %`,Math.abs(n-d)<5)}
+console.log(mal?'MAL '+mal:'todo bien',er);await b.close();
