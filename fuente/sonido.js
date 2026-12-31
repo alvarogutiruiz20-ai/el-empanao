@@ -4,7 +4,7 @@ const vibra=x=>{try{if(!Son.mudo)navigator.vibrate?.(x)}catch{}};
 const SOLO={guitarra:1,charanga:1,primaria:1,eso:1,bachiller:1,colegas:1,picante:1,bar:1,andalucía:1,horno:1};
 /* Y estos bajan la música un momento para que se oigan */
 const AGACHA={guitarra:2.6,charanga:3,pillado:3.6,redoble:1.6,aviso:1.4,chopped:1.6,risa:1.3,furia:1.2,abuela:.8,empana:1.1,roto:1,campana:1,horno:1,bostezo:1.2,nevera:.9,corona:1.2};
-const Son=(()=>{const R=Math.random;let ac,pre,ruR,ecoR,sal,eco,ru,F={},mudo=false,frito=null,dice=null,nCuki=0;const OIDO={};
+const Son=(()=>{const R=Math.random;let ac,pre,ruR,ecoR,sal,eco,ru,F={},mudo=false,frito=null,dice=null,nCuki=0,tA=0;const OIDO={};
  const lee=k=>{const t=atob(VOZ[k]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Promise((si,no)=>ac.decodeAudioData(u.buffer,si,no)).then(b=>OIDO[k]=b)};
  /* El sonido se monta por trozos en los ratos libres de la portada: hacerlo en el primer toque dejaba la pantalla parada. Hasta que alguien toca, ac no existe y nada suena */
  const monta=[()=>{const C=window.AudioContext||window.webkitAudioContext;if(C)pre=new C()},
@@ -13,7 +13,9 @@ const Son=(()=>{const R=Math.random;let ac,pre,ruR,ecoR,sal,eco,ru,F={},mudo=fal
   ()=>{sal=pre.createGain();sal.connect(pre.createDynamicsCompressor()).connect(pre.destination);eco=pre.createConvolver();eco.buffer=ecoR;const g=pre.createGain();g.gain.value=.2;eco.connect(g).connect(sal)}];
  const prepara=()=>{const f=monta.shift();if(f)f();if(!pre)monta.length=0;return monta.length};
  function abre(){if(!ac){while(prepara());if(!pre)return;ru=ruR;ac=pre}
-  if(ac.state!=="running")ac.resume()}
+  /* En iPhone la web se calla con el interruptor de silencio si no se pide esto (iOS 17 o más) */
+  const z=navigator.audioSession,q=mudo&&!Mus.vol?"ambient":"playback";if(z&&z.type!==q)try{z.type=q}catch{}
+  if(ac.state!=="running"){tA=Date.now();ac.resume()}}
  const env=(g,t,v,a,d)=>{g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(1e-4,t+a+d)};
  const sale=(n,o)=>{n.connect(o.a||sal);if(o.eco!==0&&!o.a)n.connect(eco)};const MC=new Map(),enchufa=n=>{n.connect(sal);n.connect(eco)};
  function ruido(f,q,v,a,d,o={}){const t=ac.currentTime+(o.t||0),s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ru;b.type=o.tipo||"bandpass";b.frequency.setValueAtTime(f,t);if(o.f2)b.frequency.exponentialRampToValueAtTime(o.f2,t+a+d);b.Q.value=q;env(g,t,v,a,d);s.connect(b).connect(g);sale(g,o);s.loop=true;s.start(t,R());s.stop(t+a+d+.05)}
@@ -121,4 +123,6 @@ const Son=(()=>{const R=Math.random;let ac,pre,ruR,ecoR,sal,eco,ru,F={},mudo=fal
  return{duerme(x){if(!ac)return;if(x)ac.suspend();else ac.resume()},abre,prepara,F,ruido,tono,cuerda,enchufa,get x(){return ac},sal:()=>sal,get mudo(){return mudo},set mudo(x){mudo=x;if(x&&ac){F.fuego(0);nCuki++;F.calla()}},
  /* Deja sus frases listas antes de que hagan falta */
  afina(){if(ac)Object.keys(VOZ).reduce((p,k)=>p.then(()=>OIDO[k]||lee(k)).catch(()=>{}),Promise.resolve())},calla(){nCuki++;if(ac)F.calla()},
- toca(n,...a){if(mudo||!ac||ac.state!=="running"||document.hidden)return;if(!host&&SOLO[n]&&P)return;if(AGACHA[n])Mus.agacha(AGACHA[n]);try{F[n](...a)}catch(e){console.error(n,e)}}}})();
+ toca(n,...a){if(mudo||!ac||document.hidden)return;
+  /* el primer toque: el sonido tarda un instante en arrancar, se le espera */
+  if(ac.state!=="running"){if(Date.now()-tA<300){const t=tA;tA=0;ac.resume().then(()=>{if(Date.now()-t<1200)Son.toca(n,...a)}).catch(()=>{})}return}if(!host&&SOLO[n]&&P)return;if(AGACHA[n])Mus.agacha(AGACHA[n]);try{F[n](...a)}catch(e){console.error(n,e)}}}})();

@@ -51,6 +51,6 @@ setInterval(()=>{const l=sitio==="sarten"&&!document.hidden?document.querySelect
 /* Vaho en la nevera y vapor en los platos: una bocanada de vez en cuando, y entre medias el móvil descansa */
 setInterval(()=>{if(document.hidden||calma||document.body.classList.contains("prisa"))return;
  if(sitio==="dentro")for(let i=0;i<4;i++)Fx.vapor(innerWidth*Math.random(),innerHeight*(.8+Math.random()*.2));
- const l=v==="inicio"?[$(".masc img")]:sitio==="mesa"?[...document.querySelectorAll(".emp .fil,.rey .fil")].slice(0,3):[];
+ const l=v==="inicio"?[$(".emp0 img")]:sitio==="mesa"?[...document.querySelectorAll(".emp .fil,.rey .fil")].slice(0,3):[];
  for(const e of l){if(!e)continue;const b=e.getBoundingClientRect();if(b.top<0||b.top>innerHeight)continue;for(let i=0;i<3;i++)setTimeout(()=>Fx.vapor(b.left+b.width*(.3+Math.random()*.4),b.top+b.height*.14),i*260);if(v==="inicio"&&Math.random()<.4)Fx.golpe(b.left+b.width/2,b.top+b.height*.5,3)}},4200);
 document.documentElement.style.setProperty("--rayos",`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="-100 -100 200 200"><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="92"><stop offset=".2" stop-color="#ffd54a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient><path fill="url(#g)" d="${Array.from({length:15},(_,i)=>{const a=i*24*Math.PI/180,b=a+.2;return`M0 0L${100*Math.cos(a)} ${100*Math.sin(a)}L${100*Math.cos(b)} ${100*Math.sin(b)}z`}).join("")}"/></svg>`)}")`);
