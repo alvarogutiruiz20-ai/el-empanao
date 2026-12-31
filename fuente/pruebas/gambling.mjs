@@ -1,0 +1,10 @@
+/* El bloque «El gambling» de los ajustes: con el interruptor quitado no se apuesta nada en toda la partida, y al ponerlo vuelve lo que había.  node gambling.mjs */
+import {b,er,mk,U} from './util.mjs';let mal=0;const ok=(t,x)=>{if(!x)mal++;console.log(x?'bien ':'MAL  ',t)};
+for(const v of['cole','monton']){const p=await mk(U,320,568),e=s=>p.evaluate(s=>prueba.llama(s),s);await p.click(`[data-a="nueva:${v}"]`);await p.fill('#nombre','A');await p.click('[data-a=crea]');await p.waitForSelector('.qr');await p.click('[data-a="ve:ajustes"]');await p.waitForTimeout(500);
+const D=k=>p.locator(`.gam [data-a^="${k}"]`).count();await p.click('[data-a="ex:rul"]');ok(v+': todo junto',await D('ex:comb')&&await D('ex:dir')&&await D('ex:rul1')&&await D('op:apu')&&(await D('ex:piz')===(v==='cole'?1:0)));
+const foto=async n=>{await p.evaluate(()=>{const y=document.querySelector('.gam').getBoundingClientRect().top;scrollBy({top:y-75,behavior:'instant'})});await p.waitForTimeout(300);await p.screenshot({path:`/tmp/em/gam-${v}-${n}.png`})};await foto('si');
+await p.click('[data-a="ex:gam"]');await p.waitForTimeout(300);await foto('no');ok(v+': quitado, se recoge',await p.locator('.gam button').count()===1);
+const juega=()=>e(`(()=>{O.chop=false;for(let i=0;P.pl.length<4;i++)P.pl.push({id:'00000000000'+(i+1),n:'J'+i,h:'',on:true,pts:3,ok:false,c:i+1});H.vis=new Proxy({},{get:()=>Date.now()});empieza();const f={},g=()=>{f[P.f]=(f[P.f]||0)+1;if(P.dir)f.directo=(f.directo||0)+1};g();for(let i=0;i<150&&P.f!=='notas'&&P.f!=='acaba';i++){P.pl[1].pts=20;P.pl[0].pts=3;if(P.f==='lista')ronda();else{if(P.f==='otra')P.nor=1;finRonda()}g()}return f})()`);
+const no=await juega();ok(v+': sin apuestas en 150 rondas '+JSON.stringify(no),!no.lista&&!no.apuesta&&!no.directo&&!no.otra&&!no.ruleta);ok(v+': la partida lo sabe',await e('!P.x.comb&&!P.x.dir&&!P.x.piz&&!P.x.rul'));
+await e('O.gam=true');const si=await juega();ok(v+': puesto otra vez, vuelven '+JSON.stringify(si),si.lista&&si.directo&&(si.otra||si.ruleta)&&(v!=='cole'||si.apuesta));await p.close()}
+console.log(mal?'MAL '+mal:'todo bien',er);await b.close();

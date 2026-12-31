@@ -4,7 +4,7 @@
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
 const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,comb:true,chop:true,vent:3,tapar:1,pri:true,piz:true,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulp:80,ruln:3,lim:true,wifi:false};
+const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,sube:true,piz:true,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
 /* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
 const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
 let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
@@ -22,13 +22,15 @@ const escena=(f,o={},seg=0)=>{const de=P.f,tir=P.tir;P.f=f;P.t++;P.pl.forEach(p=
 const mesaNueva=modo=>{P={v:REGLAS,modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{},pv:{},bo:{},wifi:!!(APP&&O.wifi)};H={ult:{},vis:{},fotos:{},env:{},us:[]};limpiaPartida()};
 /* La meta recomendada, si no se ha elegido a mano (tope 0). En Cole lo que se gana no depende de cuántos seáis; en Montón, cuantos más, más puntos por ronda */
 const metaDe=(n,m=P?.modo)=>m==="cole"||n<5?25:n<8?40:60;
-const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]));P.x.tope||=metaDe(P.pl.length)};
-function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",hola:0,vt:{},prox:2+dado(2),cr:0,lp:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
+const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]));if(!O.gam)for(const k of['comb','dir','piz','rul'])P.x[k]=false;P.x.tope||=metaDe(P.pl.length)};
+function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",hola:0,vt:{},prox:2+dado(2),cr:0,lp:0,dif:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
 
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
 const packs=()=>{const l=["C","K","B","A"].filter(k=>P.x[k]);return l.length?l:["C","B"]};
-function saca(){const l=cole()?LCOLE:LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
+/* Cada vez más difícil (ajuste): según lo que lleve quien va ganando, de casi todo primaria a casi todo bachiller, pasando por la ESO. Nunca vuelve atrás */
+function nivelQ(){const m=Math.max(0,...P.pl.map(p=>p.pts)),x=H.dif=Math.min(1,Math.max(H.dif||0,(m-INICIO)/Math.max(1,P.x.tope-INICIO))),p=Math.max(0,.7-x),b=.05+.75*x**1.3,r=Math.random();return r<p?"P":r<p+b?"B":"E"}
+function saca(){const l=cole()?LCOLE:LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=cole()&&P.x.sube?nivelQ():uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
  if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>420)H.us=H.us.slice(-300);disco.pon("us",H.us);return x}
 /* Al chopped, casi siempre una parecida para que su respuesta cuele como fallo; a veces, una bestia del mismo tipo */
 function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(cole()?LCOLE:LMON.filter(x=>packs().includes(x.pk))).filter(x=>x.ti===q.ti&&x.t!==q.t&&x.t!==q.c&&!(cole()&&acierta(q,x.r[0])));return l.length?uno(l):{...q,t:q.c||q.t}}
@@ -131,9 +133,11 @@ function empanaos(l){const g=P.gan??={},c=H.cho;P.emp=l;for(const i of l){const 
 function resultado(){H.v={};boletos();tapa();escena("res")}
 const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),minimo=()=>Math.min(...P.pl.map(p=>p.pts)),tapa=()=>{P.tapa=P.x.tapar===2||P.x.tapar===1&&(P.tapa||maximo()>=Math.ceil(P.x.tope*2/3))};
 function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts=r1(pj(c.id).pts+c.pts);return escena("cuela",{da:{de:c.id,n:2},re:c},30)}}}finRonda()}
-const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&!P.nor&&maximo()>=P.x.tope/2?P.x.rul1?ruleta():escena("otra",{},25):ronda();
+/* Cuándo sale la ruleta: al llegar alguien al 25, al 50 o al 75 % de la meta */
+const saleR=(x=P.x,t=x.tope)=>r1(t*(x.rulc||50)/100),cuantoR=(x=P?.x||O)=>({25:"una cuarta parte",75:"tres cuartas partes"})[x.rulc]||"la mitad";
+const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&!P.nor&&maximo()>=saleR()?P.x.rul1?ruleta():escena("otra",{},25):ronda();
 
-/* ── La ruleta del horno ── Se abre una vez por partida, cuando alguien llega a la mitad de la meta. Juegan todos.
+/* ── La ruleta del horno ── Se abre una vez por partida, cuando alguien llega a la parte de la meta que diga el ajuste. Juegan todos.
  Es una ruleta europea de verdad (37 casillas), con el tapete entero, y paga como las de verdad.
  Un sitio del tapete es la lista de números que cubre: "17", "17-20" (entre dos), "16-17-18" (fila), "17-18-20-21" (esquina), "16-17-…-21" (dos filas),
  y fuera: r rojo, n negro, p par, i impar, f 1 a 18, g 19 a 36, d1 d2 d3 docenas y c1 c2 c3 columnas. Paga 36 entre los números que cubre.
