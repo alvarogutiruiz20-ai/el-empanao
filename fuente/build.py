@@ -17,7 +17,7 @@ antes = ''.join(dib(n) for n in PRIMERO)
 detras = ''.join(dib(n) for n in enjs if n not in PRIMERO) + ''.join(suelto('v_' + n, base64.b64encode(open(os.path.join(CAR, n + '.mp3'), 'rb').read()).decode()) for n in vocesl)
 import json
 js = 'const NOMB=%s,NVOZ=%s;\n' % (json.dumps(enjs, separators=(',', ':')), json.dumps(vocesl, separators=(',', ':'))) + 'const VDUR=' + texto('voces', 'duran.json') + ';\n'
-js += '\n'.join(texto(n) for n in ['cajas.js', 'base.js', 'sonido.js', 'musica.js', 'cole.js', 'monton.js', 'textos.js', 'mesa.js', 'pantallas.js', 'tutorial.js', 'escena.js', 'viaje.js', 'voces.js', 'ruleta.js', 'juego.js'])
+js += '\n'.join(texto(n) for n in ['cajas.js', 'base.js', 'sonido.js', 'musica.js', 'cole.js', 'monton.js', 'textos.js', 'mesa.js', 'combinadas.js', 'pantallas.js', 'tutorial.js', 'escena.js', 'viaje.js', 'voces.js', 'ruleta.js', 'juego.js'])
 html = texto('src.html')
 for k, v in {'CSS': css, 'MQTT': texto('librerias', 'mqtt.min.js'), 'QR': texto('librerias', 'qrcode.js'), 'JS': js, 'ANTES': antes, 'DETRAS': detras}.items(): html = html.replace('%%' + k + '%%', v)
 salida = os.path.join(AQUI, '..', 'index.html')

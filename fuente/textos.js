@@ -14,7 +14,7 @@ acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Aho
 final:["{n}, con ese rebozado no te reconoce ni tu madre.","Lo de {n} no es un filete, es un edredón.","A {n}, que alguien le ponga limón, a ver si espabila."],
 /* La zanahoria, crupier del casino del horno. Siempre amable: ni ironías ni pullas */
 cr_lista:["¿Qué creéis que va a pasar hoy? Apúntamelo.","Dime tus pronósticos, que yo te guardo la lista."],
-cr_una:["¡Me gusta! Con otra más ya vale.","Apuntada. Dime otra."],
+cr_una:["¡Me gusta! Con otra más paga mucho mejor.","Apuntada. Dime otra o pégala ya."],
 cr_vale:["¡Qué buena pinta tiene! Pégala cuando quieras.","Muy bien visto. ¿Otra más o la pegamos?"],
 cr_llena:["¡Lista completa! Qué valiente."],
 cr_pegada:["¡Guardada! No se la enseño a nadie.","Hecho. Ojalá se cumplan todas."],

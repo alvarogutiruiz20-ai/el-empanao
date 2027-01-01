@@ -270,6 +270,14 @@ header h2.lar{font-size:2.35rem}.volver,#mudo{width:max(4.5rem,42px);height:max(
 /* Pantalla muy bajita: «Acierta» y «Falla» van debajo de las fichas, sin taparlas */
 @media(max-height:540px){#app.cas>.t:has([data-a^=apuesto]){position:relative;bottom:auto}#app.cas>.t:has([data-a^=apuesto])::before{opacity:0!important}}
 
+/* Combinadas: de quién, qué, cuánto y por cuánto */
+.por{display:inline-block;background:var(--ve);color:#fff;border-radius:1rem;padding:.1rem .8rem;font:1.9rem/1.3 Lilita;white-space:nowrap}.arma h3{text-align:center;font-size:1.9rem}.pil{justify-content:center;gap:.6rem}.pil button{flex:0 1 auto;padding:.3rem 1.2rem}.pil.fin button{min-height:3.8rem;font-size:1.4rem;padding-inline:1rem}
+.cuan{display:grid;gap:.8rem}.paso{display:flex;align-items:center;justify-content:center;gap:1.6rem}.paso button{width:max(5rem,44px);height:max(5rem,44px);border-radius:50%;background:var(--az);color:#fff;font:3.2rem/1 Lilita;box-shadow:0 .35rem 0 #1d3f6e}.paso button:disabled{background:#cdbb9c;box-shadow:0 .35rem 0 #a8936e}.paso b{font:4rem/1 Lilita;min-width:5rem;text-align:center}.asi{background:#fff;border-radius:1.2rem;padding:.8rem 1rem}
+.ft.mesa .cara{background:radial-gradient(circle at 50% 50%,#fffaf0 0 42%,#d9d2c4 44% 52%,#fffaf0 54% 66%,#0000 67%),repeating-conic-gradient(#c9342a 0 90deg,#f7efe0 0 180deg) 0 0/1.4rem 1.4rem}.fia{padding-block:.8rem}
+.papel .vale small{display:block;font:800 1.3rem/1.3 Nunito,sans-serif;color:var(--t)}
+.papel:not(.nota) h3{padding-top:.5rem}
+.pil button,.pil.fin button{min-height:max(4rem,40px)}.paso button:disabled{background:#8d7d62;box-shadow:0 .35rem 0 #6b5d46}
+
 </style><style id="micara"></style></head><body>
 <div id="fondo" aria-hidden="true"><i class="mes"></i><i class="sar"></i><i class="den"></i><i class="hor"></i><i class="coc"></i></div>
 <main id="app"><p class="cal">Calentando el aceite…</p></main>
@@ -651,6 +659,184 @@ P|Plástica|¿Quién pintó el Guernica?|Picasso;pablo picasso|persona|¿Quién 
 P|Gimnasia|¿Cuántos jugadores de cada equipo hay en el campo en un partido de fútbol?|11|num|¿Cuántos jugadores de cada equipo hay en la pista en fútbol sala?
 P|Gimnasia|¿Cuántos jugadores de cada equipo hay en la pista en baloncesto?|5|num|¿Cuántos jugadores de cada equipo hay en la pista en voleibol?
 P|Gimnasia|¿Cuántos anillos tiene la bandera olímpica?|5|num|¿Cada cuántos años son los Juegos Olímpicos de verano?
+P|Mates|¿Cuánto es 8 por 8?|64|num|¿Cuánto es 8 por 9?
+P|Mates|¿Cuánto es 7 por 6?|42|num|¿Cuánto es 7 por 4?
+P|Mates|¿Cuánto es 9 por 9?|81|num|¿Cuánto es 7 por 9?
+P|Mates|¿Cuánto es 15 por 4?|60|num|¿Cuánto es 15 por 3?
+P|Mates|¿Cuánto es 25 por 4?|100|num|¿Cuánto es 25 por 3?
+P|Mates|¿Cuánto es 1.000 menos 1?|999|num|¿Cuánto es 1.000 menos 10?
+P|Mates|¿Cuánto es el doble de 75?|150|num|¿Cuánto es el triple de 75?
+P|Mates|¿Cuánto es 96 dividido entre 8?|12|num|¿Cuánto es 72 dividido entre 8?
+P|Mates|¿Cuántos días son 6 semanas?|42|num|¿Cuántos días son 5 semanas?
+P|Mates|¿Cuántos minutos son tres cuartos de hora?|45|num|¿Cuántos minutos son un cuarto de hora?
+P|Mates|¿Cuántos años son un siglo y medio?|150|num|¿Cuántos años son dos décadas?
+P|Mates|¿Cuántos lados tiene un decágono?|10|num|¿Cuántos lados tiene un eneágono?
+P|Mates|¿Cuántas aristas tiene un cubo?|12|num|¿Cuántas caras tiene un cubo?
+P|Mates|¿Cuántos mililitros tiene un litro?|1000;mil|num|¿Cuántos mililitros tiene medio litro?
+P|Mates|¿Cuántos kilos son una tonelada?|1000;mil|num|¿Cuántos kilos son media tonelada?
+P|Mates|¿Cómo se llama el número de arriba de una fracción?|numerador|palabra|¿Cómo se llama el número de abajo de una fracción?
+P|Mates|¿Cómo se llama la línea que va del centro de un círculo hasta el borde?|radio|palabra|¿Cómo se llama la línea que cruza un círculo de lado a lado pasando por el centro?
+P|Mates|¿Cómo se llama el ángulo que mide más de 90 grados?|obtuso;angulo obtuso|palabra|¿Cómo se llama el ángulo que mide menos de 90 grados?
+P|Mates|¿Qué número romano es la D?|500|num|¿Qué número romano es la M?
+P|Mates|Vas en una carrera y adelantas al segundo. ¿En qué puesto te pones?|segundo;2;el segundo;en segundo|num|Vas en una carrera y adelantas al tercero. ¿En qué puesto te pones?
+P|Mates|¿Cuánto es 3 + 2 × 4?|11|num|¿Cuánto es 2 + 3 × 5?
+P|Mates|Repartes 50 caramelos entre 8 niños. ¿Cuántos sobran?|2|num|Repartes 50 caramelos entre 7 niños. ¿Cuántos sobran?
+P|Naturales|¿Cómo se llama el satélite de la Tierra?|Luna|cosa|¿Cómo se llama la galaxia en la que vivimos?
+P|Naturales|¿Cómo se llama la galaxia en la que vivimos?|Vía Láctea|cosa|¿Cómo se llama la estrella más cercana a la Tierra?
+P|Naturales|¿Cuál es el animal más alto del mundo?|jirafa|animal|¿Qué animal se pasa el día colgado de una rama y va lentísimo?
+P|Naturales|¿Cómo se llama la cría del cerdo?|lechón;cochinillo;lechona;cerdito;cochinito|animal|¿Cómo se llama la cría de la gallina?
+P|Naturales|¿Cómo se llama la cría de la oveja?|cordero;borrego;corderito|animal|¿Cómo se llama la cría de la cabra?
+P|Naturales|¿Cómo se llama la cría del lobo?|lobezno;lobato|animal|¿Cómo se llama la cría del ciervo?
+P|Naturales|¿Cómo se llama la casa de las abejas?|colmena;panal|palabra|¿Cómo se llama la casa de las hormigas?
+P|Naturales|¿Cómo se llaman los animales que solo comen carne?|carnívoros|palabra|¿Cómo se llaman los animales que comen de todo?
+P|Naturales|¿Cómo se llaman los animales que tienen columna vertebral?|vertebrados|palabra|¿Cómo se llaman los animales que no tienen columna vertebral?
+P|Naturales|La rana, ¿es reptil, anfibio o mamífero?|anfibio|palabra|La serpiente, ¿es reptil, anfibio o mamífero?
+P|Naturales|El delfín, ¿es pez o mamífero?|mamífero|palabra|El tiburón, ¿es pez o mamífero?
+P|Naturales|¿Cuántas patas tiene un cangrejo, contando las pinzas?|10|num|¿Cuántos brazos tiene un pulpo?
+P|Naturales|¿Cuántos brazos tiene normalmente una estrella de mar?|5|num|¿Cuántas patas tiene una hormiga?
+P|Naturales|¿Qué animal cambia de color para esconderse?|camaleón|animal|¿Qué animal se hace una bola con pinchos?
+P|Naturales|¿Qué animal lleva a su cría en una bolsa y va dando saltos?|canguro|animal|¿Qué animal es blanco y negro y come bambú?
+P|Naturales|¿Qué animal es blanco y negro y come bambú?|panda;oso panda|animal|¿Qué animal es blanco y negro y parece un caballo?
+P|Naturales|¿Qué animal guarda agua o grasa en sus jorobas?|camello;dromedario|animal|¿Qué animal tiene trompa?
+P|Naturales|¿De qué animal sale la lana?|oveja|animal|¿De qué animal sale el jamón?
+P|Naturales|¿Cómo se llama el paso de sólido a líquido?|fusión;derretirse;fundirse|palabra|¿Cómo se llama el paso de líquido a sólido?
+P|Naturales|¿Cómo se llama el paso de líquido a gas?|evaporación;vaporización;ebullición;evaporarse|palabra|¿Cómo se llama el paso de sólido a líquido?
+P|Naturales|¿Con qué órgano pensamos?|cerebro|cosa|¿Con qué órgano respiramos?
+P|Naturales|¿Cuántos pulmones tenemos?|2|num|¿Cuántos corazones tenemos?
+P|Naturales|¿Cuáles son los dientes que tienen punta, como los de los vampiros?|colmillos;caninos|cosa|¿Cuáles son los dientes de atrás, los de masticar?
+P|Naturales|¿Cómo se llama la marca que nos queda en la barriga del cordón?|ombligo|cosa|¿Cómo se llama lo que une la mano con el brazo?
+P|Naturales|¿Qué parte del ojo es la negra del centro?|pupila|cosa|¿Qué parte del ojo es la de color?
+P|Naturales|¿Cómo se llama la parte del ojo que puede ser azul, verde o marrón?|iris|cosa|¿Cómo se llama la parte negra del centro del ojo?
+P|Naturales|¿En qué estación se les caen las hojas a los árboles?|otoño|palabra|¿En qué estación salen las flores?
+P|Naturales|¿En qué mes empieza el verano en España?|junio|palabra|¿En qué mes empieza el invierno en España?
+P|Naturales|¿Cuántos días tiene un año bisiesto?|366|num|¿Cuántos días tiene un año normal?
+P|Naturales|¿Cada cuántos años hay un año bisiesto?|4|num|¿Cuántos días tiene febrero en un año bisiesto?
+P|Naturales|¿Cuánto tarda la Tierra en dar una vuelta sobre sí misma? En horas.|24|num|¿Cuánto tarda la Tierra en dar la vuelta al Sol? En meses.
+P|Naturales|¿Por dónde sale el Sol?|este;por el este|palabra|¿Por dónde se pone el Sol?
+P|Naturales|¿En qué se convierte una uva al secarse?|pasa|cosa|¿Con qué fruta se hace el vino?
+P|Naturales|¿De qué árbol salen las bellotas?|encina;alcornoque;roble|cosa|¿De qué árbol salen las aceitunas?
+P|Naturales|¿De qué árbol salen los piñones?|pino|cosa|¿De qué árbol salen los dátiles?
+P|Naturales|¿Qué sentido usamos con la lengua?|gusto|palabra|¿Qué sentido usamos con la nariz?
+P|Naturales|¿Cuántos sentidos tenemos, según el cole?|5|num|¿Cuántos colores se cuentan en el arcoíris?
+P|Naturales|¿Cuántos colores se dice que tiene el arcoíris?|7|num|¿Cuántas estaciones tiene el año?
+P|Geografía|¿Cuántos océanos hay, según los libros de ahora?|5|num|¿Cuántos puntos cardinales hay?
+P|Geografía|¿Cuál es el océano más grande?|Pacífico|sitio|¿Cuál es el océano más pequeño?
+P|Geografía|¿Cuál es la capital de España?|Madrid|sitio|¿Cuál es la capital de Cataluña?
+P|Geografía|¿Cuál es la capital de Inglaterra?|Londres|sitio|¿Cuál es la capital de Irlanda?
+P|Geografía|¿Cuál es la capital de Andalucía?|Sevilla|sitio|¿Cuál es la capital de Galicia?
+P|Geografía|¿Cuál es la capital de Galicia?|Santiago de Compostela;Santiago|sitio|¿Cuál es la capital de Aragón?
+P|Geografía|¿Cuál es la capital de Aragón?|Zaragoza|sitio|¿Cuál es la capital de Asturias?
+P|Geografía|¿Cuál es la capital de Asturias?|Oviedo|sitio|¿Cuál es la capital de Cantabria?
+P|Geografía|¿Cuál es la capital del País Vasco?|Vitoria;Vitoria-Gasteiz;Gasteiz|sitio|¿Cuál es la capital de Navarra?
+P|Geografía|¿Cuál es la capital de Castilla-La Mancha?|Toledo|sitio|¿Cuál es la capital de La Rioja?
+P|Geografía|¿Cuántas son las islas Canarias, contando La Graciosa?|8|num|¿Cuántas provincias tiene Extremadura?
+P|Geografía|¿Cuál es la isla más grande de las Baleares?|Mallorca|sitio|¿Cuál es la isla más grande de las Canarias?
+P|Geografía|¿Qué mar baña Málaga?|Mediterráneo;mar mediterraneo|sitio|¿Qué océano baña Huelva?
+P|Geografía|¿Qué río pasa por Toledo?|Tajo|sitio|¿Qué río pasa por Valladolid?
+P|Geografía|¿Qué río llega al mar en Oporto?|Duero|sitio|¿Qué río pasa por Córdoba?
+P|Geografía|¿En qué ciudad está la Mezquita con los arcos rojos y blancos?|Córdoba|sitio|¿En qué ciudad está la Alhambra?
+P|Geografía|¿En qué ciudad está la Torre Eiffel?|París|sitio|¿En qué ciudad está el Coliseo?
+P|Geografía|¿En qué ciudad está el Coliseo?|Roma|sitio|¿En qué ciudad está el Big Ben?
+P|Geografía|¿En qué ciudad está la Estatua de la Libertad?|Nueva York;New York|sitio|¿En qué ciudad está el Cristo Redentor?
+P|Geografía|¿En qué país está la torre de Pisa?|Italia|sitio|¿En qué país está la Torre Eiffel?
+P|Geografía|¿De qué país son los canguros?|Australia|sitio|¿De qué país son los pandas?
+P|Geografía|¿De qué país es la bandera con una hoja de arce?|Canadá|sitio|¿De qué país es la bandera blanca con un círculo rojo?
+P|Geografía|¿En qué continente está España?|Europa|sitio|¿En qué continente está China?
+P|Geografía|¿En qué continente está la India?|Asia|sitio|¿En qué continente está Brasil?
+P|Geografía|¿Qué idioma se habla en Brasil?|portugués|palabra|¿Qué idioma se habla en Argentina?
+P|Geografía|¿Qué moneda se usa en Estados Unidos?|dólar|cosa|¿Qué moneda se usa en Inglaterra?
+P|Geografía|¿Cómo se llama un trozo de tierra rodeado de agua por todas partes?|isla|palabra|¿Cómo se llama un trozo de tierra rodeado de agua menos por un lado?
+P|Geografía|¿Cómo se llama un conjunto de islas?|archipiélago|palabra|¿Cómo se llama un conjunto de montañas?
+P|Geografía|¿Cómo se llama el sitio donde nace un río?|nacimiento;manantial;fuente|palabra|¿Cómo se llama el sitio donde un río llega al mar?
+P|Lengua|¿Qué tipo de palabra es «correr»?|verbo|palabra|¿Qué tipo de palabra es «mesa»?
+P|Lengua|¿Qué tipo de palabra es «mesa»?|sustantivo;nombre;nombre comun;sustantivo comun|palabra|¿Qué tipo de palabra es «saltar»?
+P|Lengua|¿Cómo se llama una palabra que significa lo mismo que otra?|sinónimo|palabra|¿Cómo se llama una palabra que significa lo contrario que otra?
+P|Lengua|¿Cuántas vocales hay en español?|5|num|¿Cuántas consonantes tiene la palabra «perro»?
+P|Lengua|¿Cuántas sílabas tiene «paraguas»?|3|num|¿Cuántas sílabas tiene «paragüero»?
+P|Lengua|¿Cuántas sílabas tiene «otorrinolaringólogo»?|8|num|¿Cuántas sílabas tiene «supermercado»?
+P|Lengua|¿Cuál es el plural de «pez»?|peces|palabra|¿Cuál es el plural de «luz»?
+P|Lengua|¿Cuál es el femenino de «toro»?|vaca|animal|¿Cuál es el femenino de «gallo»?
+P|Lengua|¿Cuál es el femenino de «actor»?|actriz|palabra|¿Cuál es el femenino de «emperador»?
+P|Lengua|¿Cuál es el femenino de «yerno»?|nuera|palabra|¿Cuál es el femenino de «suegro»?
+P|Lengua|¿Cuál es el participio de «freír»? Vale cualquiera de los dos.|frito;freído|palabra|¿Cuál es el participio de «escribir»?
+P|Lengua|¿Cuál es el participio de «poner»?|puesto|palabra|¿Cuál es el participio de «abrir»?
+P|Lengua|¿Cómo se llama el signo «;»?|punto y coma|palabra|¿Cómo se llama el signo «…»?
+P|Lengua|¿Cómo se llaman los puntitos que lleva la u de «pingüino»?|diéresis;crema|palabra|¿Cómo se llama el palito que lleva la a de «pájaro»?
+P|Lengua|¿Cómo se llama un grupo de peces?|banco;cardumen;banco de peces|palabra|¿Cómo se llama un grupo de ovejas?
+P|Lengua|¿Cómo se llama un grupo de ovejas?|rebaño|palabra|¿Cómo se llama un grupo de perros de caza?
+P|Lengua|¿Cómo se llama un conjunto de barcos de guerra?|flota;armada;escuadra|palabra|¿Cómo se llama un conjunto de soldados?
+P|Lengua|¿Cómo se llama el que hace zapatos?|zapatero|palabra|¿Cómo se llama el que hace pan?
+P|Lengua|¿Cómo se llama el que corta la carne y la vende?|carnicero|palabra|¿Cómo se llama el que vende pescado?
+P|Lengua|¿Cómo se llama el ruido que hace la oveja?|balido;bee;balar|palabra|¿Cómo se llama el ruido que hace el caballo?
+P|Lengua|¿Cómo se llama la gente de Cádiz?|gaditanos;gaditano;gaditana|palabra|¿Cómo se llama la gente de Málaga?
+P|Lengua|¿Cómo se llama la gente de Huelva?|onubenses;huelveños;choqueros;choquero|palabra|¿Cómo se llama la gente de Jaén?
+P|Lengua|¿Cómo se llama la gente de Jaén?|jiennenses;jienenses;jaeneros;giennenses;jaeneses|palabra|¿Cómo se llama la gente de Huelva?
+P|Lengua|¿Contra qué lucha don Quijote creyendo que son gigantes?|molinos;molinos de viento|cosa|¿Qué se pone don Quijote en la cabeza creyendo que es un yelmo?
+P|Lengua|¿Cómo se llama el carpintero que hace a Pinocho?|Geppetto;Gepeto;Gepetto;Yepeto|persona|¿Cómo se llama el grillo de Pinocho?
+P|Lengua|¿Qué perdió la Cenicienta en la escalera?|zapato;zapato de cristal;zapatito;zapatito de cristal|cosa|¿Qué se comió Blancanieves que estaba envenenado?
+P|Lengua|¿Cuántos eran los enanitos de Blancanieves?|7|num|¿Cuántos eran los cerditos del cuento?
+P|Lengua|¿Con qué construyó su casa el cerdito listo?|ladrillos;ladrillo;piedra;cemento|cosa|¿Con qué construyó su casa el primer cerdito?
+P|Inglés|¿Cómo se dice «jueves» en inglés?|thursday|palabra|¿Cómo se dice «viernes» en inglés?
+P|Inglés|¿Cómo se dice «domingo» en inglés?|sunday|palabra|¿Cómo se dice «sábado» en inglés?
+P|Inglés|¿Cómo se dice «febrero» en inglés?|february|palabra|¿Cómo se dice «enero» en inglés?
+P|Inglés|¿Cómo se escribe el número 8 en inglés?|eight|palabra|¿Cómo se escribe el número 3 en inglés?
+P|Inglés|¿Cómo se escribe el número 15 en inglés?|fifteen|palabra|¿Cómo se escribe el número 50 en inglés?
+P|Inglés|¿Qué color es «purple»?|morado;violeta;lila;purpura|palabra|¿Qué color es «pink»?
+P|Inglés|¿Qué color es «grey»?|gris|palabra|¿Qué color es «brown»?
+P|Inglés|¿Qué animal es un «duck»?|pato|animal|¿Qué animal es un «chicken»?
+P|Inglés|¿Qué animal es un «rabbit»?|conejo|animal|¿Qué animal es un «mouse»?
+P|Inglés|¿Qué animal es un «shark»?|tiburón|animal|¿Qué animal es una «whale»?
+P|Inglés|¿Cuál es el plural de «mouse»?|mice|palabra|¿Cuál es el plural de «foot»?
+P|Inglés|¿Cuál es el plural de «tooth»?|teeth|palabra|¿Cuál es el plural de «man»?
+P|Inglés|¿Qué significa «knife»?|cuchillo|cosa|¿Qué significa «fork»?
+P|Inglés|¿Qué significa «window»?|ventana|cosa|¿Qué significa «door»?
+P|Inglés|¿Qué significa «strawberry»?|fresa|cosa|¿Qué significa «cherry»?
+P|Inglés|¿Qué significa «cheese»?|queso|cosa|¿Qué significa «butter»?
+P|Inglés|¿Qué significa «chair»?|silla|cosa|¿Qué significa «table»?
+P|Inglés|¿Qué significa «snow»?|nieve|cosa|¿Qué significa «rain»?
+P|Inglés|¿Qué significa «shoes»?|zapatos|cosa|¿Qué significa «socks»?
+P|Inglés|¿Qué significa «brother»?|hermano|palabra|¿Qué significa «sister»?
+P|Inglés|¿Qué significa «birthday»?|cumpleaños|palabra|¿Qué significa «Christmas»?
+P|Inglés|¿Qué significa «angry»?|enfadado;enfadada;enojado;cabreado;cabreada|palabra|¿Qué significa «hungry»?
+P|Historia|¿En qué vivían los hombres de la Prehistoria?|cuevas;en cuevas;cavernas|cosa|¿Con qué pintaban los hombres de la Prehistoria?
+P|Historia|¿Cómo llamaban al rey del Antiguo Egipto?|faraón|palabra|¿Cómo llamaban a los que mandaban en Roma, como Augusto o Nerón?
+P|Historia|¿Cómo se llamaban los que luchaban en el circo romano con espadas?|gladiadores|palabra|¿Cómo se llamaban los que escribían en el Antiguo Egipto?
+P|Historia|¿Cuántas carabelas llevaba Colón, según nos contaron en el cole?|3|num|¿Cuántos viajes hizo Colón a América?
+P|Historia|¿Cómo se llamaba la reina que pagó el viaje de Colón?|Isabel;Isabel la Catolica;Isabel I;la reina Isabel;Isabel de Castilla;Isabel I de Castilla|persona|¿Cómo se llamaba el marido de Isabel la Católica?
+P|Historia|¿Cómo se llama la mujer del rey de España?|Letizia;Leticia;Letizia Ortiz|persona|¿Cómo se llama la madre del rey de España?
+P|Historia|¿Cómo se llama la hija mayor de los reyes de España?|Leonor|persona|¿Cómo se llama la hija pequeña de los reyes de España?
+P|Historia|¿Cuántos años tiene un siglo?|100|num|¿Cuántos años tiene un milenio?
+P|Historia|¿En qué siglo estamos?|XXI;21;siglo 21;siglo XXI;el veintiuno;veintiuno|palabra|¿En qué siglo llegó Colón a América?
+P|Historia|¿Qué día es la fiesta de Andalucía? Di el día y el mes.|28 de febrero;28f;28-f;28/2;28-2|palabra|¿Qué día es la Constitución? Di el día y el mes.
+P|Historia|¿Qué día se celebra la fiesta nacional de España? Di el día y el mes.|12 de octubre;12/10;12-10;12 octubre|palabra|¿Qué día es la fiesta de Andalucía? Di el día y el mes.
+P|Historia|¿En qué vivían los reyes y los señores de la Edad Media para defenderse?|castillos;castillo|cosa|¿Qué se ponían los caballeros de la Edad Media para pelear?
+P|Historia|¿Qué se ponían los caballeros de la Edad Media para que no los hirieran?|armadura|cosa|¿Con qué peleaban los caballeros de la Edad Media?
+P|Música|¿Cuántas son las notas musicales?|7|num|¿Cuántas cuerdas tiene un violín?
+P|Música|¿Cuántas cuerdas tiene un violín?|4|num|¿Cuántas cuerdas tiene una guitarra española?
+P|Música|¿Qué nota va antes de re?|do|palabra|¿Qué nota va antes de la?
+P|Música|La trompeta, ¿es de viento, de cuerda o de percusión?|viento;de viento;viento metal|palabra|El tambor, ¿es de viento, de cuerda o de percusión?
+P|Música|¿Qué instrumento tiene teclas blancas y negras?|piano;teclado;organo|cosa|¿Qué instrumento se toca con un arco y se apoya en el hombro?
+P|Música|¿Qué palillos de madera tocan las bailaoras con los dedos?|castañuelas;castañuela;palillos|cosa|¿Qué caja de madera se toca sentado encima en el flamenco?
+P|Música|¿Cómo se llama el dibujo que va al principio del pentagrama?|clave;clave de sol|palabra|¿Cómo se llaman las cinco líneas donde se escriben las notas?
+P|Plástica|¿Qué color sale si mezclas azul y rojo?|morado;violeta;lila;purpura|palabra|¿Qué color sale si mezclas azul y amarillo?
+P|Plástica|¿Qué color sale si mezclas blanco y negro?|gris|palabra|¿Qué color sale si mezclas blanco y rojo?
+P|Plástica|¿Qué color sale si mezclas blanco y rojo?|rosa|palabra|¿Qué color sale si mezclas blanco y negro?
+P|Plástica|¿Cuántos son los colores primarios?|3|num|¿Cuántos colores tiene la bandera de España?
+P|Plástica|¿Con qué se dibuja un círculo perfecto?|compás|cosa|¿Con qué se dibuja una línea recta?
+P|Plástica|¿Cómo se llama lo de doblar papel para hacer figuras?|papiroflexia;origami|palabra|¿Cómo se llama lo de pegar recortes en una cartulina?
+P|Gimnasia|¿Cuántos jugadores de cada equipo hay en la pista en voleibol?|6|num|¿Cuántos jugadores de cada equipo hay en la pista en fútbol sala?
+P|Gimnasia|¿Cuántos jugadores de cada equipo hay en balonmano, contando el portero?|7|num|¿Cuántos jugadores de cada equipo hay en waterpolo, contando el portero?
+P|Gimnasia|¿Cuánto vale una canasta desde lejos, detrás de la línea?|3|num|¿Cuánto vale un tiro libre en baloncesto?
+P|Gimnasia|¿De qué color es la tarjeta que te echa del partido de fútbol?|roja|palabra|¿De qué color es la tarjeta de aviso en el fútbol?
+P|Gimnasia|¿Cuántos minutos dura un partido de fútbol, sin el añadido?|90|num|¿Cuántos minutos dura el descanso de un partido de fútbol?
+P|Gimnasia|¿En qué deporte hay que dejar fuera de combate al otro a puñetazos?|boxeo|palabra|¿En qué deporte se lucha con cinturones de colores y kimono?
+P|Gimnasia|¿Cada cuántos años son las Olimpiadas de verano?|4|num|¿Cuántos colores tienen los anillos olímpicos?
+P|Religión|¿En qué pueblo nació Jesús?|Belén|sitio|¿En qué pueblo se crio Jesús?
+P|Religión|¿Cómo se llamaba el primer hombre, según la Biblia?|Adán|persona|¿Cómo se llamaba la primera mujer, según la Biblia?
+P|Religión|¿Cuántos son los Reyes Magos?|3|num|¿Cuántos son los mandamientos?
+P|Religión|¿Qué Rey Mago se representa con la piel negra?|Baltasar|persona|¿Qué Rey Mago se representa con la barba blanca?
+P|Religión|¿Cuántos son los mandamientos?|10|num|¿Cuántos días estuvo Jesús en el desierto?
+P|Religión|¿Qué fruta dicen que se comieron Adán y Eva?|manzana|cosa|¿De qué se hace el vino de misa?
 E|Mates|¿Cuánto es la raíz cuadrada de 144?|12|num|¿Cuánto es la raíz cuadrada de 196?
 E|Mates|¿Cuánto es la raíz cuadrada de 81?|9|num|¿Cuánto es la raíz cuadrada de 64?
 E|Mates|¿Cuánto es 2 elevado a 5?|32|num|¿Cuánto es 5 al cuadrado?
@@ -792,6 +978,208 @@ E|Gimnasia|¿Cuántos kilómetros tiene un maratón, sin contar los metros?|42|n
 E|Gimnasia|¿En qué deporte se usa un pájaro o volante?|bádminton;badminton|palabra|¿En qué deporte se juega en una pista con paredes de cristal?
 E|Tecnología|¿Qué significa la W de «WWW»?|World Wide Web;world;wide;web;world wide web|palabra|¿Qué significa PC en un ordenador?
 E|Tecnología|¿Cuántos megas tiene un giga, contando en binario?|1024;1000|num|¿Cuántos bits tiene un byte?
+E|Mates|¿Cuánto es la raíz cuadrada de 169?|13|num|¿Cuánto es la raíz cuadrada de 121?
+E|Mates|¿Cuánto es la raíz cúbica de 27?|3|num|¿Cuánto es la raíz cúbica de 8?
+E|Mates|¿Cuánto es 2 elevado a 10?|1024|num|¿Cuánto es 2 elevado a 8?
+E|Mates|¿Cuánto es 10 elevado a 4?|10000|num|¿Cuánto es 10 elevado a 3?
+E|Mates|¿Cuánto es menos 5 menos 8?|-13;menos 13|num|¿Cuánto es menos 5 más 8?
+E|Mates|¿Cuánto es menos 4 al cuadrado, con el menos dentro del paréntesis?|16|num|¿Cuánto es menos 2 al cubo?
+E|Mates|Si x/4 = 9, ¿cuánto vale x?|36|num|Si x/3 = 9, ¿cuánto vale x?
+E|Mates|Si 5x = 2x + 12, ¿cuánto vale x?|4|num|Si 6x = 2x + 12, ¿cuánto vale x?
+E|Mates|¿Cuál es el máximo común divisor de 12 y 18?|6|num|¿Cuál es el mínimo común múltiplo de 3 y 5?
+E|Mates|¿Cuánto es el 30 % de 90?|27|num|¿Cuánto es el 20 % de 90?
+E|Mates|Algo cuesta 80 euros y sube un 10 %. ¿Cuánto cuesta ahora?|88|num|Algo cuesta 80 euros y baja un 10 %. ¿Cuánto cuesta ahora?
+E|Mates|¿Cuánto suman los ángulos de un cuadrado?|360|num|¿Cuánto suman los ángulos de un pentágono?
+E|Mates|¿Cuál es el área de un cuadrado de lado 9?|81|num|¿Cuál es el perímetro de un cuadrado de lado 9?
+E|Mates|¿Cómo se llama el perímetro de un círculo?|circunferencia;longitud de la circunferencia|palabra|¿Cómo se llama la línea que cruza el círculo pasando por el centro?
+E|Mates|¿Cuál es el número primo que va después del 7?|11|num|¿Cuál es el número primo que va después del 13?
+E|Mates|¿Cuánto es 2/3 de 60?|40|num|¿Cuánto es 3/4 de 60?
+E|Mates|¿Cuál es la media de 4, 6 y 11?|7|num|¿Cuál es la media de 3, 5 y 10?
+E|Mates|¿Cómo se llama el valor que más se repite en un conjunto de datos?|moda|palabra|¿Cómo se llama el valor que queda en medio al ordenar los datos?
+E|Mates|Tiras una moneda. ¿Qué probabilidad hay de cara, en porcentaje?|50;50%|num|Tiras dos monedas. ¿Qué probabilidad hay de que salgan dos caras, en porcentaje?
+E|Mates|¿Cuántos litros caben en un metro cúbico?|1000;mil|num|¿Cuántos mililitros caben en un litro?
+E|Mates|¿Cuántos metros cuadrados tiene una hectárea?|10000|num|¿Cuántos metros tiene un kilómetro y medio?
+E|Mates|¿De quién es el teorema de los catetos y la hipotenusa?|Pitágoras;teorema de pitagoras|persona|¿Quién gritó «¡Eureka!» en la bañera?
+E|Física y Química|¿Cuál es el símbolo químico de la plata?|Ag|palabra|¿Cuál es el símbolo químico del cobre?
+E|Física y Química|¿Cuál es el símbolo químico del carbono?|C|palabra|¿Cuál es el símbolo químico del calcio?
+E|Física y Química|¿Cuál es el símbolo químico del helio?|He|palabra|¿Cuál es el símbolo químico del neón?
+E|Física y Química|¿Qué elemento tiene como símbolo Cu?|cobre|cosa|¿Qué elemento tiene como símbolo C?
+E|Física y Química|¿Qué elemento tiene como símbolo Hg?|mercurio|cosa|¿Qué elemento tiene como símbolo H?
+E|Física y Química|¿Qué elemento tiene como símbolo la N?|nitrógeno|cosa|¿Qué elemento tiene como símbolo Na?
+E|Física y Química|¿Qué gas forma la mayor parte del aire?|nitrógeno|cosa|¿Qué gas hace flotar los globos?
+E|Física y Química|¿Qué gas es el CO2?|dióxido de carbono;anhidrido carbonico;bioxido de carbono|cosa|¿Qué gas es el CO?
+E|Física y Química|¿Qué metal es líquido a temperatura ambiente?|mercurio|cosa|¿Qué metal se oxida y se pone naranja?
+E|Física y Química|¿Qué carga tiene un protón?|positiva;+;positivo|palabra|¿Qué carga tiene un neutrón?
+E|Física y Química|¿Qué partícula gira alrededor del núcleo del átomo?|electrón|cosa|¿Qué partícula positiva hay en el núcleo del átomo?
+E|Física y Química|¿En qué unidad se mide la energía en el Sistema Internacional?|julio;joule;julios|palabra|¿En qué unidad se mide la potencia?
+E|Física y Química|¿En qué unidad se mide la potencia de una bombilla?|vatio;watt;watio;vatios;watios|palabra|¿En qué unidad se mide la resistencia eléctrica?
+E|Física y Química|¿En qué unidad se mide el voltaje?|voltio;volt;voltios|palabra|¿En qué unidad se mide la intensidad de la corriente?
+E|Física y Química|¿Con qué aparato se mide la temperatura?|termómetro|cosa|¿Con qué aparato se mide la presión del aire?
+E|Física y Química|¿Qué va más rápido, la luz o el sonido?|luz|palabra|¿Por dónde va más rápido el sonido, por el agua o por el aire?
+E|Física y Química|¿Cuánto tiempo tarda la luz del Sol en llegar a la Tierra, en minutos?|8|num|¿Cuántos kilómetros recorre en media hora un coche que va a 120?
+E|Física y Química|La densidad es la masa dividida entre el…|volumen|palabra|La velocidad es el espacio dividido entre el…
+E|Física y Química|El zumo de limón, ¿es ácido o básico?|ácido|palabra|La lejía, ¿es ácida o básica?
+E|Física y Química|¿Qué fuerza nos mantiene pegados al suelo?|gravedad;la fuerza de la gravedad;gravitatoria|palabra|¿Qué fuerza frena una caja cuando la arrastras por el suelo?
+E|Biología|¿Cuántas costillas tenemos en total?|24|num|¿Cuántas vértebras tiene el cuello?
+E|Biología|¿Qué hueso está en la cabeza y es el único que se mueve?|mandíbula;maxilar inferior|cosa|¿Qué hueso protege el cerebro?
+E|Biología|¿Cómo se llama la articulación que une el brazo con el antebrazo?|codo|cosa|¿Cómo se llama la articulación que une el muslo con la pierna?
+E|Biología|¿Qué células llevan el oxígeno por la sangre?|glóbulos rojos;eritrocitos;hematies|palabra|¿Qué células defienden el cuerpo de las infecciones?
+E|Biología|¿Qué hace que la sangre se corte y salga la costra?|plaquetas|palabra|¿Qué da el color rojo a la sangre?
+E|Biología|¿Cómo se llaman los vasos que llevan la sangre de vuelta al corazón?|venas|cosa|¿Cómo se llaman los vasos que sacan la sangre del corazón?
+E|Biología|¿Qué órgano limpia la sangre y fabrica la orina?|riñón;riñones|cosa|¿Qué órgano guarda la orina?
+E|Biología|¿Qué órgano fabrica la bilis?|hígado|cosa|¿Qué órgano guarda la bilis?
+E|Biología|¿Qué vitamina lleva sobre todo la naranja?|C;vitamina c|palabra|¿Qué vitamina dicen que lleva la zanahoria?
+E|Biología|¿Cómo se llama el pigmento verde de las plantas?|clorofila|palabra|¿Cómo se llama el pigmento que nos pone morenos?
+E|Biología|¿Cómo se llama el pigmento que da color a la piel?|melanina|palabra|¿Cómo se llama el pigmento verde de las plantas?
+E|Biología|Las setas, ¿son plantas, animales u hongos?|hongos|palabra|El coral, ¿es planta o animal?
+E|Biología|¿Qué cromosomas tiene un hombre?|XY;X Y;X e Y|palabra|¿Qué cromosomas tiene una mujer?
+E|Biología|¿Cuántos pares de cromosomas tenemos?|23|num|¿Cuántos cromosomas lleva un espermatozoide?
+E|Biología|¿Qué hormona nos pone a tope cuando nos dan un susto?|adrenalina|palabra|¿Qué hormona nos da sueño por la noche?
+E|Biología|¿Cómo se llama una relación en la que los dos animales salen ganando?|mutualismo;simbiosis|palabra|¿Cómo se llama un bicho que vive a costa de otro?
+E|Biología|¿Cómo se llama la capa más profunda de la Tierra?|núcleo;nucleo interno|palabra|¿Cómo se llama la capa de la Tierra donde vivimos?
+E|Biología|¿Con qué escala se mide la fuerza de un terremoto?|Richter;escala de richter;rigter;ritcher|palabra|¿Cómo se llama el punto de la superficie justo encima de un terremoto?
+E|Biología|¿Cómo se llama el estudio de los fósiles?|paleontología|palabra|¿Cómo se llama el estudio de los terremotos?
+E|Biología|¿Qué tipo de animal es un dinosaurio: reptil, mamífero o anfibio?|reptil|palabra|¿Qué tipo de animal es un pingüino: pez, mamífero o ave?
+E|Geografía|¿Cuál es la capital de Bélgica?|Bruselas|sitio|¿Cuál es la capital de Luxemburgo?
+E|Geografía|¿Cuál es la capital de Austria?|Viena|sitio|¿Cuál es la capital de Hungría?
+E|Geografía|¿Cuál es la capital de Hungría?|Budapest|sitio|¿Cuál es la capital de Rumanía?
+E|Geografía|¿Cuál es la capital de Rumanía?|Bucarest|sitio|¿Cuál es la capital de Bulgaria?
+E|Geografía|¿Cuál es la capital de Suecia?|Estocolmo|sitio|¿Cuál es la capital de Finlandia?
+E|Geografía|¿Cuál es la capital de Finlandia?|Helsinki|sitio|¿Cuál es la capital de Noruega?
+E|Geografía|¿Cuál es la capital de los Países Bajos?|Ámsterdam|sitio|¿Cuál es la capital de Bélgica?
+E|Geografía|¿Cuál es la capital de Rusia?|Moscú|sitio|¿Cuál es la capital de Ucrania?
+E|Geografía|¿Cuál es la capital de Egipto?|El Cairo;Cairo|sitio|¿Cuál es la capital de Túnez?
+E|Geografía|¿Cuál es la capital de la India?|Nueva Delhi;Delhi|sitio|¿Cuál es la capital de Pakistán?
+E|Geografía|¿Cuál es la capital de Corea del Sur?|Seúl|sitio|¿Cuál es la capital de Corea del Norte?
+E|Geografía|¿Cuál es la capital de México?|Ciudad de México;México DF;México D.F.;DF;CDMX|sitio|¿Cuál es la capital de Guatemala?
+E|Geografía|¿Cuál es la capital de Chile?|Santiago de Chile;Santiago|sitio|¿Cuál es la capital de Uruguay?
+E|Geografía|¿Cuál es la capital de Venezuela?|Caracas|sitio|¿Cuál es la capital de Ecuador?
+E|Geografía|¿Cuál es la capital de Ecuador?|Quito|sitio|¿Cuál es la capital de Venezuela?
+E|Geografía|¿Cuál es la capital de Uruguay?|Montevideo|sitio|¿Cuál es la capital de Paraguay?
+E|Geografía|¿Cuál es la capital de Islandia?|Reikiavik;Reykjavik;Reikjavik|sitio|¿Cuál es la capital de Irlanda?
+E|Geografía|¿En qué comunidad autónoma está Ibiza?|Baleares;Islas Baleares|sitio|¿En qué comunidad autónoma está Benidorm?
+E|Geografía|¿En qué país está el Taj Mahal?|India|sitio|¿En qué país está la Gran Muralla?
+E|Geografía|¿En qué país está Casablanca?|Marruecos|sitio|¿En qué país está Estambul?
+E|Geografía|¿En qué país están las pirámides de Guiza?|Egipto|sitio|¿En qué país está Chichén Itzá?
+E|Geografía|¿En qué país está Múnich?|Alemania|sitio|¿En qué país está Salzburgo?
+E|Geografía|¿En qué país está Milán?|Italia|sitio|¿En qué país está Oporto?
+E|Geografía|¿En qué provincia está Ronda?|Málaga|sitio|¿En qué provincia está Úbeda?
+E|Geografía|¿En qué provincia está Úbeda?|Jaén|sitio|¿En qué provincia está Ronda?
+E|Geografía|¿En qué provincia está el desierto de Tabernas?|Almería|sitio|¿En qué provincia está Sierra Nevada, sobre todo?
+E|Geografía|¿En qué comunidad está León?|Castilla y León|sitio|¿En qué comunidad está Albacete?
+E|Geografía|¿En qué isla está el Teide?|Tenerife|sitio|¿En qué isla está Arrecife?
+E|Geografía|¿Cómo se llama el parque de las marismas y los linces, entre Huelva y Sevilla?|Doñana;parque de doñana;coto de doñana|sitio|¿Cómo se llama la sierra de Granada donde se esquía?
+E|Geografía|¿Qué río pasa por Londres?|Támesis|sitio|¿Qué río pasa por Roma?
+E|Geografía|¿Qué río pasa por El Cairo?|Nilo|sitio|¿Qué río pasa por Londres?
+E|Geografía|¿Cuál es el río más caudaloso del mundo?|Amazonas|sitio|¿Cuál es el río más famoso de Egipto?
+E|Geografía|¿Cómo se llama la montaña más alta del mundo?|Everest;monte everest|sitio|¿Cómo se llama la montaña más alta de los Alpes?
+E|Geografía|¿En qué cordillera está el Mont Blanc?|Alpes|sitio|¿En qué cordillera está el Aneto?
+E|Geografía|¿Qué cordillera recorre América del Sur de arriba abajo?|Andes|sitio|¿Qué cordillera separa Europa de Asia?
+E|Geografía|¿Cuál es el país con más habitantes del mundo?|India|sitio|¿Cuál es el segundo país más grande del mundo?
+E|Geografía|¿Qué país de Europa tiene forma de bota?|Italia|sitio|¿Qué país de Europa tiene muchos fiordos?
+E|Geografía|¿Qué línea imaginaria parte la Tierra en norte y sur?|ecuador|palabra|¿Cómo se llama el meridiano cero?
+E|Historia|¿En qué año empezó la Segunda Guerra Mundial?|1939|año|¿En qué año acabó la Primera Guerra Mundial?
+E|Historia|¿En qué año acabó la Guerra Civil española?|1939|año|¿En qué año empezó la Guerra Civil española?
+E|Historia|¿En qué año murió Franco?|1975|año|¿En qué año se casaron los reyes Felipe y Letizia?
+E|Historia|¿En qué año entró España en la Comunidad Económica Europea?|1986|año|¿En qué año entró España en la OTAN?
+E|Historia|¿En qué año llegaron a España los musulmanes?|711|año|¿En qué año conquistaron Granada los Reyes Católicos?
+E|Historia|¿En qué año fue la Expo de Sevilla?|1992|año|¿En qué año fue el Mundial de España?
+E|Historia|¿En qué año empezamos a pagar con euros en la calle?|2002|año|¿En qué año fue la Eurocopa que ganó España con el gol de Torres?
+E|Historia|¿En qué año tiraron las Torres Gemelas?|2001|año|¿En qué año fueron los atentados de Atocha?
+E|Historia|¿Quién era el dictador de la Alemania nazi?|Hitler;Adolf Hitler|persona|¿Quién era el dictador de la Unión Soviética en la Segunda Guerra Mundial?
+E|Historia|¿Quién mandaba en la Unión Soviética en la Segunda Guerra Mundial?|Stalin;Iosif Stalin;Josef Stalin|persona|¿Quién mandaba en el Reino Unido en la Segunda Guerra Mundial?
+E|Historia|¿Qué primer ministro inglés fumaba puros en la Segunda Guerra Mundial?|Churchill;Winston Churchill|persona|¿Qué primera ministra inglesa era la Dama de Hierro?
+E|Historia|¿A qué presidente de Estados Unidos mataron en Dallas en 1963?|Kennedy;John F. Kennedy;JFK;John Kennedy|persona|¿A qué presidente de Estados Unidos mataron en un teatro?
+E|Historia|¿Quién fue el primer hombre que pisó la Luna?|Armstrong;Neil Armstrong|persona|¿Quién fue el segundo hombre que pisó la Luna?
+E|Historia|¿Cómo se llamaba la reina a la que cortaron la cabeza en la Revolución francesa?|María Antonieta|persona|¿Cómo se llamaba el rey al que cortaron la cabeza en la Revolución francesa?
+E|Historia|¿Quién conquistó el Imperio inca?|Pizarro;Francisco Pizarro|persona|¿Quién conquistó el Imperio azteca?
+E|Historia|¿Qué general cruzó los Alpes con elefantes?|Aníbal;Anibal Barca|persona|¿Qué general romano cruzó el Rubicón?
+E|Historia|¿Quién fue el primer emperador de Roma?|Augusto;Octavio;Octavio Augusto;Cesar Augusto|persona|¿De qué emperador dicen que tocaba mientras ardía Roma?
+E|Historia|¿De qué emperador dicen que tocaba la lira mientras ardía Roma?|Nerón|persona|¿Quién fue el primer emperador de Roma?
+E|Historia|¿Cómo llamaban los romanos a España?|Hispania|sitio|¿Cómo llamaban los romanos a Francia?
+E|Historia|¿Cómo llamaban los musulmanes a la península?|Al-Ándalus;Al Andalus;Alandalus|sitio|¿Cómo llamaban los romanos a la península?
+E|Historia|¿Cuál era la capital del Califato de Al-Ándalus?|Córdoba|sitio|¿Cuál fue el último reino musulmán de la península?
+E|Historia|¿Qué barco se hundió en 1912 por un iceberg?|Titanic|cosa|¿Qué dirigible alemán ardió en 1937?
+E|Historia|¿Quién inventó la imprenta?|Gutenberg;Johannes Gutenberg|persona|¿Quién inventó la bombilla, según dicen?
+E|Historia|¿En qué país empezó la Revolución Industrial?|Inglaterra;Reino Unido;Gran Bretaña|sitio|¿En qué país empezó el Renacimiento?
+E|Historia|¿Qué máquina fue la estrella de la Revolución Industrial?|máquina de vapor;vapor;la maquina de vapor|cosa|¿Qué medio de transporte apareció con la máquina de vapor?
+E|Historia|¿En qué ciudad japonesa cayó la primera bomba atómica?|Hiroshima|sitio|¿En qué ciudad japonesa cayó la segunda bomba atómica?
+E|Historia|¿Qué niña judía escribió un diario escondida de los nazis?|Ana Frank;Anne Frank|persona|¿Qué alemán salvó a más de mil judíos con una lista?
+E|Lengua|¿Quién escribió «Don Juan Tenorio»?|Zorrilla;José Zorrilla|persona|¿Quién escribió «La vida es sueño»?
+E|Lengua|¿Quién escribió «La vida es sueño»?|Calderón;Calderón de la Barca;Pedro Calderón de la Barca|persona|¿Quién escribió «Fuenteovejuna»?
+E|Lengua|¿Quién escribió «Fuenteovejuna»?|Lope de Vega;Lope|persona|¿Quién escribió «La Celestina»?
+E|Lengua|¿Quién escribió «El principito»?|Saint-Exupéry;Antoine de Saint-Exupéry;Saint Exupery;Exupery|persona|¿Quién escribió «Alicia en el país de las maravillas»?
+E|Lengua|¿Quién escribió «Hamlet»?|Shakespeare;William Shakespeare|persona|¿Quién escribió «Frankenstein»?
+E|Lengua|¿Quién escribió «Frankenstein»?|Mary Shelley;Shelley|persona|¿Quién escribió «Drácula»?
+E|Lengua|¿Quién escribió «La vuelta al mundo en ochenta días»?|Julio Verne;Verne;Jules Verne|persona|¿Quién escribió «La isla del tesoro»?
+E|Lengua|¿Quién escribió «Harry Potter»?|Rowling;J. K. Rowling;JK Rowling|persona|¿Quién escribió «El señor de los anillos»?
+E|Lengua|¿Quién escribió la «Odisea»?|Homero|persona|¿Quién escribió la «Eneida»?
+E|Lengua|¿De qué provincia era Lorca?|Granada|sitio|¿De qué provincia era Juan Ramón Jiménez?
+E|Lengua|En «Me gusta el chorizo», ¿cuál es el sujeto?|el chorizo;chorizo|palabra|En «Ana come chorizo», ¿cuál es el sujeto?
+E|Lengua|En «La casa es grande», ¿qué función hace «grande»?|atributo|palabra|En «Llegó ayer», ¿qué función hace «ayer»?
+E|Lengua|¿Qué tipo de palabra es «pero»?|conjunción;nexo|palabra|¿Qué tipo de palabra es «desde»?
+E|Lengua|¿Qué tipo de palabra es «desde»?|preposición|palabra|¿Qué tipo de palabra es «aunque»?
+E|Lengua|¿Cómo se llama cuando dos vocales van juntas en la misma sílaba?|diptongo|palabra|¿Cómo se llama cuando dos vocales van juntas pero en sílabas distintas?
+E|Lengua|¿Qué figura es «el viento susurraba mi nombre»?|personificación;prosopopeya|palabra|¿Qué figura es «tus dientes son perlas»?
+E|Lengua|¿Cuántas sílabas tiene un verso octosílabo?|8|num|¿Cuántas sílabas tiene un verso alejandrino?
+E|Lengua|¿Cuál es el pasado de «conducir» para «yo»?|conduje|palabra|¿Cuál es el pasado de «traer» para «yo»?
+E|Lengua|¿Cuál es el gerundio de «leer»?|leyendo|palabra|¿Cuál es el gerundio de «decir»?
+E|Lengua|¿«Ahí», «hay» o «ay»?: «___ que me caigo».|ay|palabra|¿«Ahí», «hay» o «ay»?: «No ___ pan».
+E|Lengua|¿Qué lengua se habla en Galicia además del castellano?|gallego|palabra|¿Qué lengua se habla en Bilbao además del castellano?
+E|Inglés|¿Cuál es el pasado de «see»?|saw|palabra|¿Cuál es el pasado de «say»?
+E|Inglés|¿Cuál es el pasado de «take»?|took|palabra|¿Cuál es el pasado de «make»?
+E|Inglés|¿Cuál es el pasado de «write»?|wrote|palabra|¿Cuál es el pasado de «read»?
+E|Inglés|¿Cuál es el pasado de «teach»?|taught|palabra|¿Cuál es el pasado de «catch»?
+E|Inglés|¿Cuál es el pasado de «come»?|came|palabra|¿Cuál es el pasado de «become»?
+E|Inglés|¿Cuál es el pasado de «sleep»?|slept|palabra|¿Cuál es el pasado de «keep»?
+E|Inglés|¿Cuál es el comparativo de «good»?|better|palabra|¿Cuál es el comparativo de «bad»?
+E|Inglés|¿Cuál es el superlativo de «bad»?|worst;the worst|palabra|¿Cuál es el superlativo de «good»?
+E|Inglés|¿Qué significa «parents»?|padres|palabra|¿Qué significa «relatives»?
+E|Inglés|¿Qué significa «to remember»?|recordar;acordarse|palabra|¿Qué significa «to forget»?
+E|Inglés|¿Qué significa «to borrow»?|pedir prestado;coger prestado;tomar prestado|palabra|¿Qué significa «to lend»?
+E|Inglés|¿Qué significa «umbrella»?|paraguas;sombrilla|cosa|¿Qué significa «raincoat»?
+E|Inglés|¿Qué significa «bookshop»?|librería|sitio|¿Qué significa «library»?
+E|Inglés|¿Qué significa «exit»?|salida|palabra|¿Qué significa «success»?
+E|Inglés|¿Qué significa «success»?|éxito|palabra|¿Qué significa «exit»?
+E|Inglés|¿Qué significa «sensible»?|sensato;sensata|palabra|¿Qué significa «sensitive»?
+E|Inglés|¿Qué significa «nephew»?|sobrino|palabra|¿Qué significa «cousin»?
+E|Inglés|¿Qué significa «lawyer»?|abogado;abogada|palabra|¿Qué significa «nurse»?
+E|Inglés|¿Qué significa «usually»?|normalmente;usualmente;habitualmente;generalmente|palabra|¿Qué significa «always»?
+E|Inglés|¿Qué significa «I don't mind»?|no me importa;me da igual;me da lo mismo|palabra|¿Qué significa «I don't care»?
+E|Inglés|¿Qué significa «it's raining cats and dogs»?|llueve mucho;esta lloviendo mucho;llueve a cantaros;llover a cantaros;esta lloviendo a cantaros;diluvia|palabra|¿Qué significa «a piece of cake» cuando algo es fácil?
+E|Plástica|¿Quién pintó «La maja desnuda»?|Goya;Francisco de Goya|persona|¿Quién pintó «Las hilanderas»?
+E|Plástica|¿Quién pintó «La noche estrellada»?|Van Gogh;Vincent van Gogh|persona|¿Quién pintó «Los nenúfares»?
+E|Plástica|¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel;Michelangelo|persona|¿Quién pintó «La última cena»?
+E|Plástica|¿En qué ciudad nació Picasso?|Málaga|sitio|¿En qué ciudad nació Velázquez?
+E|Plástica|¿En qué museo están Las meninas?|Prado;museo del prado;el prado|sitio|¿En qué museo está el Guernica?
+E|Plástica|¿En qué ciudad está la Sagrada Familia?|Barcelona|sitio|¿En qué ciudad está el museo Guggenheim de España?
+E|Plástica|¿Qué pintora mexicana se pintaba con las cejas juntas?|Frida Kahlo;Frida;Kahlo|persona|¿Qué pintor catalán tenía el bigote de punta?
+E|Plástica|¿Cómo se llama un cuadro con frutas y cosas quietas?|bodegón;naturaleza muerta|palabra|¿Cómo se llama un cuadro en el que el pintor se pinta a sí mismo?
+E|Música|¿Quién compuso «La flauta mágica»?|Mozart|persona|¿Quién compuso la Novena Sinfonía del «Himno de la alegría»?
+E|Música|¿Cuántas corcheas caben en una negra?|2|num|¿Cuántas corcheas caben en una redonda?
+E|Música|¿De qué ciudad eran los Beatles?|Liverpool|sitio|¿De qué país era el grupo ABBA?
+E|Música|¿Cómo se llama la voz más aguda de mujer en un coro?|soprano|palabra|¿Cómo se llama la voz más grave de hombre en un coro?
+E|Música|¿Qué cantaor de la Isla sacó «La leyenda del tiempo»?|Camarón;Camarón de la Isla|persona|¿Qué guitarrista de Algeciras tocaba «Entre dos aguas»?
+E|Gimnasia|¿Cuántos metros mide una vuelta a una pista de atletismo?|400|num|¿Cuántos metros mide una piscina olímpica?
+E|Gimnasia|¿Cuántos metros mide de largo una piscina olímpica?|50|num|¿Cuántos metros mide una vuelta a una pista de atletismo?
+E|Gimnasia|En Roland Garros, ¿cuántos sets tiene que ganar un hombre para llevarse el partido?|3|num|¿Cuántos juegos hacen falta, como poco, para ganar un set de tenis?
+E|Gimnasia|¿A cuántos metros de la portería está el punto de penalti?|11|num|¿A cuántos metros se pone la barrera en una falta de fútbol?
+E|Gimnasia|¿Qué músculo está en la parte de atrás de la pierna, debajo de la rodilla?|gemelo;gemelos;soleo|palabra|¿Qué músculo está delante, en el muslo?
+E|Gimnasia|¿En qué año ganó España el Mundial de fútbol masculino?|2010|año|¿En qué año ganó España el Mundial de fútbol femenino?
+E|Religión|¿En qué monte le dieron las tablas a Moisés?|Sinaí;monte sinai;Horeb|sitio|¿En qué río bautizaron a Jesús?
+E|Religión|¿Qué apóstol negó a Jesús tres veces?|Pedro;San Pedro|persona|¿Qué apóstol no se creyó que había resucitado hasta que lo tocó?
+E|Religión|¿Cuántos días dura la Cuaresma, según dicen?|40|num|¿Cuántos días tardó Dios en crear el mundo, sin contar el descanso?
+E|Religión|¿Qué gigante cayó de una pedrada de David?|Goliat|persona|¿A qué forzudo le cortaron el pelo y perdió la fuerza?
+E|Religión|¿Cómo se llama el libro sagrado del islam?|Corán|cosa|¿Cómo se llama el libro sagrado de los judíos?
+E|Religión|¿A qué ciudad peregrinan los musulmanes al menos una vez en la vida?|La Meca;Meca|sitio|¿A qué ciudad llegan los del Camino de Santiago?
+E|Religión|¿Cuántos sacramentos hay?|7|num|¿Cuántos evangelios hay en la Biblia?
+E|Religión|¿Cuántos evangelios hay en la Biblia?|4|num|¿Cuántos sacramentos hay?
+E|Tecnología|¿Qué significa USB? Di solo la primera palabra, en español o en inglés.|universal|palabra|¿Qué significa PC? En español.
+E|Tecnología|¿Cuántos bits tiene un byte?|8|num|¿Cuántos megas tiene medio giga, contando en binario?
+E|Tecnología|¿Qué salta en el cuadro de la luz cuando hay un cortocircuito?|diferencial;magnetotérmico;automático;plomos;plomillos;limitador;fusible;fusibles|cosa|¿Con qué aparato se mide el voltaje?
+E|Tecnología|¿Qué herramienta se usa para apretar un tornillo?|destornillador;atornillador|cosa|¿Qué herramienta se usa para clavar un clavo?
+E|Tecnología|¿Cómo se llama la rueda con dientes que engancha con otra?|engranaje;piñon;rueda dentada|cosa|¿Cómo se llama la rueda con una cuerda para subir peso?
+E|Tecnología|¿Quién fundó Apple y sacó el iPhone?|Steve Jobs;Jobs|persona|¿Quién fundó Microsoft?
 B|Mates|¿Cuál es la derivada de x²?|2x|palabra|¿Cuál es la derivada de 3x?
 B|Mates|¿Cuál es la derivada de una constante, por ejemplo de 7?|0;cero|num|¿Cuál es la derivada de x?
 B|Mates|¿Cuál es la derivada del seno de x?|cos x;coseno;cosx;cos;coseno de x;cos(x)|palabra|¿Cuál es la derivada del coseno de x?
@@ -885,6 +1273,207 @@ B|Inglés|¿Cuál es el participio de «choose»?|chosen|palabra|¿Cuál es el p
 B|Inglés|¿Qué significa «although»?|aunque|palabra|¿Qué significa «therefore»?
 B|Inglés|¿Qué significa «to give up»?|rendirse;abandonar;dejarlo|palabra|¿Qué significa «to get up»?
 B|Inglés|¿Qué significa «to look forward to»?|tener ganas de;estar deseando;tener ganas;esperar con ilusion;esperar con ganas|palabra|¿Qué significa «to look after»?
+B|Mates|¿Cuál es la derivada de x³?|3x²;3x^2;3x2;3 x al cuadrado;3x al cuadrado|palabra|¿Cuál es la derivada de x⁴?
+B|Mates|¿Cuál es la derivada de 5x?|5|num|¿Cuál es la derivada de 8x?
+B|Mates|¿Qué función es su propia derivada?|e elevado a x;e^x;ex;exponencial;la exponencial;e a la x|palabra|¿Cuál es la derivada del coseno de x?
+B|Mates|¿Cuánto vale el coseno de 0?|1;uno|num|¿Cuánto vale el seno de 0?
+B|Mates|¿Cuánto vale el seno de 30 grados?|0,5;1/2;0.5;un medio|num|¿Cuánto vale la tangente de 45 grados?
+B|Mates|¿Cuánto vale la tangente de 45 grados?|1;uno|num|¿Cuánto vale el seno de 30 grados?
+B|Mates|¿Cuánto vale el logaritmo en base 2 de 8?|3|num|¿Cuánto vale el logaritmo en base 2 de 32?
+B|Mates|¿Cuánto es 4 factorial (4!)?|24|num|¿Cuánto es 3 factorial (3!)?
+B|Mates|¿Cuánto vale seno al cuadrado más coseno al cuadrado del mismo ángulo?|1;uno|num|¿Cuánto vale e elevado a 0?
+B|Mates|¿A qué número se acerca 1/x cuando x se va a infinito?|0;cero|num|¿A qué número se acerca (2x + 1)/x cuando x se va a infinito?
+B|Mates|¿De cuántas maneras se pueden sentar 3 amigos en 3 sillas?|6|num|¿De cuántas maneras se pueden sentar 4 amigos en 4 sillas?
+B|Mates|¿Cuánto vale el determinante de la matriz identidad?|1;uno|num|¿Cuánto vale el determinante de una matriz con dos filas iguales?
+B|Mates|Sacas una carta de una baraja española de 40. ¿Cuántas de las 40 son oros?|10|num|¿Cuántas figuras hay en una baraja española de 40?
+B|Mates|¿Cuál es la pendiente de la recta y = 3x + 2?|3|num|¿Dónde corta al eje y la recta y = 3x + 2?
+B|Mates|¿Cuántas soluciones reales tiene x² = −4?|ninguna;0;cero;no tiene|palabra|¿Cuántas soluciones reales tiene x² = 9?
+B|Mates|¿Cómo se llama la curva que dibuja y = x²?|parábola|palabra|¿Cómo se llama la curva que dibuja y = 1/x?
+B|Mates|¿Cuántos grados son pi medios radianes?|90|num|¿Cuántos grados son dos pi radianes?
+B|Física|¿A qué velocidad va el sonido en el aire, en m/s, más o menos?|340;343|num|¿Cuántos metros por segundo son 72 km/h?
+B|Física|¿Cuántos m/s son 36 km/h?|10|num|¿Cuántos m/s son 72 km/h?
+B|Física|¿Cómo se llama la primera ley de Newton?|inercia;ley de la inercia;de la inercia|palabra|¿Cómo se llama la segunda ley de Newton?
+B|Física|Fuerza es igual a masa por…|aceleración|palabra|El trabajo es igual a la fuerza por…
+B|Física|¿Cómo se llama la energía de algo que se mueve?|cinética;energia cinetica|palabra|¿Cómo se llama la energía de algo que está en alto?
+B|Física|¿Cómo se llama la energía de algo que está en alto?|potencial;energia potencial;potencial gravitatoria|palabra|¿Cómo se llama la energía de algo que se mueve?
+B|Física|¿Quién es el padre de la teoría de la relatividad?|Einstein;Albert Einstein|persona|¿Quién puso a un gato a la vez vivo y muerto?
+B|Física|¿Qué físico puso un gato a la vez vivo y muerto?|Schrödinger;Erwin Schrodinger;Esrodinguer;Schroedinger;Schrodiger|persona|¿De qué físico es el principio de incertidumbre?
+B|Física|¿Qué principio explica que los barcos floten? Di el nombre del griego.|Arquímedes;principio de arquimedes|persona|¿De quién es el principio que usan las prensas hidráulicas?
+B|Física|¿Cómo se llama cuando la luz se desvía al pasar del aire al agua?|refracción|palabra|¿Cómo se llama cuando la luz rebota en un espejo?
+B|Física|¿Cómo se llama la partícula de la luz?|fotón|palabra|¿Cómo se llaman las partículas que forman los protones y los neutrones?
+B|Física|¿De qué están hechos los protones y los neutrones?|quarks;quark;cuarks|palabra|¿De qué está hecha la luz?
+B|Física|¿Cómo se llama el efecto de la sirena que cambia de tono al pasar?|Doppler;efecto doppler|palabra|¿Cómo se llama el efecto que calienta el planeta por culpa del CO2?
+B|Física|¿En qué unidad se mide la presión en el Sistema Internacional?|pascal;pascales|palabra|¿En qué unidad se mide la carga eléctrica?
+B|Física|¿En qué unidad se mide la carga eléctrica?|culombio;coulomb;culombios|palabra|¿En qué unidad se mide la temperatura en el Sistema Internacional?
+B|Física|¿En qué unidad se mide la temperatura en el Sistema Internacional?|kelvin;K|palabra|¿En qué unidad se mide la presión en el Sistema Internacional?
+B|Física|¿Cómo se llama el agujero del espacio del que no sale ni la luz?|agujero negro|palabra|¿Cómo se llama la explosión con la que empezó el universo?
+B|Química|¿Qué ácido es el HCl?|clorhídrico;acido clorhidrico;salfuman;cloruro de hidrogeno|palabra|¿Qué ácido es el HNO3?
+B|Química|¿Qué ácido es el HNO3?|nítrico;acido nitrico|palabra|¿Qué ácido es el HCl?
+B|Química|¿Cuál es la fórmula del metano?|CH4|palabra|¿Cuál es la fórmula del agua oxigenada?
+B|Química|¿Cuál es la fórmula del agua oxigenada?|H2O2|palabra|¿Cuál es la fórmula del ozono?
+B|Química|¿Cómo se llama el enlace de la sal, entre un metal y un no metal?|iónico;enlace ionico|palabra|¿Cómo se llama el enlace que hay dentro de un trozo de hierro?
+B|Química|¿Quién ordenó la tabla periódica?|Mendeléyev;Mendeleiev;Mendeleyev;Mendeleev;Mendelejev|persona|¿Quién descubrió el radio y el polonio?
+B|Química|¿Qué científica ganó dos Nobel, uno de Física y otro de Química?|Marie Curie;Curie;Madame Curie|persona|¿Qué científico explicó la relatividad?
+B|Química|¿Cuál es el número atómico del oxígeno?|8|num|¿Cuál es el número atómico del helio?
+B|Química|¿Cuántos enlaces forma normalmente el carbono?|4|num|¿Cuántos enlaces forma normalmente el oxígeno?
+B|Química|¿Qué es el CH3-CH2-OH que llevan los cubatas?|etanol;alcohol;alcohol etilico|palabra|¿Qué es el ácido acético que llevan las ensaladas?
+B|Química|Si el pH es 2, ¿es ácido o básico?|ácido|palabra|Si el pH es 12, ¿es ácido o básico?
+B|Química|¿Cómo se llama lo que acelera una reacción sin gastarse?|catalizador|palabra|¿Cómo se llama lo que hay al principio de una reacción y se gasta?
+B|Química|¿Qué elemento tiene como símbolo la W?|wolframio;tungsteno;volframio|cosa|¿Qué elemento tiene como símbolo Sn?
+B|Química|¿Qué elemento tiene como símbolo Sn?|estaño|cosa|¿Qué elemento tiene como símbolo la W?
+B|Química|El bronce lleva cobre y otro metal. ¿Cuál?|estaño|cosa|El latón lleva cobre y otro metal. ¿Cuál?
+B|Biología|¿Cuántas células salen de una mitosis?|2|num|¿Cuántas células salen de una meiosis?
+B|Biología|En el ADN, ¿con qué base se une la citosina?|guanina;G|palabra|En el ADN, ¿con qué base se une la timina?
+B|Biología|¿Qué forma tiene el ADN?|doble hélice;helice;espiral;doble espiral|palabra|¿De qué proteína están hechas las uñas y el pelo?
+B|Biología|¿Qué fraile descubrió las leyes de la herencia con guisantes?|Mendel;Gregor Mendel|persona|¿Quién viajó en el Beagle e ideó la evolución?
+B|Biología|¿Qué francés inventó la vacuna contra la rabia?|Pasteur;Louis Pasteur|persona|¿Qué inglés inventó la vacuna contra la viruela?
+B|Biología|¿Cómo se llama la célula nerviosa?|neurona|palabra|¿Cómo se llama el hueco entre dos neuronas?
+B|Biología|¿Cómo se llama el contacto entre dos neuronas?|sinapsis|palabra|¿Cómo se llama la célula nerviosa?
+B|Biología|¿Cómo se llaman las células sin núcleo, como las bacterias?|procariotas;procariota;procarioticas|palabra|¿Cómo se llaman las células con núcleo, como las nuestras?
+B|Biología|El gen de los ojos azules, ¿es dominante o recesivo?|recesivo|palabra|El grupo sanguíneo A, ¿es dominante o recesivo frente al 0?
+B|Biología|¿Qué enfermedad hace que la sangre no se corte bien?|hemofilia|palabra|¿Qué enfermedad sale cuando falta hierro?
+B|Biología|¿Qué enfermedad daba a los marineros por no comer fruta?|escorbuto|palabra|¿Qué enfermedad transmite el mosquito en África?
+B|Biología|¿Qué enfermedad transmite el mosquito Anopheles?|malaria;paludismo|palabra|¿Qué enfermedad daba a los marineros por no comer fruta?
+B|Biología|¿Cuántos huesos tiene el cráneo, sin contar la cara?|8|num|¿Cuántas vértebras tiene el cuello?
+B|Biología|¿Cuántas vértebras tiene el cuello humano, las mismas que el de una jirafa?|7|num|¿Cuántas costillas tenemos en total?
+B|Filosofía|¿De quién era la república gobernada por filósofos?|Platón|persona|¿Quién fue el maestro de Platón?
+B|Filosofía|¿Quién fue el maestro de Platón?|Sócrates|persona|¿Quién fue el alumno más famoso de Platón?
+B|Filosofía|¿Quién decía que el hombre es un lobo para el hombre?|Hobbes;Thomas Hobbes;Plauto|persona|¿Quién dijo que el hombre es bueno por naturaleza?
+B|Filosofía|¿Quién decía que el hombre es bueno por naturaleza?|Rousseau;Jean-Jacques Rousseau|persona|¿Quién decía que el hombre es un lobo para el hombre?
+B|Filosofía|¿Quién escribió «El príncipe», eso de que el fin justifica los medios?|Maquiavelo;Nicolas Maquiavelo|persona|¿Quién escribió «Utopía»?
+B|Filosofía|¿Quién decía «Todo fluye» y que nadie se baña dos veces en el mismo río?|Heráclito|persona|¿Quién decía que todo está hecho de agua?
+B|Filosofía|¿Qué filósofo decía que todo venía del agua?|Tales;Tales de Mileto|persona|¿Qué filósofo decía que todo fluye?
+B|Filosofía|¿De qué filósofo es el superhombre?|Nietzsche;Friedrich Nietzsche|persona|¿De qué filósofo es «El ser y la nada»?
+B|Filosofía|¿Qué francesa escribió «El segundo sexo»?|Simone de Beauvoir;Beauvoir|persona|¿Qué filósofa escribió sobre la banalidad del mal?
+B|Filosofía|¿Quién es el padre del psicoanálisis?|Freud;Sigmund Freud|persona|¿Quién hacía babear a los perros con una campana?
+B|Filosofía|¿Quién hacía babear a los perros con una campana?|Pávlov;Ivan Pavlov;Paulov|persona|¿Quién es el padre del psicoanálisis?
+B|Filosofía|¿Cómo se llama la filosofía de buscar el placer?|hedonismo;epicureismo|palabra|¿Cómo se llama la filosofía de aguantarlo todo sin alterarse?
+B|Filosofía|¿Cómo se llama el que no cree en ningún dios?|ateo;atea|palabra|¿Cómo se llama el que dice que no se puede saber si hay dios?
+B|Filosofía|¿Qué veneno le dieron a Sócrates?|cicuta|cosa|¿Con qué animal se mató Cleopatra, según dicen?
+B|Lengua|¿Quién escribió «La Celestina»?|Fernando de Rojas;Rojas|persona|¿Quién escribió «El libro de buen amor»?
+B|Lengua|¿Quién escribió «El árbol de la ciencia»?|Baroja;Pío Baroja|persona|¿Quién escribió «Niebla»?
+B|Lengua|¿Quién escribió «Campos de Castilla»?|Machado;Antonio Machado|persona|¿Quién escribió «Veinte poemas de amor y una canción desesperada»?
+B|Lengua|¿Quién escribió «Veinte poemas de amor y una canción desesperada»?|Neruda;Pablo Neruda|persona|¿Quién escribió «Campos de Castilla»?
+B|Lengua|¿Quién escribió «Marinero en tierra»?|Alberti;Rafael Alberti|persona|¿Quién escribió «Romancero gitano»?
+B|Lengua|¿Quién escribió «La familia de Pascual Duarte»?|Cela;Camilo José Cela|persona|¿Quién escribió «Los santos inocentes»?
+B|Lengua|¿Quién escribió «Los santos inocentes»?|Delibes;Miguel Delibes|persona|¿Quién escribió «La colmena»?
+B|Lengua|¿Quién escribió «Fortunata y Jacinta»?|Galdós;Benito Pérez Galdós;Pérez Galdós|persona|¿Quién escribió «Los pazos de Ulloa»?
+B|Lengua|¿Quién escribió «Los pazos de Ulloa»?|Pardo Bazán;Emilia Pardo Bazán|persona|¿Quién escribió «Fortunata y Jacinta»?
+B|Lengua|¿Quién escribió «La metamorfosis», lo de despertarse hecho un bicho?|Kafka;Franz Kafka|persona|¿Quién escribió «Crimen y castigo»?
+B|Lengua|¿Quién escribió «1984», lo del Gran Hermano?|Orwell;George Orwell|persona|¿Quién escribió «Un mundo feliz»?
+B|Lengua|¿Quién escribió la «Divina comedia»?|Dante;Dante Alighieri|persona|¿Quién escribió el «Decamerón»?
+B|Lengua|¿Cómo se llama el pueblo de «Cien años de soledad»?|Macondo|sitio|¿En qué ciudad pasa «La Regenta», con nombre inventado?
+B|Lengua|¿Cómo se llama el mozo de «La Celestina» que se enamora de Melibea?|Calisto|persona|¿Cómo se llama la moza de la que se enamora Calisto?
+B|Lengua|¿Qué figura es repetir la misma palabra al empezar cada verso?|anáfora|palabra|¿Qué figura es juntar dos palabras contrarias, como «nieve que quema»?
+B|Lengua|¿Qué figura es «hielo abrasador»?|oxímoron|palabra|¿Qué figura es repetir la misma palabra al empezar cada verso?
+B|Lengua|¿De qué lengua viene casi todo el español?|latín|palabra|¿De qué lengua vienen «almohada» y «aceituna»?
+B|Lengua|¿De qué lengua vienen «almohada», «aceite» y «alcalde»?|árabe|palabra|¿De qué lengua viene casi todo el español?
+B|Lengua|¿Cómo se llama un verso sin rima pero con medida?|blanco;suelto;verso blanco;verso suelto|palabra|¿Cómo se llama un verso sin rima ni medida?
+B|Historia|¿En qué año declaró su independencia Estados Unidos?|1776|año|¿En qué año fue la toma de la Bastilla?
+B|Historia|¿En qué año se aprobó «la Pepa»?|1812|año|¿En qué año fue el Dos de Mayo de Madrid?
+B|Historia|¿En qué año cayó el Imperio romano de Occidente?|476|año|¿En qué año tomaron Constantinopla los turcos?
+B|Historia|¿En qué año cayó Constantinopla en manos de los turcos?|1453|año|¿En qué año cayó el Imperio romano de Occidente?
+B|Historia|¿En qué año dio el golpe Primo de Rivera?|1923|año|¿En qué año se fue Alfonso XIII de España?
+B|Historia|¿En qué año votaron las mujeres por primera vez en unas elecciones generales en España?|1933|año|¿En qué año se aprobó la Constitución de la Segunda República?
+B|Historia|¿En qué año fue el desembarco de Normandía?|1944|año|¿En qué año atacaron Pearl Harbor?
+B|Historia|¿En qué año fue el crac de la Bolsa de Nueva York?|1929|año|¿En qué año acabó la Primera Guerra Mundial?
+B|Historia|¿En qué año cayó la Unión Soviética?|1991|año|¿En qué año fue lo de Chernóbil?
+B|Historia|¿En qué año fue el accidente de Chernóbil?|1986|año|¿En qué año cayó la Unión Soviética?
+B|Historia|¿En qué año expulsaron a los judíos de España?|1492|año|¿En qué año empezaron a expulsar a los moriscos?
+B|Historia|¿Quién lideró la Revolución rusa?|Lenin;Vladimir Lenin|persona|¿Quién era el zar cuando la Revolución rusa?
+B|Historia|¿Quién era el último zar de Rusia?|Nicolás II;Nicolas 2;Nicolas;Nicolas segundo|persona|¿Quién lideró la Revolución rusa?
+B|Historia|¿Quién era presidente del Gobierno cuando entramos en la Comunidad Europea?|Felipe González;González|persona|¿Quién era presidente del Gobierno cuando lo de las Torres Gemelas?
+B|Historia|¿Quién era el presidente de la República cuando empezó la Guerra Civil?|Azaña;Manuel Azaña|persona|¿Quién era el jefe del Gobierno en la Guerra Civil que dijo «Resistir es vencer»?
+B|Historia|¿Qué hija de los Reyes Católicos acabó encerrada en Tordesillas?|Juana la Loca;Juana;Juana I;Juana I de Castilla|persona|¿Qué hija de los Reyes Católicos se casó con Enrique VIII?
+B|Historia|¿Qué rey inglés tuvo seis mujeres?|Enrique VIII;Enrique 8;Enrique octavo|persona|¿Qué rey inglés perdió la cabeza en 1649?
+B|Historia|¿Cómo llamaban al hermano de Napoleón que pusieron de rey en España?|Pepe Botella;José Bonaparte;Jose I;Jose I Bonaparte;Jose Napoleon|persona|¿Qué rey volvió a España al irse José Bonaparte?
+B|Historia|¿Qué rey volvió a España y se cargó la Constitución de Cádiz?|Fernando VII;Fernando 7;Fernando septimo|persona|¿Qué hija de Fernando VII fue reina?
+B|Historia|¿Cuál era la dinastía de los reyes de España antes de los Borbones?|Austrias;Habsburgo;los austrias;casa de austria;Austria|palabra|¿Cuál es la dinastía de Felipe VI?
+B|Historia|¿Cómo se llama la dinastía del rey de España?|Borbón;Borbones;los borbones|palabra|¿Cómo se llamaba la dinastía de Felipe II?
+B|Historia|¿Cómo se llamó la flota de Felipe II que fracasó contra Inglaterra?|Armada Invencible;la invencible;invencible;grande y felicisima armada|palabra|¿Cómo se llamó la batalla naval de 1571 contra los turcos?
+B|Historia|¿En qué palacio vivía Luis XIV?|Versalles|sitio|¿En qué palacio vive el rey de Inglaterra en Londres?
+B|Historia|¿Qué ciudad partieron con un muro en 1961?|Berlín|sitio|¿En qué ciudad se juzgó a los nazis?
+B|Historia|¿En qué ciudad juzgaron a los nazis?|Núremberg|sitio|¿En qué ciudad se firmó la paz de la Primera Guerra Mundial?
+B|Historia|¿Cómo se llamaba la policía secreta nazi?|Gestapo|palabra|¿Cómo se llamaba el espionaje soviético?
+B|Historia|¿Quién lideró la independencia de la India sin violencia?|Gandhi;Mahatma Gandhi;Ghandi|persona|¿Quién pasó 27 años en la cárcel por luchar contra el apartheid?
+B|Historia|¿Quién pasó 27 años preso y luego fue presidente de Sudáfrica?|Mandela;Nelson Mandela|persona|¿Quién lideró la independencia de la India sin violencia?
+B|Arte|¿Quién pintó «El jardín de las delicias»?|El Bosco;Bosco;Hieronymus Bosch;Bosch|persona|¿Quién pintó «La rendición de Breda»?
+B|Arte|¿Quién pintó «El entierro del conde de Orgaz»?|El Greco;Greco|persona|¿Quién pintó «El jardín de las delicias»?
+B|Arte|¿Quién pintó «Las señoritas de Avignon»?|Picasso;Pablo Picasso|persona|¿Quién pintó «La persistencia de la memoria»?
+B|Arte|¿Quién pintó «El nacimiento de Venus»?|Botticelli;Boticelli;Sandro Botticelli|persona|¿Quién pintó «La escuela de Atenas»?
+B|Arte|¿Quién pintó «La escuela de Atenas»?|Rafael;Rafael Sanzio|persona|¿Quién pintó «El nacimiento de Venus»?
+B|Arte|¿Quién pintó «La joven de la perla»?|Vermeer;Johannes Vermeer|persona|¿Quién pintó «La ronda de noche»?
+B|Arte|¿Quién pintó «La ronda de noche»?|Rembrandt|persona|¿Quién pintó «La joven de la perla»?
+B|Arte|¿Quién esculpió «El pensador»?|Rodin;Auguste Rodin|persona|¿Quién esculpió «La piedad» del Vaticano?
+B|Arte|¿Quién pintaba latas de sopa y a Marilyn de colores?|Warhol;Andy Warhol|persona|¿Quién pintaba los relojes derretidos?
+B|Arte|¿De qué estilo es «Impresión, sol naciente», de Monet?|impresionismo;impresionista|palabra|¿De qué estilo son los cuadros de Dalí?
+B|Arte|¿De qué estilo eran los cuadros de Dalí?|surrealismo;surrealista|palabra|¿De qué estilo es «Las señoritas de Avignon»?
+B|Arte|¿En qué ciudad está el Partenón?|Atenas|sitio|¿En qué ciudad está el Panteón de Agripa?
+B|Arte|¿Qué arquitecto hizo la Casa Milà, «la Pedrera»?|Gaudí;Antoni Gaudi;Antonio Gaudi|persona|¿Qué arquitecto hizo la Ciudad de las Artes de Valencia?
+B|Arte|¿Qué pintor valenciano es famoso por sus playas llenas de luz?|Sorolla;Joaquin Sorolla|persona|¿Qué pintor malagueño pintó el Guernica?
+B|Geografía|¿Cuál es la capital de Arabia Saudí?|Riad|sitio|¿Cuál es la capital de Catar?
+B|Geografía|¿Cuál es la capital de Filipinas?|Manila|sitio|¿Cuál es la capital de Indonesia?
+B|Geografía|¿Cuál es la capital de Serbia?|Belgrado|sitio|¿Cuál es la capital de Bosnia?
+B|Geografía|¿Cuál es la capital de Bosnia?|Sarajevo|sitio|¿Cuál es la capital de Serbia?
+B|Geografía|¿Cuál es la capital de Eslovaquia?|Bratislava|sitio|¿Cuál es la capital de Eslovenia?
+B|Geografía|¿Cuál es la capital de Bulgaria?|Sofía|sitio|¿Cuál es la capital de Rumanía?
+B|Geografía|¿Cuál es la capital de Bolivia según su Constitución, aunque el Gobierno esté en La Paz?|Sucre|sitio|¿Cuál es la capital de Paraguay?
+B|Geografía|¿Cuál es la capital de Paraguay?|Asunción|sitio|¿Cuál es la capital de Honduras?
+B|Geografía|¿Cuál es la capital de Costa Rica?|San José|sitio|¿Cuál es la capital de Nicaragua?
+B|Geografía|¿Cuál es la capital de Jamaica?|Kingston|sitio|¿Cuál es la capital de la República Dominicana?
+B|Geografía|¿Cuál es la capital de la República Dominicana?|Santo Domingo|sitio|¿Cuál es la capital de Puerto Rico?
+B|Geografía|¿Cuál es la capital de Argelia?|Argel|sitio|¿Cuál es la capital de Libia?
+B|Geografía|¿Cuál es la capital de Senegal?|Dakar|sitio|¿Cuál es la capital de Nigeria?
+B|Geografía|¿Cuál es la capital de Irak?|Bagdad|sitio|¿Cuál es la capital de Siria?
+B|Geografía|¿Cuál es la capital de Afganistán?|Kabul|sitio|¿Cuál es la capital de Pakistán?
+B|Geografía|¿Cuál es la capital de Malta?|La Valeta;Valeta|sitio|¿Cuál es la capital de Chipre?
+B|Geografía|¿Cuál es la capital de Tailandia?|Bangkok|sitio|¿Cuál es la capital de Camboya?
+B|Geografía|¿Qué canal une el Atlántico y el Pacífico?|Panamá;canal de panama|sitio|¿Qué canal une el Mediterráneo y el mar Rojo?
+B|Geografía|¿Qué canal une el Mediterráneo y el mar Rojo?|Suez;canal de suez|sitio|¿Qué canal une el Atlántico y el Pacífico?
+B|Geografía|¿Cuál es el país más largo y estrecho de América del Sur?|Chile|sitio|¿Cuál es el país más grande de América del Sur?
+B|Geografía|¿Cuál es la isla más grande del mundo, sin contar Australia?|Groenlandia|sitio|¿Cuál es la isla más grande del Mediterráneo?
+B|Geografía|¿Cuál es la isla más grande del Mediterráneo?|Sicilia|sitio|¿Cuál es la isla más grande del mundo, sin contar Australia?
+B|Geografía|¿De qué país es Groenlandia?|Dinamarca|sitio|¿De qué país es la isla de Córcega?
+B|Geografía|¿Cuál es el punto más hondo de los océanos? Di la fosa.|Marianas;fosa de las marianas;las marianas|sitio|¿Cuál es la montaña más alta de África?
+B|Geografía|¿Cuál es la montaña más alta de África?|Kilimanjaro;monte kilimanjaro|sitio|¿Cuál es la montaña más alta de América?
+B|Economía|¿Cómo se llama cuando solo una empresa vende algo?|monopolio|palabra|¿Cómo se llama cuando venden algo solo unas pocas empresas?
+B|Economía|¿Qué significan las siglas IRPF? Di solo la primera palabra.|impuesto|palabra|¿Qué significan las siglas TAE? Di solo la primera palabra.
+B|Economía|¿Cómo se llama el impuesto que pagas por heredar?|sucesiones;impuesto de sucesiones;impuesto sobre sucesiones|palabra|¿Cómo se llama el impuesto que pagas al comprar casi cualquier cosa?
+B|Economía|¿Cómo se llama el banco que manda en el euro? Di las siglas.|BCE;banco central europeo|palabra|¿Cómo se llama el fondo que presta dinero a los países? Di las siglas.
+B|Economía|Si hay mucha demanda y poca oferta, ¿el precio sube o baja?|sube|palabra|Si hay mucha oferta y poca demanda, ¿el precio sube o baja?
+B|Economía|¿Quién escribió «La riqueza de las naciones», lo de la mano invisible?|Adam Smith;Smith|persona|¿Quién escribió «El capital»?
+B|Economía|¿Cómo se llama el préstamo para comprar una casa?|hipoteca|palabra|¿Cómo se llama el dinero de más que cobra el banco por prestarte?
+B|Economía|¿Cómo se llama el dinero de más que te cobra el banco por prestarte?|intereses;interes|palabra|¿Cómo se llama el préstamo para comprar una casa?
+B|Latín|¿Qué ciudad sale si lees «amor» al revés?|Roma|sitio|¿Qué ciudad fundaron Rómulo y Remo?
+B|Latín|¿A qué hermano mató Rómulo antes de fundar Roma?|Remo|persona|¿A qué hermano mató Caín?
+B|Latín|¿Qué animal crio a Rómulo y Remo?|loba;una loba|animal|¿Qué animal de tres cabezas guardaba el infierno griego?
+B|Latín|¿Cómo se llamaba el Marte de los griegos, el dios de la guerra?|Ares|persona|¿Cómo se llamaba el Hermes de los romanos?
+B|Latín|¿Cómo se llamaba el Hermes de los romanos, el mensajero con alas en los pies?|Mercurio|persona|¿Cómo se llamaba el Poseidón de los romanos?
+B|Latín|¿Cómo se llamaba la diosa griega de la sabiduría?|Atenea;Atena|persona|¿Cómo se llamaba la diosa griega de la caza?
+B|Latín|¿Qué dios griego mandaba en el infierno?|Hades|persona|¿Qué dios griego mandaba en el Olimpo?
+B|Latín|¿A qué héroe griego solo se le podía hacer daño en el talón?|Aquiles|persona|¿Qué héroe griego hizo doce trabajos?
+B|Latín|¿Qué héroe hizo doce trabajos?|Hércules;Heracles|persona|¿Qué héroe mató al Minotauro?
+B|Latín|¿Qué monstruo tenía serpientes en el pelo y te volvía de piedra?|Medusa;gorgona|persona|¿Qué gigante de un solo ojo dejó ciego Ulises?
+B|Latín|¿Qué regalo de madera les metieron los griegos a los troyanos?|caballo;caballo de troya;un caballo|cosa|¿Qué tejía y destejía Penélope?
+B|Latín|¿Qué significa «alea iacta est»? La ___ está echada.|suerte|palabra|¿Qué significa «errare humanum est»? ___ es humano.
+B|Latín|¿Qué significa «mens sana in corpore sano»? Mente sana en…|cuerpo sano;un cuerpo sano|palabra|¿Qué significa «cogito ergo sum»? Pienso, luego…
+B|Latín|¿Qué significa «a. m.» en la hora? En latín o en español.|ante meridiem;antes del mediodia;antes de mediodia;por la mañana;de la mañana|palabra|¿Qué significa «p. m.» en la hora? En latín o en español.
+B|Inglés|¿Cuál es el participio de «break»?|broken|palabra|¿Cuál es el participio de «speak»?
+B|Inglés|¿Cuál es el participio de «write»?|written|palabra|¿Cuál es el participio de «ride»?
+B|Inglés|¿Cuál es el participio de «fly»?|flown|palabra|¿Cuál es el participio de «grow»?
+B|Inglés|¿Cuál es el participio de «steal»?|stolen|palabra|¿Cuál es el participio de «freeze»?
+B|Inglés|¿Cuál es el participio de «begin»?|begun|palabra|¿Cuál es el participio de «swim»?
+B|Inglés|¿Qué significa «however»?|sin embargo;no obstante|palabra|¿Qué significa «moreover»?
+B|Inglés|¿Qué significa «unless»?|a menos que;a no ser que;salvo que|palabra|¿Qué significa «until»?
+B|Inglés|¿Qué significa «to put off»?|posponer;aplazar;retrasar|palabra|¿Qué significa «to put on»?
+B|Inglés|¿Qué significa «to turn down»? Por ejemplo, un trabajo.|rechazar;decir que no|palabra|¿Qué significa «to turn on»? Por ejemplo, la tele.
+B|Inglés|¿Qué significa «to run out of»?|quedarse sin;quedarse sin algo;acabarse|palabra|¿Qué significa «to run away»?
+B|Inglés|¿Qué significa «to get along with»?|llevarse bien;llevarse bien con|palabra|¿Qué significa «to get over»?
+B|Inglés|¿Qué significa «eventually»?|finalmente;al final;con el tiempo;tarde o temprano|palabra|¿Qué significa «currently»?
+B|Inglés|¿Qué significa «to attend»? No es atender.|asistir;ir a;acudir|palabra|¿Qué significa «to assist»? No es asistir a un sitio.
+B|Inglés|¿Qué significa «stubborn»?|cabezota;terco;testarudo;cabezon;terca|palabra|¿Qué significa «selfish»?
+B|Inglés|¿Qué significa «selfish»?|egoísta|palabra|¿Qué significa «stubborn»?
+B|Inglés|¿Qué significa «mortgage»?|hipoteca|palabra|¿Qué significa «rent»?
 `;
 
 /* Versión Montón. Una pregunta por línea:
@@ -1088,7 +1677,7 @@ acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Aho
 final:["{n}, con ese rebozado no te reconoce ni tu madre.","Lo de {n} no es un filete, es un edredón.","A {n}, que alguien le ponga limón, a ver si espabila."],
 /* La zanahoria, crupier del casino del horno. Siempre amable: ni ironías ni pullas */
 cr_lista:["¿Qué creéis que va a pasar hoy? Apúntamelo.","Dime tus pronósticos, que yo te guardo la lista."],
-cr_una:["¡Me gusta! Con otra más ya vale.","Apuntada. Dime otra."],
+cr_una:["¡Me gusta! Con otra más paga mucho mejor.","Apuntada. Dime otra o pégala ya."],
 cr_vale:["¡Qué buena pinta tiene! Pégala cuando quieras.","Muy bien visto. ¿Otra más o la pegamos?"],
 cr_llena:["¡Lista completa! Qué valiente."],
 cr_pegada:["¡Guardada! No se la enseño a nadie.","Hecho. Ojalá se cumplan todas."],
@@ -1129,11 +1718,11 @@ const ALMA={mucho:["Sois la misma persona con dos móviles.","Compartís neurona
  pv: lo que solo enseña el móvil de cada uno (la pregunta del chopped, la chuleta). */
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
-const REGLAS=3,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
+const REGLAS=4,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
 const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,sube:true,piz:true,pizp:20,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
 /* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
 const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
-let O={...SERIE,...disco.lee("o",{})};if(O.v!==REGLAS){O.v=REGLAS;O.tope=SERIE.tope}
+let O={...SERIE,...disco.lee("o",{})};if(!(O.v>=3))O.tope=SERIE.tope;O.v=REGLAS;
 /* Los de los ejemplos de «Cómo se juega» */
 const EJ={ejl:{n:"Lola",c:2,pts:0},ejc:{n:"Curro",c:4,pts:0},ejr:{n:"Rocío",c:6,pts:0},ejm:{n:"Manu",c:1,pts:0}};
 const pj=id=>P?.pl.find(p=>p.id===id)||EJ[id]||{n:"Alguien",id:"",c:0,pts:0},vivos=()=>P.pl.filter(p=>p.on),cole=()=>P?.modo==="cole";
@@ -1149,7 +1738,7 @@ const mesaNueva=modo=>{P={v:REGLAS,modo,f:"sala",t:1,k:0,pl:[],fuera:[],r:0,x:{}
 /* La meta recomendada, si no se ha elegido a mano (tope 0). En Cole lo que se gana no depende de cuántos seáis; en Montón, cuantos más, más puntos por ronda */
 const metaDe=(n,m=P?.modo)=>m==="cole"||n<5?25:n<8?40:60;
 const ajustes=()=>{P.x=Object.fromEntries(Object.keys(SERIE).map(k=>[k,O[k]]));if(!O.gam)for(const k of['comb','dir','piz','rul'])P.x[k]=false;P.x.tope||=metaDe(P.pl.length)};
-function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",hola:0,vt:{},prox:2+dado(2),cr:0,lp:0,dif:0,fin:0,cola:[]});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
+function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:false,bo:{},pv:{},gan:null,q:null,pz:"",rev:false,burr:[]});Object.assign(H,{ru:{},rb:{},ot:{},hist:{},coi:{},chu:{},cho:null,uch:"",hola:0,vt:{},prox:2+dado(2),cr:0,lp:0,dif:0,fin:0,cola:[],cobr:false,mesa:{tod:0,nad:0}});P.pl.forEach(p=>{p.pts=INICIO;p.chu=0})}
 
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
@@ -1157,7 +1746,7 @@ const packs=()=>{const l=["C","K","B","A"].filter(k=>P.x[k]);return l.length?l:[
 /* Cada vez más difícil (ajuste): según lo que lleve quien va ganando, de casi todo primaria a casi todo bachiller, pasando por la ESO. Nunca vuelve atrás */
 function nivelQ(){const m=Math.max(0,...P.pl.map(p=>p.pts)),x=H.dif=Math.min(1,Math.max(H.dif||0,(m-INICIO)/Math.max(1,P.x.tope-INICIO))),p=Math.max(0,.7-x),b=.05+.75*x**1.3,r=Math.random();return r<p?"P":r<p+b?"B":"E"}
 function saca(){const l=cole()?LCOLE:LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=cole()&&P.x.sube?nivelQ():uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
- if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>420)H.us=H.us.slice(-300);disco.pon("us",H.us);return x}
+ if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>1400)H.us=H.us.slice(-1000);disco.pon("us",H.us);return x}
 /* Al chopped, casi siempre una parecida para que su respuesta cuele como fallo; a veces, una bestia del mismo tipo */
 function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(cole()?LCOLE:LMON.filter(x=>packs().includes(x.pk))).filter(x=>x.ti===q.ti&&x.t!==q.t&&x.t!==q.c&&!(cole()&&acierta(q,x.r[0])));return l.length?uno(l):{...q,t:q.c||q.t}}
 
@@ -1237,7 +1826,7 @@ function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entri
 const suma=(g,i,n)=>{const p=pj(i),a=p.pts=+p.pts||0;n=+n||0;const d=r1((p.pts=Math.max(0,r1(a+n)))-a);g[i]=r1((g[i]||0)+d);if(!g[i])delete g[i];return d};
 function trasAbrir(){const g=P.gan={},cero=i=>pj(i).pts<=0,fia=Object.fromEntries(P.pl.map(p=>[p.id,cero(p.id)]));for(const y of P.rows)if(y.pt)for(const i of y.ids)suma(g,i,y.pt);
  if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const x=H.ap[i];paga(g,i,P.pz,!!x[0]===!f,x,P.cu[x[0]],fia[i])}for(const i of H.no||[])if(P.pl.some(p=>p.id===i)){P.rdir.push({de:i,a:P.pz,ok:false,no:1,g:suma(g,i,-1)})}if(f){suma(g,P.pz,-1);P.emp=[P.pz]}return resultado()}
- if(!P.rev)for(const p of vivos())apunta(p.id,P.sa.includes(p.id));
+ if(!P.rev){for(const p of vivos())apunta(p.id,P.sa.includes(p.id));H.mesa??={tod:0,nad:0};if(!P.sa.length)H.mesa.nad++;else if(vivos().every(p=>P.sa.includes(p.id)))H.mesa.tod++}
  for(const de in H.d){const x=H.d[de];if(!x||!P.pl.some(p=>p.id===de))continue;paga(g,de,x[0],P.sa.includes(x[0]),x,P.cu[x[0]],fia[de])}
  if(P.rev)return resultado();
  if(!P.ven){if(!P.sa.length){P.nadie=true;return resultado()}if(P.sa.length===1||!conSar())return empanaos(P.sa)}
@@ -1261,7 +1850,7 @@ const maximo=()=>Math.max(0,...P.pl.map(p=>p.pts)),minimo=()=>Math.min(...P.pl.m
 function sigue(){const c=H.cho,fin=maximo()>=P.x.tope;if(c?.caz||P.ven===1||fin){const v=P.ven;if(v){P.ven=0;H.prox=P.r+2+dado(3);H.cho=null;if(c&&!c.caz&&pj(c.id).id){if(c.pts)pj(c.id).pts=r1(pj(c.id).pts+c.pts);return escena("cuela",{da:{de:c.id,n:2},re:c},30)}}}finRonda()}
 /* Cuándo sale la ruleta: al llegar alguien al 25, al 50 o al 75 % de la meta */
 const saleR=(x=P.x,t=x.tope)=>r1(t*(x.rulc||50)/100),cuantoR=(x=P?.x||O)=>({25:"una cuarta parte",75:"tres cuartas partes"})[x.rulc]||"la mitad";
-const finRonda=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&!P.nor&&maximo()>=saleR()?P.x.rul1?ruleta():escena("otra",{},25):ronda();
+const finRonda=()=>{const i=!H.cobr&&porCobrar();return i?cobra(i):finRonda1()},finRonda1=()=>maximo()>=P.x.tope?escena("acaba",{burr:P.burr}):P.x.rul&&!P.tir&&!P.nor&&maximo()>=saleR()?P.x.rul1?ruleta():escena("otra",{},25):ronda();
 
 /* ── La ruleta del horno ── Se abre una vez por partida, cuando alguien llega a la parte de la meta que diga el ajuste. Juegan todos.
  Es una ruleta europea de verdad (37 casillas), con el tapete entero, y paga como las de verdad.
@@ -1293,22 +1882,8 @@ function recuento(){H.ot??={};const l=vivos(),s=l.filter(p=>H.ot[p.id]).length,q
 /* La primera también se vota. Si sale que no, no se vuelve a preguntar en toda la partida */
 const trasVoto=()=>{if(P.vot.ok)return ruleta();if(!P.tir)P.nor=1;finRonda()};
 /* Quien gana unos puntos se los quita a los demás. r: {id:n} o null (al azar, si no contesta) */
-function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let i=0;i<n;i++){const x=uno(l);r[x]=(r[x]||0)+1}}const g={};suma(g,de,n);for(const i in r)suma(g,i,-r[i]);tapa();const cb=P.f==="cobro";escena("regalo",{gan:g,cb,qu:r})}
+function reparte(r){const{de,n}=P.da,l=P.pl.filter(p=>p.id!==de).map(p=>p.id);if(!r){r={};for(let q=n,t=trozo(n);q>1e-9;q=r1(q-t)){const x=uno(l);r[x]=r1((r[x]||0)+Math.min(t,q))}}const g={};suma(g,de,n);for(const i in r)suma(g,i,-r[i]);tapa();const cb=P.f==="cobro"&&!!H.cobr;escena("regalo",{gan:g,cb,qu:r})}
 
-/* ── Las combinadas: la lista de la compra ──
- Pronóstico: [tipo, id, n, id2]. PESO dice lo difícil que es cada uno. */
-const PESO={seg:{2:1,3:2,4:3},tot:{3:1,5:2,8:3},lim:{3:1,5:2},emp:{2:1,3:2,4:3},pri:{1:1,3:2},cho:2,mas:1,fin:2};
-const peso=([k,,n])=>typeof PESO[k]==="number"?PESO[k]:PESO[k]?.[n]||0,vale=l=>{const s=l.reduce((a,x)=>a+peso(x),0);return l.length<2?0:s<=3?2:s<=5?3:4};
-function legal(l,de){if(!Array.isArray(l)||l.length>4||l.length===1)return false;const hay=i=>i!==de&&P.pl.some(p=>p.id===i),v=new Set;return l.every(x=>{const c=Array.isArray(x)&&x.join();if(!c||v.has(x[0]+x[1]+(x[3]||""))||!peso(x)||!hay(x[1])||x[0]==="mas"&&(!hay(x[3])||x[3]===x[1])||x[0]==="pri"&&!cole()||x[0]==="cho"&&!P.x.chop)return false;v.add(x[0]+x[1]+(x[3]||""));return true})}
-function estado([k,id,n,id2],fin){const h=(H.hist[id]||[]),p=P.pl.find(x=>x.id===id);if(!p||fin&&!p.on)return[1,n||1];const o=(c,m)=>[c>=m?1:fin?-1:0,Math.min(c,m)];
- if(k==="seg"){let m=0,c=0;for(const x of h){c=x.f?c+1:0;m=Math.max(m,c)}return[m>=n?1:fin?-1:0,m>=n?n:c]}
- if(k==="tot")return o(h.filter(x=>x.f).length,n);if(k==="emp")return o(h.filter(x=>x.e).length,n);if(k==="pri")return o(h.filter(x=>x.f&&x.n==="P").length,n);if(k==="cho")return o(h.filter(x=>x.z).length,1);
- if(k==="lim"){const l=h.slice(0,n);return l.some(x=>x.f)?[-1,0]:l.length>=n?[1,n]:[fin?-1:0,l.length]}
- if(k==="mas")return[fin?p.pts>pj(id2).pts?1:-1:0,0];if(k==="fin")return[fin?p.pts===minimo()&&p.pts<maximo()?1:-1:0,0];return[0,0]}
-function boletos(fin){for(const i in P.bo){const b=P.bo[i];if(b.roto||b.cer||!P.pl.some(p=>p.id===i))continue;b.es=b.l.map(x=>estado(x,fin));if(!fin&&b.es.some(e=>e[0]<0)){b.roto=P.r;suma(P.gan??={},i,-b.v);P.rotos.push(i)}}}
-const cerrable=b=>b&&!b.roto&&!b.cer&&P.r>2&&b.es.filter(e=>e[0]>0).length>=Math.ceil(b.l.length/2);
-function cobros(){if(!H.cobr){H.cobr=true;boletos(true);H.cola=mezcla(Object.keys(P.bo).filter(i=>!P.bo[i].roto&&P.pl.some(p=>p.id===i)));P.rotos=[]}
- const i=H.cola.shift();if(!i){H.cobr=false;return final()}const b=P.bo[i],g=b.cer||b.es.every(e=>e[0]>0),n=b.cer?b.v>>1:b.v;P.gan={};if(!g){suma(P.gan,i,-n);b.roto=99}else b.ok=1;escena("cobro",{da:{de:i,n},gana:g},g?45:0)}
 function final(){P.ordf=[...P.pl].sort((a,b)=>a.pts-b.pts||a.n.localeCompare(b.n)).map(p=>p.id);P.tapa=false;notas();escena("final")}
 function notas(){P.bol={};if(cole())for(const p of P.pl){const m={};for(const h of H.hist[p.id]||[])if(!h.c){const a=m[h.as]??=[0,0];a[1]++;if(!h.f)a[0]++}P.bol[p.id]=Object.entries(m).map(([a,[b,t]])=>[a,Math.round(b/t*10),b,t])}
  P.alm=[];if(!cole()){const l=P.pl.map(p=>p.id);for(const a of l)for(const b of l)if(a<b)P.alm.push([a,b,H.coi[a+b]||0]);P.alm.sort((a,b)=>b[2]-a[2])}}
@@ -1321,7 +1896,7 @@ const CHU=[3000,5000,5000],daTiempo=(fin,m=0)=>!fin||fin-Date.now()>=CHU[0]+CHU[
 function mirones(){let c=false;for(const x of H.chs||[]){const e=Date.now()-x.t0,q=pj(x.a),cu=P.pv[x.de]?.cu,av=P.pv[x.a];if(!cu)continue;if(cu[2]===2){if(!q.ok&&H.resp[x.a]&&!x.ya&&Date.now()-Math.max(x.c||0,H.wt||0)>CHU[2]){x.ya=1;q.ok=true;c=true}continue}const st=e<CHU[0]?0:e<CHU[0]+CHU[1]&&(!H.fin||H.fin-Date.now()>CHU[2])?1:2,tx=st===1?(q.ok?H.resp[x.a]:H.w[x.a]??H.resp[x.a])||"":"";
  if(cu[1]!==tx||cu[2]!==st){P.pv[x.de]={...P.pv[x.de],cu:[x.a,tx,st]};if(av)P.pv[x.a]={...av,avs:{...av.avs,[x.de]:st}};if(st===2){x.c=Date.now();q.ok=false}c=true}}return c}
 function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
- if(f==="lista"&&!p.ok&&a.bo&&legal(a.bo,m.id)){if(a.bo.length)P.bo[m.id]={l:a.bo,v:vale(a.bo),es:a.bo.map(()=>[0,0])};p.ok=true;return 1}
+ if(f==="lista"&&!p.ok&&a.bo&&legal(a.bo,m.id)&&(!a.bo.length||cabe(p,a.bm))){if(a.bo.length)P.bo[m.id]={l:a.bo,m:a.bm,c:precio(a.bo),v:premio(a.bo,a.bm),es:a.bo.map(()=>[0,0])};p.ok=true;return 1}
  if(f==="preg"||f==="pizarra"&&m.id===P.pz){let c;
   if(a.r&&H.rn[m.id]!==a.r[1]){H.rn[m.id]=a.r[1];const t=limpia(a.r[0],60);if(t){H.resp[m.id]=H.q.ti==="gente"&&!hay(t)?"":t;if(f==="pizarra")return abre(),1;p.ok=true;c=1}}
   if(f==="preg"&&typeof a.w==="string"&&P.pv[m.id]?.av&&H.w[m.id]!==limpia(a.w,60)){H.w[m.id]=limpia(a.w,60);H.wt=Date.now()}
@@ -1334,8 +1909,8 @@ function jugada(m,a){const p=pj(m.id),f=P.f,hay=i=>P.pl.some(x=>x.id===i);
  if(f==="otra"&&!p.ok&&a.ot!=null){H.ot[m.id]=a.ot?1:0;p.ok=true;return 1}
  if(f==="abre"&&valen()&&Array.isArray(a.va)){H.va[m.id]=a.va.filter(i=>i!==m.id&&P.sa.includes(i));if(validez())return 1}
  if(f==="vota"&&(!p.ok||!P.ven)&&Array.isArray(a.v)&&(P.ven||vota1(m.id))){const x=vota1(m.id)&&P.sa.includes(a.v[0])&&a.v[0]!==m.id?a.v[0]:"",y=P.ven&&hay(a.v[1])&&a.v[1]!==m.id?a.v[1]:"";H.v??={};/* sin chopped se puede cambiar el voto hasta que estén todos */if(p.ok&&(H.v[m.id]?.[0]===x||!x))return;H.v[m.id]=[x,y];p.ok=true;return 1}
- if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=a.da[i]|0;s+=r[i]}if(s===P.da.n)return reparte(r),1}
- if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){P.bo[m.id].cer=1;return 1}
+ if((f==="cuela"||f==="cobro"&&P.gana)&&m.id===P.da.de&&a.da){const r={};let s=0;for(const i in a.da)if(i!==m.id&&hay(i)&&a.da[i]>0){r[i]=r1(+a.da[i]);s=r1(s+r[i])}if(s===P.da.n)return reparte(r),1}
+ if(f==="res"&&a.cer&&cerrable(P.bo[m.id])){const b=P.bo[m.id];b.v=oferta(b);b.cer=b.ok=1;H.cola.push(m.id);return 1}
  if(a.sig&&Date.now()-H.t0>(f==="abre"?600+P.rows.length*500:f==="gira"?9000:f==="recuento"?2200:900)){
   if(f==="abre")return trasAbrir(),1;if(f==="sarten")return aFreir(),1;if(f==="res")return sigue(),1;if(f==="gira")return trasGiro(),1;if(f==="recuento")return trasVoto(),1;if(f==="regalo")return P.cb?cobros():finRonda(),1;if(f==="acaba")return cobros(),1;if(f==="cobro"&&!P.gana)return cobros(),1;if(f==="final")return escena("notas"),1}}
 
@@ -1354,6 +1929,66 @@ function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if(c)cambio()}
 setInterval(()=>{if(!sec)return;habla();if(host&&P){let c=false;for(const p of P.pl){const on=p.id===yo||Date.now()-(H.vis[p.id]||0)<15000;if(p.on!==on){p.on=on;c=true}}if(c){mira();cambio()}else emite()}},2500);
 setInterval(()=>{if(!host||!P)return;if(H.fin&&Date.now()>H.fin){vence();cambio()}else if(P.f==="preg"&&H.chs?.length&&mirones()){mira();cambio()}},200);
+
+/* ══ Las combinadas: la lista de la compra ══
+   Cada uno apunta de 1 a 6 cosas que cree que van a pasar y se juega fichas a que salen todas. Se elige de quién, qué, cuántas veces y si es «o más», «justo» o «como mucho».
+   Pronóstico: [qué, de quién ("*" es la mesa entera), cuántos, cómo (1 o más, 0 justo, -1 como mucho), extra (asignatura, nivel u otra persona)].
+   PRON: d si se puede elegir el cómo; n [mínimo, máximo, con cuál empieza, de cuánto en cuánto]; x qué extra lleva; m si es de la mesa; c si solo es de Cole; fin si no se sabe hasta el final */
+const PRON={tot:{d:1,n:[1,15,5,1]},aci:{d:1,n:[1,20,6,1]},seg:{n:[2,8,2,1]},ace:{n:[2,10,3,1]},lim:{n:[1,10,3,1]},niv:{c:1,d:1,n:[1,8,2,1],x:"n"},asi:{c:1,d:1,n:[1,4,1,1],x:"a"},piz:{c:1},emp:{d:1,n:[1,8,2,1]},cho:{},pto:{d:1,n:[5,80,15,5],fin:1},gan:{fin:1},fin:{fin:1},mas:{x:"p",fin:1},
+ tod:{m:1,d:1,n:[1,6,1,1]},nad:{m:1,d:1,n:[1,8,1,1]},dur:{m:1,d:1,n:[5,40,15,1]}};
+const ASIG=[...new Set(LCOLE.map(q=>q.as))].filter(a=>LCOLE.filter(q=>q.as===a).length>=8).sort((a,b)=>a.localeCompare(b));
+const sirve=k=>!(PRON[k].c&&!cole()||k==="cho"&&!P.x.chop||k==="piz"&&!P.x.piz||["tod","nad"].includes(k)&&P.pl.length<3);
+/* ¿Ha salido ya? [1 sí, 0 todavía no se sabe, -1 no; cuántas lleva]. h: lo que ha ido fallando y acertando esa persona; c: cómo va la mesa */
+function va([k,,n,d,x],h,fin,c){const cu=v=>d>0?[v>=n?1:fin?-1:0,Math.min(v,n)]:[v>n?-1:fin?d<0||v===n?1:-1:0,v],si=(b,v=0)=>[b?1:fin?-1:0,v],al=b=>[fin?b?1:-1:0,0],q=f=>{let t=0;for(const y of h)if(f(y))t++;return t},ra=f=>{let m=0,s=0;for(const y of h){s=!!y.f===f?s+1:0;if(s>m)m=s}return[m>=n?1:fin?-1:0,m>=n?n:s]};
+ switch(k){case"tot":return cu(q(y=>y.f));case"aci":return cu(q(y=>!y.f));case"niv":return cu(q(y=>y.f&&y.n===x));case"asi":return cu(q(y=>y.f&&y.as===x));case"emp":return cu(q(y=>y.e));case"seg":return ra(true);case"ace":return ra(false);
+  case"lim":{for(let i=0;i<Math.min(n,h.length);i++)if(h[i].f)return[-1,0];return h.length>=n?[1,n]:[fin?-1:0,h.length]}
+  case"piz":return si(q(y=>y.p&&y.f));case"cho":return si(q(y=>y.z));case"pto":return fin?[d>0?c.p>=n?1:-1:d<0?c.p<=n?1:-1:Math.round(c.p)===n?1:-1,0]:[0,0];
+  case"gan":return al(c.p===c.mx);case"fin":return al(c.p===c.mn&&c.p<c.mx);case"mas":return al(c.p>c.q);case"tod":return cu(c.tod);case"nad":return cu(c.nad);case"dur":return cu(c.r)}return[0,0]}
+/* Cómo va en la partida de verdad */
+const estado=(x,fin)=>va(x,H.hist[x[1]]||[],fin,{p:pj(x[1]).pts,q:pj(x[4]).pts,mx:maximo(),mn:minimo(),r:P.r,tod:H.mesa?.tod||0,nad:H.mesa?.nad||0});
+const falta1=l=>l.some(x=>[x[1],...(PRON[x[0]].x==="p"?[x[4]]:[])].some(i=>i!=="*"&&!P.pl.some(p=>p.id===i&&p.on)));
+function legal(l,de){if(!Array.isArray(l)||l.length>6)return false;const hay=i=>i!==de&&P.pl.some(p=>p.id===i),v=new Set;return l.every(x=>{const k=Array.isArray(x)&&x[0],o=Object.hasOwn(PRON,k)&&PRON[k];if(!o||!sirve(k)||v.has(clave3(x)))return false;v.add(clave3(x));const[,id,n,d,e]=x;
+ return(o.m?id==="*":hay(id))&&(o.n?Number.isInteger(n)&&n>=o.n[0]&&n<=o.n[1]:n===0)&&(o.d?[1,0,-1].includes(d):d===1)&&(o.x==="n"?["P","E","B"].includes(e):o.x==="a"?ASIG.includes(e):o.x==="p"?P.pl.some(p=>p.id===e)&&e!==id:e==="")})}
+const clave3=x=>x[0]+x[1]+x[4];
+
+/* ── Lo que paga ──
+   Se juegan en un momento un montón de partidas de mentira con los que sois y los ajustes que hay, y se mira en cuántas sale todo lo apuntado a la vez.
+   Así paga según lo difícil que sea de verdad, y dos cosas que van juntas (fallar 5 y fallar 3 seguidas) no se pagan como si no tuvieran que ver.
+   Salen las mismas partidas en todos los móviles porque el azar arranca de lo mismo */
+const SIM=900;let mun=null;
+function mundo(){const ids=P.pl.map(p=>p.id),x=P.x,cl=P.modo+ids.join()+JSON.stringify(x);if(mun?.cl===cl)return mun;let s=7;for(const c of cl)s=Math.imul(s,31)+c.charCodeAt(0)|0;
+ const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},C=cole(),M={},as={};for(const n of"PEB")as[n]=LCOLE.filter(q=>q.n===n).map(q=>q.as);
+ return mun={cl,ids,az,C,x,as,l:[],precios:{},nota:(f,n,a,e,p,z)=>M[f+n+a+e+p+z]??={f,n,as:a,e,p,z}}}
+function juega1(m){const{az,C,x,ids}=m,N=ids.length,h=ids.map(()=>[]),pt=ids.map(()=>INICIO),u=ids.map(()=>.55+.9*az()),top=x.tope;let r=0,tod=0,nad=0,dif=0,lp=0,ven=0,prox=2+(az()*2|0),rul=x.rul?top*(x.rulc||50)/100:1e9;const su=(i,n)=>{pt[i]=Math.max(0,pt[i]+n)};
+ while(Math.max(...pt)<top&&r<60){r++;let n="",a="";if(C){if(x.sube){dif=Math.min(1,Math.max(dif,(Math.max(...pt)-INICIO)/(top-INICIO)));const p=Math.max(0,.7-dif),b=.05+.75*dif**1.3,q=az();n=q<p?"P":q<p+b?"B":"E"}else n="PEB"[az()*3|0];a=m.as[n][az()*m.as[n].length|0]}
+  if(x.chop&&N>2&&!ven&&r>=prox){ven=x.vent}const f=i=>az()<Math.min(.95,(C?DIF[n]:.36)*u[i])?1:0,val=C?x.pri?NPT[n]:1:0;
+  /* lo que se gana y se pierde apostando por el camino, a ojo */
+  const jue=(i,q)=>{if(az()<q){const b=Math.min(4,Math.max(pt[i],1),.5+az()*3);su(i,az()<.44?b*1.15:-b)}};
+  if(C&&x.piz&&!ven&&r>2&&lp!==r-1&&az()*100<(x.pizp||20)){lp=r;const i=az()*N|0,y=f(i);h[i].push(m.nota(y,n,a,0,1,0));su(i,y?-1:val);for(let k=0;k<N;k++)if(k!==i)jue(k,.9);continue}
+  const y=ids.map((_,i)=>f(i)),ma=[];y.forEach((v,i)=>v&&ma.push(i));if(!C&&ma.length===N-1){y.fill(1);ma.length=0;for(let i=0;i<N;i++)ma.push(i)}if(ma.length===N)tod++;if(!ma.length)nad++;
+  const em=x.sar===false?ma:ma.length?[ma[az()*ma.length|0]]:[],zc=ven&&az()<.12?az()*N|0:-1,bi=N-ma.length;
+  for(let i=0;i<N;i++){const e=em.includes(i)?1:0;h[i].push(m.nota(y[i],n,a,e,0,zc===i?1:0));if(!y[i])su(i,C?val:Math.max(2,Math.round(bi*(.55+az()*.45))));if(e)su(i,-1);if(zc===i)su(i,-2);if(x.dir&&az()*100<x.dirp)jue(i,.7)}
+  if(ven&&!--ven)prox=r+2+(az()*3|0);if(Math.max(...pt)>=rul){rul=1e9;for(let i=0;i<N;i++)jue(i,1)}}
+ const mx=Math.max(...pt),mn=Math.min(...pt);return{h,pt,mx,mn,r,tod,nad}}
+/* Se van jugando de poco en poco mientras se elige, para que el móvil no se pare */
+function adelanta(){if(!P||P.f!=="lista")return;const m=mundo();for(let i=0;i<25&&m.l.length<SIM;i++)m.l.push(juega1(m));if(m.l.length<SIM)setTimeout(adelanta,30)}
+/* Por cuánto multiplica lo que te juegas, si sale todo */
+function precio(l){if(!l.length)return 1;const m=mundo(),k=JSON.stringify(l);if(m.precios[k])return m.precios[k];while(m.l.length<SIM)m.l.push(juega1(m));const ix=l.map(x=>[m.ids.indexOf(x[1]),m.ids.indexOf(x[4])]),uno=l.map(()=>0);let to=0;
+ for(const g of m.l){let ok=1;for(let i=0;i<l.length;i++){const[a,b]=ix[i];if(va(l[i],g.h[a]||[],true,{p:Math.round(g.pt[a]),q:g.pt[b],mx:Math.round(g.mx),mn:Math.round(g.mn),r:g.r,tod:g.tod,nad:g.nad})[0]>0)uno[i]++;else ok=0}to+=ok}
+ const su=uno.reduce((a,u)=>a*(u+.5)/(SIM+1),1),p=(to+3*su)/(SIM+3),c=Math.min(50,Math.max(1.1,.95/p));return m.precios[k]=c<10?r1(c):Math.round(c)}
+/* Lo que te llevas: nunca más que el tope de lo que se puede ganar de una vez (ajuste) */
+const premio=(l,n)=>{const t=limite(),g=Math.max(.1,r1(n*(precio(l)-1)));return t?Math.min(t,g):g};
+/* Se rompe en cuanto una ya no puede salir, y se cobra en cuanto han salido todas. Si alguien de la lista se ha ido, se queda quieta y al final no cuenta */
+function boletos(fin){for(const i in P.bo){const b=P.bo[i];if(b.roto||b.ok||!P.pl.some(p=>p.id===i))continue;if(falta1(b.l)){if(fin)b.anu=1;continue}b.es=b.l.map(x=>estado(x,fin));
+ if(b.es.every(e=>e[0]>0)){b.ok=1;if(!fin)H.cola.push(i)}else if(!fin&&b.es.some(e=>e[0]<0)){b.roto=P.r;suma(P.gan??={},i,-b.m);P.rotos.push(i)}}}
+/* Cerrarla a mitad: una parte del premio, según las que ya hayan salido */
+const oferta=b=>r1(b.v*b.es.filter(e=>e[0]>0).length/b.l.length*.6),cerrable=b=>b&&!b.roto&&!b.ok&&P.r>2&&b.l.length>1&&oferta(b)>=.1;
+/* De cuánto en cuánto se reparte, para no dar veinte toques */
+const trozo=n=>n<=4?1:Math.ceil(n/4);
+function cobra(i){const b=P.bo[i],g=!!b.ok,n=g?b.v:b.anu?0:b.m;P.gan={};P.rotos=[];if(!g){if(n)suma(P.gan,i,-n);b.roto=99}b.pag=1;escena("cobro",{da:{de:i,n},gana:g},g?45:0)}
+const porCobrar=()=>{let i;while((i=H.cola.shift()))if(P.pl.some(p=>p.id===i)&&!P.bo[i].pag)return i};
+function cobros(){if(!H.cobr){const q=H.cola;H.cobr=true;boletos(true);H.cola=[...q,...mezcla(Object.keys(P.bo).filter(i=>!P.bo[i].roto&&!P.bo[i].pag&&!q.includes(i)))]}
+ const i=porCobrar();if(!i){H.cobr=false;return final()}cobra(i)}
 
 /* ══ Este móvil: quién juega, lo que quiere hacer y lo que se ve ══ */
 let gente=disco.lee("gente",null);if(!Array.isArray(gente)||!gente[0]?.id)gente=[{id:azar(6),n:""}];gente=gente.slice(0,1);
@@ -1410,7 +2045,7 @@ function oye(p){if(p.ft){const q=P?.pl.find(x=>x.id===p.ft);if(q&&q.h===p.h&&/^d
 let tQ=0;function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);tQ=Date.now();habla();pinta()}
 /* Si lo que has hecho no le llega (o no le vale) a quien lleva la partida, no te quedas mirando: se vuelve a abrir para que lo hagas otra vez */
 const LLAVE={lista:"bo",directo:"d",apuesta:"ap",ruleta:"ru",otra:"ot"};
-function destraba(){const k=vivo()&&LLAVE[P.f];if(!k||hecho()[k]==null||pj(yo).ok||Date.now()-tQ<7000||!host&&visto<tQ+4500)return;if(k==="bo")S.l=MIO.a.bo||[];delete MIO.a[k];pinta();aviso("No ha llegado. Dale otra vez.")}
+function destraba(){const k=vivo()&&LLAVE[P.f];if(!k||hecho()[k]==null||pj(yo).ok||Date.now()-tQ<7000||!host&&visto<tQ+4500)return;if(k==="bo"){S.l=MIO.a.bo||[];S.mon=MIO.a.bm||0}delete MIO.a[k];pinta();aviso("No ha llegado. Dale otra vez.")}
 const hecho=()=>MIO.t===P?.t?MIO.a:{};
 /* Hay veces que la conexión parece viva y no lo está (al volver de otra app, al pasar de la wifi a los datos). Si no llega nada, se tira y se abre otra: esperar a que se dé cuenta sola es casi un minuto pillado */
 let tVis=0,tCo=0,nCo=0,tSor=0;function sordo(){if(v!=="sala"||!P||!net?.on()||document.hidden||yendo||echado)return;const a=Date.now(),o=P.pl.filter(p=>p.id!==yo&&p.on),u=host?Math.max(0,...o.map(p=>H.vis[p.id]||0)):visto;if(host&&!o.length)return;
@@ -1439,17 +2074,22 @@ const seg=(k,n,l,f=x=>x)=>`<div class="aj"><b>${n}</b><div class="seg">${l.map(x
 const enlace=()=>(!APP?location.origin+location.pathname:P.wifi?`http://${APP.ip()}/w`:WEB)+"#"+sec;
 let ipV="";/* El código tarda en calcularse: se hace una vez por enlace y justo después de que salga la sala, no cada vez que entra alguien */
 let qrD=["",""],qrE="";const qr=()=>{const l=enlace();if(qrD[0]===l)return qrD[1];if(qrE!==l){qrE=l;setTimeout(()=>{const q=qrcode(0,"M");q.addData(l);q.make();qrD=[l,q.createSvgTag({cellSize:4,margin:0,scalable:true})];qrE="";if(v==="sala")pinta()},260)}return`<svg viewBox="0 0 1 1"></svg>`};
-const S={l:[],k:"seg",id:"",n:3,id2:"",voto:"",ac:"",da:{},va:[],nota:false,chu:false,edita:false,resp:null};
+const S={l:[],k:"",id:"",n:3,d:1,id2:"",voto:"",ac:"",da:{},va:[],nota:false,chu:false,edita:false,resp:null};
 const reloj=()=>P.dur?`<b id="reloj" role="timer"></b>`:"";
 const espera=l=>{const f=(l||vivos()).filter(p=>!p.ok);return`<div class="esp"><p class="c">${f.length?`Falta${f.length>1?"n":""} ${lista(f.map(p=>p.id===yo?"tú":esc(p.n)))}.`:"Ya están todos."}</p></div>`};
 const ventana=()=>P.ven?`<div class="ven"><img src="${ARTE.chopped}" alt=""><p>${P.ven>1?`Hay chopped en estas ${P.ven} rondas`:"Última ronda con chopped"}</p></div>`:"";
 const pun=n=>String(r1(n)).replace(".",","),mas=n=>(n>0?"+":n<0?"−":"")+pun(Math.abs(n)),plural2=(n,a,b)=>`${n} ${n===1?a:b}`,ptos=n=>`${pun(n)} ${n===1?"punto":"puntos"}`;
 
 /* Pronósticos en palabras */
-const pron=([k,id,n,id2])=>{const x=N(id),c=cole();return{seg:c?`${x} falla ${n} seguidas`:`${x} va a la sartén ${n} rondas seguidas`,tot:c?`${x} falla ${n} en total`:`${x} va a la sartén ${n} veces`,lim:c?`${x} acierta las ${n} primeras`:`${x} se libra de la sartén en las ${n} primeras`,emp:`${x} es el empanao de la ronda ${n} veces`,cho:`A ${x} le pillan de chopped`,mas:`${x} acaba con más puntos que ${N(id2)}`,fin:`${x} acaba siendo El Empanao`,pri:n>1?`${x} falla ${n} de primaria`:`${x} falla una de primaria`}[k]};
-const TIPOS=()=>[["seg",cole()?"Falla seguidas":"Sartén seguidas",[2,3,4]],["tot",cole()?"Falla en total":"Sartén en total",[3,5,8]],["lim",cole()?"Acierta las primeras":"Se libra al principio",[3,5]],["emp","Empanao de la ronda",[2,3,4]],...(cole()?[["pri","Falla de primaria",[1,3]]]:[]),...(P.x.chop?[["cho","Le pillan de chopped"]]:[]),["mas","Más puntos que otro"],["fin","Acaba de empanao"]];
-const renglon=(x,e)=>{const[a,n]=e||[0,0],m=x[2]>1&&["seg","tot","emp","pri","lim"].includes(x[0]);return`<li class="${a>0?"ta":a<0?"mal":""}"><span>${pron(x)}</span>${!a&&m&&e?`<em>${n} de ${x[2]}</em>`:""}</li>`};
-const papel=(b,t)=>`<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>${t||"Lista de la compra"}</h3><ul>${b.l.map((x,i)=>renglon(x,b.es?.[i])).join("")}</ul><p class="vale">${b.roto?"Compra al suelo":b.cer?`Cerrada: cobras ${b.v>>1}`:`Vale ${ptos(b.v)}`}</p></div>`;
+const NIVL={P:"primaria",E:"la ESO",B:"bachiller"},cuanto=(d,n,u="")=>(d>0?"":d<0?"como mucho ":"justo ")+n+(u&&" "+u)+(d>0?" o más":"");
+const pron=([k,id,n,d,e])=>{const x=id==="*"?"":N(id),c=cole(),q=cuanto(d,n),v=cuanto(d,n,n===1?"vez":"veces"),w=cuanto(d,n,n===1?"ronda":"rondas");return{tot:c?`${x} falla ${q}`:`${x} cae en la sartén ${v}`,aci:c?`${x} acierta ${q}`:`${x} se libra de la sartén ${v}`,seg:c?`${x} falla ${n} seguidas`:`${x} va a la sartén ${n} rondas seguidas`,ace:c?`${x} acierta ${n} seguidas`:`${x} se libra ${n} rondas seguidas`,
+ lim:n===1?c?`${x} acierta la primera`:`${x} se libra en la primera`:c?`${x} acierta las ${n} primeras`:`${x} se libra en las ${n} primeras`,niv:`${x} falla ${q} de ${NIVL[e]}`,asi:`${x} falla ${q} de ${e}`,piz:`${x} falla en la pizarra`,emp:`${x} es empanao de la ronda ${v}`,cho:`A ${x} le pillan de chopped`,pto:`${x} acaba con ${cuanto(d,n,"puntos")}`,gan:`${x} gana la partida`,fin:`${x} acaba siendo El Empanao`,mas:`${x} acaba con más puntos que ${N(e)}`,
+ tod:`${c?"Fallan todos":"No coincide nadie"} en ${w}`,nad:`${c?"Aciertan todos":"Coinciden todos"} en ${w}`,dur:`La partida dura ${w}`}[k]};
+const TIPOS=()=>{const c=cole(),T={tot:c?"Falla":"Cae en la sartén",aci:c?"Acierta":"Se libra",seg:c?"Falla seguidas":"Sartén seguidas",ace:c?"Acierta seguidas":"Se libra seguidas",lim:c?"Las primeras":"Se libra al principio",niv:"Falla de un nivel",asi:"Falla de una asignatura",piz:"Falla en la pizarra",emp:"Empanao de la ronda",cho:"Le pillan de chopped",pto:"Puntos al acabar",gan:"Gana",fin:"Acaba de empanao",mas:"Más puntos que otro",tod:c?"Fallan todos":"No coincide nadie",nad:c?"Aciertan todos":"Coinciden todos",dur:"Cuánto dura"};return"tot aci gan seg ace lim piz niv emp asi pto cho fin mas tod nad dur".split(" ").filter(k=>sirve(k)&&!!PRON[k].m===(S.id==="*")).map(k=>[k,T[k]])};
+/* Lo que se está preparando abajo, si ya está completo */
+const armado=()=>{const o=PRON[S.k];if(!S.id||!o||!TIPOS().some(t=>t[0]===S.k)||o.x&&!S.id2||S.id2===S.id)return null;return[S.k,S.id,o.n?S.n:0,o.d?S.d:1,o.x?S.id2:""]};
+const renglon=(x,e)=>{const[a,n]=e||[0,0],o=PRON[x[0]],m=o.n&&!o.fin&&(x[2]>1||x[3]<1);return`<li class="${a>0?"ta":a<0?"mal":""}"><span>${pron(x)}</span>${!a&&m&&e?`<em>${x[3]<1?`van ${n}`:`${n} de ${x[2]}`}</em>`:""}</li>`};
+const papel=(b,t)=>`<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>${t||"Lista de la compra"}</h3><ul>${b.l.map((x,i)=>renglon(x,b.es?.[i])).join("")}</ul><p class="vale">${b.roto?`Compra al suelo: pierdes ${pun(b.m)}`:b.cer?`Cerrada: ${ptos(b.v)}`:`${pun(b.m)} en juego para ganar ${pun(b.v)}`}</p></div>`;
 const platos=(l,c="")=>`<div class="platos ${l.length>8?"mu":""} ${c}">${l.map(id=>{const p=pj(id),g=P.gan?.[id]||0;return`<div class="plt ${id===yo?"yo":""}"><span class="plato">${P.tapa?`<img class="alu" src="${ARTE.papelplata}" alt="Tapado">`:filete(id,nivel(p.pts))}</span>${rot(p.n)}<i>${P.tapa?"?":pun(p.pts)}</i>${g?`<u class="${g<0?"me":""}">${mas(g)}</u>`:""}</div>`}).join("")}</div>`;
 const sig=(t="Seguir",d=0)=>{S.sd=d;return[pie(bt(t,"sig")),{d}]};
 /* Lo que hay dentro de cada táper: k va rotando para que no se repitan en la misma ronda */
@@ -1468,7 +2108,7 @@ const invita=()=>{const n=S.mon||0;return n?n>=4?crupier("feliz","cr_todo"):crup
 /* El tapete: se tocan las fichas y se van sumando. Tocar el montón lo quita */
 const fic=(n,x="")=>`<i class="fi f${n*10}" ${x}><b>${pun(n)}</b></i>`;
 const montones=n=>{const l=[];for(const f of[1,.5,.2])while(r1(n)>=f){l.push(f);n=r1(n-f)}if(n>0)l.push(n);return l};
-const tapete=()=>{const p=pj(yo),n=S.mon||0,t=techo(p);return`<div class="tapete"><p>${p.pts<=0?"Estás a cero: la casa te fía 1":n?n>=t?t<4?"Va todo lo que tienes":"4 es lo máximo":"Sigue sumando o elige":`Toca las fichas para sumar${P.tapa?"":`. <span>Tienes ${pun(p.pts)}</span>`}`}</p><div class="fis"><button class="monto" data-a="ficha:0" aria-label="${n?`Te juegas ${pun(n)}. Tocar para quitarlo`:"Aún no te juegas nada"}" ${n?"":"disabled"}><span>${montones(n).slice(0,8).map((f,i)=>`<i class="can f${[2,5,10].includes(f*10)?f*10:2}" style="--i:${i}"></i>`).join("")}</span><b>${pun(n)}</b>${n?`<em>Quitar</em>`:""}</button>${FICHAS.map(f=>`<button class="fi f${f*10}" data-a="ficha:${f}" aria-label="Añadir ${pun(f)}" ${n>=t?"disabled":""}><b>${pun(f)}</b></button>`).join("")}</div></div>`};
+const tapete=()=>{const p=pj(yo),n=S.mon||0,t=techo(p);return`<div class="tapete"><p>${p.pts<=0?"Estás a cero: la casa te fía 1":n?n>=t?t<4?"Va todo lo que tienes":"4 es lo máximo":P.f==="lista"?"Toca más fichas para sumar":"Sigue sumando o elige":`Toca las fichas para sumar${P.tapa?"":`. <span>Tienes ${pun(p.pts)}</span>`}`}</p><div class="fis"><button class="monto" data-a="ficha:0" aria-label="${n?`Te juegas ${pun(n)}. Tocar para quitarlo`:"Aún no te juegas nada"}" ${n?"":"disabled"}><span>${montones(n).slice(0,8).map((f,i)=>`<i class="can f${[2,5,10].includes(f*10)?f*10:2}" style="--i:${i}"></i>`).join("")}</span><b>${pun(n)}</b>${n?`<em>Quitar</em>`:""}</button>${FICHAS.map(f=>`<button class="fi f${f*10}" data-a="ficha:${f}" aria-label="Añadir ${pun(f)}" ${n>=t?"disabled":""}><b>${pun(f)}</b></button>`).join("")}</div></div>`};
 const jugado=(t,n,c)=>caj(`<p class="c">Te juegas ${t}. Si aciertas, ganas <b>${pun(gana(n,c))}</b>.</p>`);
 /* La ruleta: cómo se llama cada sitio del tapete */
 const JUG={r:"Rojo",n:"Negro",p:"Par",i:"Impar",f:"Del 1 al 18",g:"Del 19 al 36",d1:"Del 1 al 12",d2:"Del 13 al 24",d3:"Del 25 al 36",c1:"Primera columna",c2:"Segunda columna",c3:"Tercera columna"};
@@ -1509,7 +2149,7 @@ entrar(){return["","cocina",cab(P?cole()?"Versión Cole":"Versión Montón":"El 
 ajustes(){return["","cocina",cab("Ajustes"),caj(metaAj()+seg("seg","Tiempo para contestar",[20,30,45,0],x=>x?x+" s":"Sin límite")+seg("tapar","Tapar los puntos",[0,1,2],x=>["Nunca","Al final","Siempre"][x])),
  cole()?"":caj(`<h3>Preguntas</h3>${sw("C","Colegas","Sobre vosotros.")}${sw("K","Picante","Para no jugar con la familia.")}${sw("B","Cosas de bar","De todo un poco.")}${sw("A","Andalucía","Feria, calor y abuelas.")}`),
  caj(sw("sar","La sartén",O.sar?"Los que fallan caen juntos, se defienden en voz alta y el resto vota la más mierda.":"Quitada: todos los que fallan se empanan y pierden 1 punto. Al final, los que pierden se doran en la sartén.")+(O.sar?seg("def","Tiempo por filete",[10,15,25],x=>x+" s"):"")),
- caj(sw("gam","El gambling",O.gam?"Todo lo de jugarse los puntos. Aquí se quita entero de una vez.":"Quitado: nadie se juega puntos, solo cuentan las respuestas.")+(O.gam?sw("comb","Combinadas","Cada uno hace su lista de la compra con lo que cree que va a pasar.")+sw("dir","Apuesta rápida","A veces, antes de abrir la nevera, te juegas tus puntos a quién la ha liado.")+(O.dir?seg("dirp","Rondas en las que sale",[10,20,35,50],x=>x+" %"):"")+(cole()?sw("piz","A la pizarra","Sale uno solo y los demás tienen que jugarse puntos a si acierta o falla.")+(O.piz?seg("pizp","Rondas en las que sale",[10,20,35,50],x=>x+" %"):""):"")+sw("rul","La ruleta del horno",O.rul1?"Una vez por partida se abre el casino y jugáis todos.":"Una vez por partida votáis si abre el casino. Si sale que sí, jugáis todos.")+(O.rul?seg("rulc","Cuándo sale",[25,50,75],x=>`Al ${x} %`)+`<p class="ayu">Jugáis a ${pun(topeO())} puntos: sale cuando alguien llega a ${pun(saleR(O,topeO()))}.</p>`+sw("rul1","La primera, obligatoria",O.rul1?"Se abre sola, sin votar. Las demás tiradas sí se votan.":"Quitada: la primera también se vota.")+seg("ruln","Tiradas como mucho",[1,2,3])+seg("rulp",O.rul1?"Síes para repetir":"Síes para abrir y para repetir",[50,60,80,100],x=>x+" %")+sw("lim","Tope de lo que se gana",O.lim?`Puesto: en una tirada nadie gana más de ${pun(mitad(topeO()))} puntos, la mitad de los que hacen falta para ganar. Por eso a un solo número le caben como mucho ${pun(cabeEn(35))}.`:`Quitado: con 1 punto a un solo número ganas 35 de golpe. Quien acierte puede ganar la partida ahí mismo.`):"")+seg("apu","Tiempo para apostar",[10,20,30,60],x=>x+" s")+`<p class="ayu">Si todos dais a listo antes, no se espera.</p>`:""),"gam"),
+ caj(sw("gam","El gambling",O.gam?"Todo lo de jugarse los puntos. Aquí se quita entero de una vez.":"Quitado: nadie se juega puntos, solo cuentan las respuestas.")+(O.gam?sw("comb","Combinadas","Al empezar, cada uno apunta lo que cree que va a pasar y se juega fichas.")+sw("dir","Apuesta rápida","A veces, antes de abrir la nevera, te juegas tus puntos a quién la ha liado.")+(O.dir?seg("dirp","Rondas en las que sale",[10,20,35,50],x=>x+" %"):"")+(cole()?sw("piz","A la pizarra","Sale uno solo y los demás tienen que jugarse puntos a si acierta o falla.")+(O.piz?seg("pizp","Rondas en las que sale",[10,20,35,50],x=>x+" %"):""):"")+sw("rul","La ruleta del horno",O.rul1?"Una vez por partida se abre el casino y jugáis todos.":"Una vez por partida votáis si abre el casino. Si sale que sí, jugáis todos.")+(O.rul?seg("rulc","Cuándo sale",[25,50,75],x=>`Al ${x} %`)+`<p class="ayu">Jugáis a ${pun(topeO())} puntos: sale cuando alguien llega a ${pun(saleR(O,topeO()))}.</p>`+sw("rul1","La primera, obligatoria",O.rul1?"Se abre sola, sin votar. Las demás tiradas sí se votan.":"Quitada: la primera también se vota.")+seg("ruln","Tiradas como mucho",[1,2,3])+seg("rulp",O.rul1?"Síes para repetir":"Síes para abrir y para repetir",[50,60,80,100],x=>x+" %")+sw("lim","Tope de lo que se gana",O.lim?`Puesto: en una tirada nadie gana más de ${pun(mitad(topeO()))} puntos, la mitad de los que hacen falta para ganar. Por eso a un solo número le caben como mucho ${pun(cabeEn(35))}.`:`Quitado: con 1 punto a un solo número ganas 35 de golpe. Quien acierte puede ganar la partida ahí mismo.`):"")+seg("apu","Tiempo para apostar",[10,20,30,60],x=>x+" s")+`<p class="ayu">Si todos dais a listo antes, no se espera.</p>`:""),"gam"),
  caj(sw("val","Dar por buena","Si una respuesta mala también valía, la votáis en la nevera y puntúa.")+(O.val?seg("valt","Hace falta que lo digan",[50,100],x=>x===50?"Más de la mitad":"Todos los demás"):"")),
  cole()?caj(sw("chop","El chopped","A uno le sale otra pregunta y tiene que disimular.")+(O.chop?seg("vent","Rondas de aviso",[2,3,4]):"")+sw("pri","Las difíciles valen más","Acertar una de primaria da 1 punto, de la ESO 2 y de bachiller 3.")+sw("sube","Cada vez más difícil",O.sube?"Se empieza con las de primaria, luego entran las de la ESO y al final casi todas son de bachiller.":"Quitada: salen de los tres niveles mezcladas toda la partida.")+sw("chu","La chuleta","Ves 5 segundos lo que está escribiendo otro. Le avisa 3 segundos antes, por si quiere engañarte.")+(O.chu?seg("chun","Chuletas por partida",[1,2,3]):"")):caj(sw("chop","El chopped","A uno le sale otra pregunta y tiene que disimular.")+(O.chop?seg("vent","Rondas de aviso",[2,3,4]):"")+sw("rev","Ronda al revés","A veces puntúa el raro y el montón se queda a cero.")),`<p class="c som">Voces: elevenlabs.io</p>`,sinGuardar()?pie(bt("Guardar cambios","guarda"),`<p class="c som">Si no los guardas, se pierden al cerrar la app.</p>`):pie(bt("Todo guardado","guarda","disabled"))]},
 sala(){if(P&&(P.v||1)!==REGLAS)return["","cocina",cab("Hay que actualizar"),abuela("ceja",`${N(P.pl[0]?.id)} lleva una versión antigua de la app. Que instale la nueva o cree la partida desde la web.`)];if(P&&dentro())return PASO[P.f]();const[g,t]=llena()?["ceja","No cabéis más. Ya hay 16 en la cocina. Si se va alguien, entras tú."]:P?.f==="notas"?["ok","Están viendo las notas. Si empiezan otra partida, entras en cuanto abran."]:["ceja",P?"Pasa, pasa, que te abro.":"Espera, que busco la cocina."];
@@ -1522,12 +2162,13 @@ sala(){const n=vivos().length,wf=host&&P.wifi&&APP;if(wf)ipV=APP.ip();return["",
  host?pie(bt(n<3?`Falta${(3-n)>1?"n":""} ${3-n} para empezar`:"¡A cocinar!","empieza",n<3?"disabled":""),`<div class="dos">${txt("Ajustes","ve:ajustes")}${txt("Cómo se juega","ve:reglas")}</div>`):pie(`<p class="c som">Empieza ${esc(P.pl[0]?.n||"")} cuando estéis todos.</p>`,txt("Cómo se juega","ve:reglas"))]},
 
 lista(){if(pj(yo).ok||hecho().bo){const b=P.bo[yo];return["lst","puerta",cab("La compra está hecha"),crupier(b?"feliz":"ok",b?"cr_pegada":"cr_sin"),b?papel(b):caj(`<p class="c">Sin lista. Hoy comes de lo que haya.</p>`),espera(),host?pie(txt("Empezar sin esperar","sinesperar")):""]}
- const T=TIPOS(),t=T.find(x=>x[0]===S.k)||T[0],l=otros(),v2=vale(S.l),puede=S.id&&(S.k!=="mas"||S.id2&&S.id2!==S.id);
- return["lst "+(S.l.length?"con":""),"puerta",cab(S.l.length?"Tu lista":"Tu lista de la compra",S.l.length?`${S.l.length} de 4`:""),
- crupier(S.l.length>1?"feliz":"ok",S.l.length>3?"cr_llena":S.l.length>1?"cr_vale":S.l.length?"cr_una":dichoV("hola")||"cr_lista"),
- `<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${S.l.length?`<ul>${S.l.map((x,i)=>`<li><span class="${S.nuevo===i?"boli":""}">${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>De 2 a 4 cosas que vayan a pasar. Si aciertas todas, robas puntos.</p>`}<p class="vale">${v2?`Si sale, robas ${pun(v2)}. Si no, pierdes ${pun(v2)}.`:S.l.length?"Falta otra por lo menos":""}</p></div>`,
- S.l.length<4?`<div class="caj arma"><div class="tipos">${T.map(x=>`<button data-a="tipo:${x[0]}" aria-pressed="${x[0]===S.k}">${x[1]}</button>`).join("")}</div>${caras(l,S.id,"quien")}${S.k==="mas"?`<p>…acaba con más puntos que…</p>${caras(l.filter(i=>i!==S.id),S.id2,"quien2")}`:""}${t[2]?`<div class="seg">${t[2].map(n=>`<button data-a="cuantas:${n}" aria-pressed="${S.n===n}">${n}</button>`).join("")}</div>`:""}</div>`:"",
- (ap=>pie(S.l.length<2?ap:S.l.length>3?bt("Pegarla en la nevera","compra"):`<div class="dos">${ap}${bt("Pegarla","compra")}</div>`,S.l.length?"":txt("Hoy no apuesto","nocompra")))(bt("Apuntar","apuntapron",puede?"":"disabled","ama"))]},
+ const o=S.id&&PRON[S.k]&&TIPOS().some(t=>t[0]===S.k)?PRON[S.k]:null,x=armado(),n=S.l.length,m=S.mon||0,be=(a,t,si)=>`<button data-a="${a}" aria-pressed="${si}">${t}</button>`;
+ return["lst "+(n?"con":""),"puerta",cab(n?"Tu lista":"Tu lista de la compra",n?`${n} de 6`:""),
+ crupier(n>1?"feliz":"ok",n>5?"cr_llena":n>1?"cr_vale":n?"cr_una":dichoV("hola")||"cr_lista"),
+ !n&&S.id?"":`<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><h3>Combinada secreta</h3>${n?`<ul>${S.l.map((x,i)=>`<li><span class="${S.nuevo===i?"boli":""}">${pron(x)}</span><button class="x" data-a="quitapron:${i}" aria-label="Quitar">×</button></li>`).join("")}</ul>`:`<p>Apunta lo que crees que va a pasar. Cuantas más cosas y más raras, más paga. Tienen que salir todas.</p>`}<p class="vale">${n?m?`Te juegas ${pun(m)} y ganas ${pun(premio(S.l,m))} <b class="por">×${pun(precio(S.l))}</b>${premio(S.l,m)===limite()?`<small>Es lo máximo que se puede ganar de una vez.</small>`:""}`:"Pon fichas para jugártela":""}</p></div>`,
+ n?`<div class="caj fia">${tapete()}</div>`:"",
+ n<6?`<div class="caj arma"><h3>¿De quién?</h3><div class="caras ${filas([...otros(),"*"])}">${otros().map(i=>`<button data-a="quien:${i}" class="ft ${S.id===i?"si":""}" aria-pressed="${S.id===i}">${cara(i)}${rot(pj(i).n)}</button>`).join("")}<button data-a="quien:*" class="ft mesa ${S.id==="*"?"si":""}" aria-pressed="${S.id==="*"}"><i class="cara"></i>${rot("La mesa")}</button></div>${S.id?`<h3>¿Qué va a pasar?</h3><div class="tipos pil">${o?be("tipo:",TIPOS().find(t=>t[0]===S.k)[1],true)+be("tipo:","Otra cosa",false):TIPOS().map(t=>be("tipo:"+t[0],t[1],false)).join("")}</div>`:""}${o?.x==="n"?`<div class="seg">${["P","E","B"].map(k=>be("extra:"+k,NIV[k],S.id2===k)).join("")}</div>`:o?.x==="a"?`<div class="tipos pil fin">${ASIG.map(k=>be("extra:"+k,k,S.id2===k)).join("")}</div>`:o?.x==="p"?`<p>…que…</p>${caras([yo,...otros()].filter(i=>i!==S.id),S.id2,"quien2")}`:""}${o?.n?`<div class="cuan">${o.d?`<div class="seg">${[[1,"O más"],[0,"Justo"],[-1,"Como mucho"]].map(([d,t])=>be("como:"+d,t,S.d===d)).join("")}</div>`:""}<div class="paso"><button data-a="cuantas:-1" aria-label="Menos" ${S.n<=o.n[0]?"disabled":""}>−</button><b>${S.n}</b><button data-a="cuantas:1" aria-label="Más" ${S.n>=o.n[1]?"disabled":""}>+</button></div></div>`:""}${x?`<p class="asi">${pron(x)} <b class="por">×${pun(precio([x]))}</b></p>`:""}</div>`:"",
+ pie(n?`<div class="dos">${bt(x?`Apuntar ×${pun(precio([x]))}`:"Apuntar","apuntapron",x&&n<6?"":"disabled","ama")}${bt("Pegarla","compra",m?"":"disabled")}</div>`:bt(x?`Apuntar ×${pun(precio([x]))}`:"Apuntar","apuntapron",x?"":"disabled","ama"),n?"":txt("Hoy no apuesto","nocompra"))]},
 
 preg(){const m=pv(),q=P.q,ok=pj(yo).ok,ch=m.ch,c=cole(),t=ch?m.q:q.t,mia=hecho().r?.[0]??"",copia=P.pl.filter(p=>p.on&&p.id!==yo).map(p=>p.id),quedan=(P.x.chun||1)-(pj(yo).chu||0),cu3=`<span class="tres"><i>3</i><i>2</i><i>1</i></span>`,edita=S.edita===P.t||m.av&&!ok&&S.visto!==vaV();
  return["","puerta",cab(`Ronda ${P.r}`,reloj()),ch?`<div class="ven"><img src="${ARTE.chopped}" alt=""><p><b>Eres el chopped.</b> Tu pregunta es otra. Contéstala y disimula.</p></div>`:ventana(),P.rev?`<div class="ven rev"><p><b>Ronda al revés.</b> Puntúa el raro. El montón se queda a cero.</p></div>`:"",
@@ -1586,7 +2227,7 @@ res(){const l=[],e=P.emp||[],b=P.bo[yo],solo=e.length===1,g=P.gan||{};let d=.3;c
  else if(e.length)pon(`<div class="emp"><div class="fls">${e.map(i=>filete(i,nivel(pj(i).pts),"cae")).join("")}</div><h3>${solo?`${N(e[0])}, empanao de la ronda`:conSar()?`Empate de empanaos: ${lista(e.map(N))}`:`Se empanan ${lista(e.map(N))}`}</h3></div>`);
  else pon(`<div class="emp"><h3>Hoy no se empana nadie</h3></div>`);
  if(!P.pz&&P.rdir.length)pon(pagas());
- for(const i of P.rotos)pon(`<div class="rota">${papel(P.bo[i],`A ${N(i)} se le cae la compra`)}<p>Pierde ${ptos(P.bo[i].v)}.</p></div>`);
+ for(const i of P.rotos)pon(`<div class="rota">${papel(P.bo[i],`A ${N(i)} se le cae la compra`)}<p>Pierde ${ptos(P.bo[i].m)}.</p></div>`);
  const k=P.caz?"caz":P.mal?"mal":P.rotos.length?"roto":P.rev?"rev":e.length>1?"varios":e.length?"uno":"bien";
  l.push([abuela(P.caz||P.mal||P.rotos.length?"furia":e.length?"risa":"ok",dichoV("ab_")||frase(k),solo?N(e[0]):""),{d}]);
  return["","mesa",cab(`Ronda ${P.r}`,P.tapa?"Platos tapados":`Hasta ${P.x.tope} puntos`),...l,[platos([...P.pl].sort((a,b)=>P.tapa?a.c-b.c:b.pts-a.pts).map(p=>p.id)),{d:d+.3}],toca("Toca para seguir",d+.4)]},
@@ -1594,10 +2235,10 @@ res(){const l=[],e=P.emp||[],b=P.bo[yo],solo=e.length===1,g=P.gan||{};let d=.3;c
 cuela(){const c=P.re,y=c.id===yo;return["","mesa",cab("Se la ha colado",reloj()),`<div class="caz">${filete(c.id,nivel(pj(c.id).pts))}<img src="${ARTE.chopped}" alt=""><h3>${N(c.id)} era el chopped</h3><p>En la ronda ${c.r} le salió «${esc(c.cq)}» en vez de «${esc(c.q)}».</p></div>`,[abuela("furia",dichoV("ab_")||frase("cuela")),{d:.8}],
  y?[caj(`<h3>¿A quién le quitas ${ptos(P.da.n)}?</h3>${caras(otros(),"","endosa")}`),{d:1}]:[`<p class="c som">${N(c.id)} elige a quién le quita ${ptos(P.da.n)}.</p>`,{d:1}]]},
 regalo(){const l=Object.entries(P.qu||{});return["","mesa",cab("Al bolsillo"),`<div class="emp"><div class="fls">${filete(P.da.de,nivel(pj(P.da.de).pts),"salta")}</div><h3>${N(P.da.de)} se lleva ${ptos(P.da.n)}</h3><p>Se los quita a ${lista(l.map(([i])=>N(i)))}.</p></div>`,P.cb?"":platos([...P.pl].sort((a,b)=>P.tapa?a.c-b.c:b.pts-a.pts).map(p=>p.id)),toca("Toca para seguir",.8)]},
-acaba(){const b=P.banca||[];return["","mesa",cab(b.length?"¡La banca salta!":"¡A comer!"),b.length?`<div class="banca"><img src="${ARTE.za_feliz}" alt=""><div><h3>${lista(b.map(N))} ${b.length>1?"llegan":"llega"} a la meta en la ruleta</h3><p>Con el ${P.num}, y a lo grande.</p></div></div>`:abuela("ok",dichoV("ab_")||frase("acaba")),`<div class="platos tap">${P.pl.map(p=>`<div class="plt"><span class="plato"><img class="alu" src="${ARTE.papelplata}" alt=""></span>${rot(p.n)}</div>`).join("")}</div>`,caj(`<p>${Object.values(P.bo).some(b=>!b.roto)?"Primero se cobran las listas de la compra que quedan. Todavía puede cambiar todo.":"Vamos a destapar los platos."}</p>`),toca("Toca los platos para destaparlos",.8)]},
-cobro(){const{de,n}=P.da,b=P.bo[de],y=de===yo,s=Object.values(S.da).reduce((a,x)=>a+x,0);return["","mesa",cab(y?"Tu lista":`La lista de ${N(de)}`,reloj()),papel({...b,roto:0},`La compra de ${N(de)}`),
- [`<div class="sello ${P.gana?"si":""}">${P.gana?"¡Cobra!":"¡Al suelo!"}</div>`,{d:1.2}],
- P.gana?y?[caj(`<h3>Llévate ${ptos(n)}</h3><p>Toca a quién se los quitas. Quedan ${n-s}.</p><div class="caras ${filas(otros())}">${otros().map(i=>`<button class="ft ${S.da[i]?"si":""}" data-a="doy:${i}">${cara(i)}${rot(pj(i).n)}${S.da[i]?`<u>−${S.da[i]}</u>`:""}</button>`).join("")}</div>${s?txt("Empezar otra vez","nodoy"):""}`),{d:1.7}]:[`<p class="c som">${N(de)} elige a quién le quita ${ptos(n)}.</p>`,{d:1.7}]:[caj(`<p class="c">${y?"Pierdes":`${N(de)} pierde`} ${ptos(n)}.</p>`),{d:1.7}],P.gana?"":toca("Toca para seguir",1.9)]},
+acaba(){const b=P.banca||[];return["","mesa",cab(b.length?"¡La banca salta!":"¡A comer!"),b.length?`<div class="banca"><img src="${ARTE.za_feliz}" alt=""><div><h3>${lista(b.map(N))} ${b.length>1?"llegan":"llega"} a la meta en la ruleta</h3><p>Con el ${P.num}, y a lo grande.</p></div></div>`:abuela("ok",dichoV("ab_")||frase("acaba")),`<div class="platos tap">${P.pl.map(p=>`<div class="plt"><span class="plato"><img class="alu" src="${ARTE.papelplata}" alt=""></span>${rot(p.n)}</div>`).join("")}</div>`,caj(`<p>${Object.values(P.bo).some(b=>!b.roto&&!b.pag)?"Primero se cobran las listas de la compra que quedan. Todavía puede cambiar todo.":"Vamos a destapar los platos."}</p>`),toca("Toca los platos para destaparlos",.8)]},
+cobro(){const{de,n}=P.da,b=P.bo[de],y=de===yo,s=r1(Object.values(S.da).reduce((a,x)=>a+x,0)),q=r1(n-s);return["","mesa",cab(y?"Tu lista":`La lista de ${N(de)}`,reloj()),papel({...b,roto:0},`La compra de ${N(de)}`),
+ [`<div class="sello ${P.gana?"si":""}">${P.gana?"¡Cobra!":b.anu?"No cuenta":"¡Al suelo!"}</div>`,{d:1.2}],
+ P.gana?y?[caj(`<h3>Llévate ${ptos(n)}</h3><p>Toca a quién se los quitas${trozo(n)>1?`, de ${trozo(n)} en ${trozo(n)}`:""}. Quedan ${pun(q)}.</p><div class="caras ${filas(otros())}">${otros().map(i=>`<button class="ft ${S.da[i]?"si":""}" data-a="doy:${i}">${cara(i)}${rot(pj(i).n)}${S.da[i]?`<u>−${pun(S.da[i])}</u>`:""}</button>`).join("")}</div>${s?txt("Empezar otra vez","nodoy"):""}`),{d:1.7}]:[`<p class="c som">${N(de)} elige a quién le quita ${ptos(n)}.</p>`,{d:1.7}]:[caj(`<p class="c">${b.anu?"Alguien de la lista se ha ido, así que no se gana ni se pierde.":`${y?"Pierdes":`${N(de)} pierde`} ${ptos(n)}.`}</p>`),{d:1.7}],P.gana?"":toca("Toca para seguir",1.9)]},
 
 final(){const l=P.ordf,n=l.length,mx=pj(l[n-1]).pts,mn=pj(l[0]).pts,ulti=i=>pj(i).pts===mn,u=l.filter(i=>pj(i).pts===mx),r=l.filter(i=>pj(i).pts<mx),pa=1.3,tu=r.length*pa+2.6;const fr=!conSar()&&r.length;return["fin",fr?"sarten":"mesa",cab(fr?"¡A dorarse!":"Los platos"),
  ...(fr?[`<div class="fuego junta dora ${talla(r.length)}">${r.map((i,k)=>`<span class="frito ${ulti(i)?"ulti":""}" style="--i:${k};--t:${.8+k*pa}s"><span class="vira">${filete(i,ulti(i)?5:Math.min(4,Math.max(1,nivel(pj(i).pts))),"salta")}</span><b>${N(i)}</b><em>${pun(pj(i).pts)}</em></span>`).join("")}</div>`,[`<div class="emp"><h3>${lista(l.filter(ulti).map(N))}, ${l.filter(ulti).length>1?"los empanaos":"el empanao"} de la noche</h3></div>`,{d:r.length*pa+.7}]]:r.map((i,k)=>[`<div class="puesto ${ulti(i)?"ulti":""}">${`<span class="plato">${filete(i,ulti(i)?5:Math.min(4,nivel(pj(i).pts)))}<img class="alu pela" src="${ARTE.papelplata}" alt=""></span>`}<div><b>${N(i)}</b><p>${ulti(i)?"El empanao de la noche":["Casi a la plancha","Vuelta y vuelta","Rebozado fino","Crujiente","Bien de pan rallado"][Math.min(4,nivel(pj(i).pts))]}</p></div><i>${pun(pj(i).pts)}</i></div>`,{d:.6+k*pa,c:"desta"}])),
@@ -1607,7 +2248,7 @@ final(){const l=P.ordf,n=l.length,mx=pj(l[n-1]).pts,mn=pj(l[0]).pts,ulti=i=>pj(i
 notas(){const l=[yo,...otros()].filter(i=>P.pl.some(p=>p.id===i)),li=Object.entries(P.bo),al=P.alm||[];return["","mesa",cab(cole()?"Boletín de notas":"Almas gemelas"),
  ...(cole()?l.map(i=>boletin(i)):[al.length&&al[0][2]?caj(`<div class="alm">${filete(al[0][0],3)}<i class="cora"></i>${filete(al[0][1],3)}</div><h3 class="c">${N(al[0][0])} y ${N(al[0][1])}</h3><p class="c">${plural2(al[0][2],"respuesta igual","respuestas iguales")}. ${ALMA.mucho[P.t%3]}</p>`):caj(`<p class="c">No habéis coincidido en nada. ¿Seguro que os conocéis?</p>`),
   caj(`<h3>Con quién coincides más</h3><ul class="par">${l.map(i=>{const m=al.filter(x=>x.includes(i))[0],o=m&&(m[0]===i?m[1]:m[0]);return`<li><b>${N(i)}</b><span>${m&&m[2]?`con ${N(o)}, ${plural2(m[2],"vez","veces")}`:ALMA.poco[pj(i).c%3]}</span></li>`}).join("")}</ul>`)]),
- li.length?caj(`<h3>El pique: quién apostó contra quién</h3>${li.map(([i,b])=>`<div class="piq"><b>${N(i)}</b> <small>${b.ok?b.cer?"cerró y cobró la mitad":"cobró":"se le cayó"}</small><ul>${b.l.map((x,k)=>renglon(x,b.es[k])).join("")}</ul></div>`).join("")}`):"",
+ li.length?caj(`<h3>El pique: quién apostó contra quién</h3>${li.map(([i,b])=>`<div class="piq"><b>${N(i)}</b> <small>${b.ok?`${b.cer?"cerró y cobró":"cobró"} ${pun(b.v)}`:b.anu?"no cuenta":`perdió ${pun(b.m)}`}</small><ul>${b.l.map((x,k)=>renglon(x,b.es[k])).join("")}</ul></div>`).join("")}`):"",
  P.burr?.length?caj(`<h3>Lo que se ha dicho esta noche</h3>${P.burr.slice(-10).map(b=>`<div class="bur2"><p>«${esc(b.t)}»</p><small>${N(b.id)}, a «${esc(b.q)}»</small></div>`).join("")}`):"",
  host?pie(bt("Otra partida","revancha"),txt("Cerrar la cocina","cancela")):pie(txt("Salir","salirme"))]}};
 function boletin(i){const b=P.bol[i]||[],s=b.reduce((a,x)=>a+x[2],0),t=b.reduce((a,x)=>a+x[3],0),m=t?s/t*10:0,c=pj(i).c,x=(l,k)=>l[(k*7+c*3+P.t)%l.length],g=m<3?0:m<5?1:m<7?2:m<9?3:4;
@@ -1633,7 +2274,7 @@ const LEC=[
  ["Jugar sin sartén","mesa","Jugar sin sartén","Más rápido: sin defensas ni votos. Todos los que fallan se empanan y pierden 1 punto. Al final, los que pierden se doran juntos en la sartén.",()=>`<div class="ejfs">${ejF("ejc",1)}${ejF("ejm",3)}${ejF("ejr",5)}</div>`,()=>false],
  ["Dar por buena","dentro","Dar por buena",()=>`¿Alguien ha puesto algo que también valía? Si ${(P?.x||O).valt===100?"todos los demás lo tocáis":"más de la mitad de los demás lo toca"}, puntúa y se libra de la sartén.`,()=>ejR(0,"La ciudad de la luz",["ejr"],.2,`<span class="val si">Dar por buena 2/2</span>`)+ejS("Se libra","ver",1.2),p=>p.val!==false],
  ["El chopped","cocina","El chopped","El juego avisa de que viene. A uno le sale otra pregunta y tiene que disimular. Si le pilláis, pierde puntos y ganáis 1 cada uno; si acusáis a otro, lo perdéis. Si se escapa, le quita 2 a quien quiera.",()=>`<div class="ejd"><div class="ejp" style="--d:.2s"><small>A todos</small><p>¿Capital de Francia?</p></div><div class="ejp cho" style="--d:.8s"><img src="${ARTE.chopped}" alt=""><small>Al chopped</small><p>¿Capital de Italia?</p></div></div>`,p=>p.chop],
- ["La lista de la compra","cocina","La lista de la compra","Al empezar apuntas de 2 a 4 cosas que crees que van a pasar. Si se cumplen todas, les quitas esos puntos a quien quieras. Si falla una, los pierdes tú. A mitad puedes cerrarla y cobrar la mitad.",()=>`<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><ul><li class="ejt"><span>Curro falla 3 seguidas</span></li><li><span>Manu acaba siendo El Empanao</span></li></ul><p class="vale">Las dos o ninguna</p></div>`,p=>p.comb],
+ ["La lista de la compra","cocina","La lista de la compra","Al empezar apuntas hasta 6 cosas que crees que van a pasar y te juegas fichas. Cuanto más difícil, más paga. Si salen todas, les quitas esos puntos a quien quieras. Si falla una, pierdes lo tuyo. A mitad puedes cerrarla y cobrar una parte.",()=>`<div class="papel"><img class="iman" src="${ARTE.fresa}" alt=""><ul><li class="ejt"><span>Curro falla 3 o más de Mates</span></li><li><span>Manu gana la partida</span></li></ul><p class="vale">1 en juego para ganar 8,5</p></div>`,p=>p.comb],
  ["El casino del horno","horno","El casino del horno","A veces, antes de abrir la nevera, te juegas hasta 4 puntos a quién va a la sartén. Aquí van 1,2 a Curro, que paga ×2,5: si aciertas ganas 1,8 y si no, los pierdes.",()=>crupier("ok","¡Hagan juego! Toca las fichas y luego la cara.")+`<div class="tapete ejp"><div class="fis"><span class="monto"><span><i class="can f10"></i><i class="can f2" style="--i:1"></i></span><b>1,2</b></span>${FICHAS.map(n=>fic(n)).join("")}</div></div>`+caj(`<div class="caras cuo">${[["ejl","4,1"],["ejc","2,5"],["ejr","1,6"]].map(([i,c])=>`<span class="ft ${i==="ejc"?"si":""}">${cara(i)}${rot(EJ[i].n)}<em>×${c}</em></span>`).join("")}</div>`,"ejp"),p=>p.dir],
  ["El casino del horno","horno","Lo que paga cada uno","Las cuotas las saca la app de lo que va pasando: quien falla mucho paga poco y quien nunca falla paga mucho. Si te quedas a cero, la casa te fía 1.",()=>caj(`<ul class="pagas">${[["ejl","Falla 1 de 8","4,1"],["ejc","Falla 4 de 8","2,1"],["ejr","Falla 6 de 8","1,3"]].map(([i,t,c])=>`<li>${cara(i)}<span><b>${EJ[i].n}</b>${t}</span><u class="me">×${c}</u></li>`).join("")}</ul>`,"ejp"),p=>p.dir||cole()&&p.piz],
  ["A la pizarra","horno","A la pizarra","Sale uno solo. Viendo nada más que el nivel y la asignatura, los demás tenéis que jugaros puntos a si acierta o falla. Quien no apuesta pierde 1.",()=>`<div class="piz"><div><small>Bachiller</small><h3>Filosofía</h3></div></div><div class="ejb"><b class="ver">Acierta ×2,7</b><b class="roj">Falla ×1,5</b></div>`,p=>cole()&&p.piz,"Cole"],
@@ -1890,7 +2531,7 @@ function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.
  while(a.children.length>b.length)a.lastChild.remove();trozos.length=b.length;estrena(nueva);
  const bo=vivo()&&P.bo[yo],bl=$("#lista");bl.hidden=!bo||P.f==="pizarra"&&P.pz===yo||["sala","lista","final","notas","cobro","ruleta","gira","otra","recuento"].includes(P.f);
  if(bo){const s=JSON.stringify([bo.es,bo.roto,bo.cer]),n=bo.es.filter(e=>e[0]>0).length;bl.querySelector("b").textContent=bo.roto?"×":`${n}/${bo.l.length}`;bl.classList.toggle("rota",!!bo.roto);if(pinta.bo&&pinta.bo!==s){bl.classList.remove("mira");void bl.offsetWidth;bl.classList.add("mira");if(n>(pinta.n||0))setTimeout(()=>Son.toca("tacha"),1700)}pinta.bo=s;pinta.n=n}
- const h=$("#hoja");h.hidden=!(S.nota&&bo);if(S.nota&&bo){const t=papel(bo)+(cerrable(bo)?P.f==="res"?bt(`Cerrar y cobrar ${bo.v>>1}`,"cerrar","","ama"):`<p class="c som">Podrás cerrarla cuando salga el resultado de la ronda.</p>`:"");if(h.dataset.h!==t){h.dataset.h=t;h.innerHTML=`<div>${t}</div>`}}}
+ const h=$("#hoja");h.hidden=!(S.nota&&bo);if(S.nota&&bo){const t=papel(bo)+(cerrable(bo)?P.f==="res"?bt(`Cerrar y cobrar ${pun(oferta(bo))} ya`,"cerrar","","ama"):`<p class="c som">Puedes cerrarla y cobrar ${pun(oferta(bo))} cuando salga el resultado de la ronda.</p>`:"");if(h.dataset.h!==t){h.dataset.h=t;h.innerHTML=`<div>${t}</div>`}}}
 
 /* La pantalla de antes se queda un suspiro encima y se funde */
 let fant=null;function funde(a){fant?.remove();fant=null;const y=scrollY;if(calma||!clave||!a.children.length||a.querySelector(".cal")){a.textContent="";return}
@@ -1918,7 +2559,7 @@ let tE=0;function efectos(){clearTimeout(tE);if(vj){tE=setTimeout(efectos,viajan
  if(P.pl.length>a.n)Son.toca("timbre");else if(P.pl.length<a.n||ya.on<a.on)Son.toca("puerta");else if(ya.on>a.on)Son.toca("vale");
  if(P.t===a.t){if(ya.ok>a.ok)Son.toca({preg:"posit",lista:"imán",vota:"pincha",apuesta:"ficha",directo:"ficha",ruleta:"ficha",otra:"ficha"}[P.f]||"toca");if(ya.va>a.va)Son.toca("vale");if(ya.av>a.av){Son.toca("susurro");vibra([80,60,80]);chiva()}if(ya.cu!==a.cu)Son.toca(["susurro","papel","goma"][ya.cu]);return}
  tm.forEach(clearTimeout);tm=[];Fx.limpia();escondeV();const f=P.f;if(f==="otra"&&!P.tir||P.x.rul1&&!P.tir&&P.x.rul&&maximo()>=saleR()&&f==="res"||f==="res"&&cole()&&P.x.piz)calienta();
- if(f==="lista")Son.toca("casino");if(a.f==="preg"&&P.pl.some(p=>p.on&&!p.ok)&&["abre","directo"].includes(f))Son.toca("horno");
+ if(f==="lista"){Son.toca("casino");setTimeout(adelanta,500)}if(a.f==="preg"&&P.pl.some(p=>p.on&&!p.ok)&&["abre","directo"].includes(f))Son.toca("horno");
  if(f==="preg"){Son.toca("papel");luego(.28,()=>Son.toca("imán"));if(!P.av&&!P.rev)luego(.55,()=>Son.toca(firma(P.q)));
   if(P.av){cartel(`<img src="${ARTE.chopped}" alt=""><h2>¡Ojo!</h2><p>En las próximas ${P.ven} rondas hay chopped.</p>`,2900);Son.toca("aviso");vibra([200,100,200])}
   else if(P.rev){cartel(`<h2>Ronda al revés</h2><p>Puntúa el raro. El montón se queda a cero.</p>`,2400);Son.toca("aviso")}
@@ -1990,7 +2631,7 @@ const voz=i=>Son.toca("quien",pj(i).c);let tD=0,tR=0;
 /* Lo que dice el filete de la portada al tocarlo. Es lo único que se mueve ahí: la abuela friega de espaldas y Cuki no sale (lo pidió Álvaro) */
 const TONTO=[["¿Eh?","eh"],["¿Qué día es hoy?","eh"],["<i>Buaaah…</i>","bostezo"],["¿Ya hemos empezado?","eh"],["Huele a mí.","huele"],["<i>¡Brrrp!</i>","eructo"],["¿Alguien ha dicho pan?","eh"],["Ah, que era una pregunta.","eh"],["Se me ha ido.","bostezo"]];
 /* Con qué suena cada botón. Vacío: ya suena lo que pasa después */
-const DEDO={ficha:"",directo:"",tira:"",otra:"",deshaz:"rastrillo",repite2:"",sinfichas:"",paso:"papel",nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",desp:"papel",guarda:"imán",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
+const DEDO={ficha:"",directo:"",tira:"",otra:"",deshaz:"rastrillo",repite2:"",sinfichas:"",paso:"papel",nota:"",vota:"",doy:"",endosa:"",cancela:"",olvida:"",salirme:"",masc:"",mudo:"",fuera:"",quien:"",quien2:"",digo:"",copia:"",voto:"",acuso:"",reparto:"",apuntapron:"",compra:"",chuleta:"",apuesto:"",cerrar:"",guardafoto:"cámara",selfie:"cámara",atras:"atrás",quedo:"atrás",cierrafoto:"atrás",op:"rueda",desp:"papel",guarda:"imán",mus:"rueda",cuantas:"rueda",ex:"luz",crea:"gas",entra:"timbre",empieza:"sarten",sigue:"gas",tipo:"cartas",quitapron:"goma",extra:"cartas",como:"rueda",nodoy:"goma",cambia:"goma",valida:"vale",comparte:"cartas",sig:"plato",nueva:"gas",ve:"papel",sonido:"luz",revancha:"gas",nocompra:"goma",pega:"boli",sinesperar:"campana"};
 const pausa=ms=>new Promise(r=>setTimeout(r,ms));
 const A={
 ve(x){if(x==="reglas"){paso=0;abierto=""}v=x;pinta();scrollTo(0,0)},paso(d){const n=paso+ +d;if(n<0)return;if(n>=base().length+!!extras().length)return A.atras();paso=n;pinta();scrollTo(0,0)},desp(g){abierto=abierto===g?"":g;pinta();if(abierto)setTimeout(()=>{const e=$(".des.si");if(e)scrollTo({top:Math.max(0,scrollY+e.getBoundingClientRect().top-$("header").offsetHeight-10),behavior:calma?"auto":"smooth"})},30)},nueva(m){modo=m;v="crear";pinta()},
@@ -2011,9 +2652,10 @@ masc(){const L=TONTO,e=$(".emp0"),d=$("#dicho");if(!e)return;const i=S.mk=((S.mk
  mueve(e,[{transform:"none"},{transform:"scale(1.09,.88)",offset:.2},{transform:"scale(.94,1.09) rotate(-5deg)",offset:.45},{transform:"scale(1.03,.97) rotate(4deg)",offset:.7},{transform:"none"}],520);{const[x,y]=centro(e);Fx.golpe(x,y,14)}
  tD=setTimeout(()=>{const d=$("#dicho");if(d)d.hidden=true},2300)},
 empieza(){if(vivos().length>2){empieza();cambio()}},sinesperar(){if(P.f==="lista"){ronda();cambio()}},
-tipo(k){S.k=k;const n=TIPOS().find(x=>x[0]===k)[2];if(n&&!n.includes(S.n))S.n=n[0];if(!n)S.n=0;pinta()},quien(i){voz(i);S.id=i;if(S.id2===i)S.id2="";pinta()},quien2(i){voz(i);S.id2=i;pinta()},cuantas(n){S.n=+n;pinta()},
-apuntapron(){const n=TIPOS().find(x=>x[0]===S.k)[2],x=[S.k,S.id,n?S.n:0,S.k==="mas"?S.id2:""];if(S.l.some(y=>y[0]===x[0]&&y[1]===x[1]&&y[3]===x[3]))return aviso("Eso ya lo tienes apuntado.");S.l=[...S.l,x];S.id=S.id2="";S.nuevo=S.l.length-1;Son.toca("boli",.55);pinta();S.nuevo=-1},
-quitapron(i){S.l=S.l.filter((_,k)=>k!=i);pinta()},compra(){Son.toca("posit");quiero({bo:S.l});S.l=[]},nocompra(){S.l=[];quiero({bo:[]})},
+vela(q){const e=[...document.querySelectorAll(".arma "+q)].pop();if(e)scrollBy({top:Math.max(0,e.getBoundingClientRect().bottom-innerHeight*.74),behavior:calma?"auto":"smooth"})},
+tipo(k){S.k=k||"";const o=PRON[k];S.d=1;S.id2="";if(o?.n){S.n=o.n[2];/* se empieza por una que tenga gracia: la primera que pague el doble */if(!o.x)for(let n=o.n[0];n<=o.n[1];n+=o.n[3])if(precio([[k,S.id,n,1,""]])>=1.9){S.n=n;break}}pinta();A.vela(k?".asi,.cuan,.caras,.tipos":".tipos")},quien(i){if(i!=="*")voz(i);S.id=i;if(S.id2===i)S.id2="";if(!TIPOS().some(t=>t[0]===S.k)){S.k="";S.id2=""}pinta();A.vela(".asi,.tipos")},quien2(i){voz(i);S.id2=i;pinta();A.vela(".asi")},extra(x){S.id2=x;pinta();A.vela(".asi")},como(d){S.d=+d;pinta()},cuantas(n){const o=PRON[S.k].n;S.n=Math.max(o[0],Math.min(o[1],S.n+ +n*o[3]));pinta()},
+apuntapron(){const x=armado();if(!x)return;if(S.l.some(y=>clave3(y)===clave3(x)))return aviso("Eso ya lo tienes apuntado. Quítalo para cambiarlo.");S.l=[...S.l,x];S.mon||=Math.min(1,techo(pj(yo)));S.id=S.id2=S.k="";S.nuevo=S.l.length-1;Son.toca("boli",.55);pinta();S.nuevo=-1;scrollTo({top:0,behavior:calma?"auto":"smooth"})},
+quitapron(i){S.l=S.l.filter((_,k)=>k!=i);pinta()},compra(){Son.toca("posit");quiero({bo:S.l,bm:S.mon});S.l=[]},nocompra(){S.l=[];quiero({bo:[]})},
 nota(){S.nota=!S.nota;Son.toca("papel");pinta()},cerrar(){Son.toca("moneda");quiero({cer:1});S.nota=false;pinta()},
 pega(){const e=$("#resp"),t=limpia(e?.value,60);if(!t){e?.focus();return aviso("Pon algo, aunque sea una burrada.")}contesta(t)},digo(i){voz(i);contesta(i)},cambia(){S.edita=P.t;S.resp=[P.t,P.q.ti==="gente"?"":hecho().r?.[0]||""];pinta()},
 chuleta(){S.chu=P.t;Son.toca("susurro");pinta()},copia(i){voz(i);S.chu=false;quiero({ch:i})},
@@ -2023,7 +2665,7 @@ sinfichas(){aviso("Toca primero las fichas que te juegas.");mueve($(".fis"),[{tr
 deshaz(){S.fs=fs().slice(0,-1);apuntaF()},repite2(){S.fs=S.ulR.map(x=>[...x]);Son.toca("fichas");apuntaF()},tira(){const l=junta(fs());if(!l.length)return;Son.toca("fichas");quiero({ru:l})},otra(x){Son.toca(+x?"fichas":"rastrillo");quiero({ot:+x})},
 valida(i){const l=i.split(",");S.va=S.va.includes(l[0])?S.va.filter(x=>!l.includes(x)):[...S.va,...l];quiero({va:S.va})},
 voto(i){if(!P.ven){Son.toca("pincha");S.voto=i;quiero({v:[i,""]})}else{S.voto=i;Son.toca("pincha");pinta()}mueve($(".frito.si .vira"),[{transform:"translateX(1.2rem) rotate(1.5deg)"},{transform:"translateX(-.7rem)"},{transform:"none"}],240)},acuso(i){S.ac=S.ac===i?"":i;if(S.ac)Son.toca("huele");pinta()},vota(){Son.toca("posit");quiero({v:[S.voto,S.ac]})},
-endosa(i){Son.toca("chancla");quiero({da:{[i]:P.da.n}})},doy(i){const s=Object.values(S.da).reduce((a,x)=>a+x,0);if(s>=P.da.n)return;S.da={...S.da,[i]:(S.da[i]||0)+1};Son.toca("punto",s);if(s+1===P.da.n){const t=P.t;clearTimeout(tR);tR=setTimeout(()=>{if(P?.t===t&&Object.values(S.da).reduce((a,x)=>a+x,0)===P.da.n)A.reparto()},1300)}pinta()},nodoy(){clearTimeout(tR);S.da={};pinta()},reparto(){Son.toca("chancla");quiero({da:S.da})},
+endosa(i){Son.toca("chancla");quiero({da:{[i]:P.da.n}})},doy(i){const su=()=>r1(Object.values(S.da).reduce((a,x)=>a+x,0)),n=P.da.n,s=su();if(s>=n)return;S.da={...S.da,[i]:r1((S.da[i]||0)+Math.min(trozo(n),r1(n-s)))};Son.toca("punto",Object.keys(S.da).length);if(su()===n){const t=P.t;clearTimeout(tR);tR=setTimeout(()=>{if(P?.t===t&&su()===n)A.reparto()},1300)}pinta()},nodoy(){clearTimeout(tR);S.da={};pinta()},reparto(){Son.toca("chancla");quiero({da:S.da})},
 /* Un toque antes de que salga todo no cuenta (si no, se quedaría guardado y saltaría después) */
 sig(){if(Date.now()-tPaso<(P.f==="sarten"?1:Math.max(1,S.sd||0))*1000)return;quiero({sig:1})},revancha(){P.pl=P.pl.filter(p=>p.on);limpiaPartida();escena("sala");cambio()},
 /* Atrás: cierra lo que esté abierto encima, vuelve a la pantalla de antes o pregunta. Da false si ya no hay más atrás */
@@ -2068,7 +2710,7 @@ const DIB={},cueceD=async k=>{if(DIB[k])return;const i=DIB[k]=new Image();i.src=
  const va=async()=>{const L=L1.length?L1:v==="sala"?L2:null;if(L&&!L.length)return;if(!L||fant||Date.now()-toque<1100)return setTimeout(va,L?250:900);try{await L.shift()()}catch(e){console.error(e)}setTimeout(()=>rato1(va),40)};cargado.then(()=>setTimeout(()=>rato1(va),150))}
 /* Si dos pantallas seguidas van a tirones de verdad, se quitan los adornos que no paran */
 let nLento=0,mirando=0;function pulso(){if(mirando||calma||document.hidden||document.body.classList.contains("flojo"))return;mirando=1;const l=[];let u=0;const g=n=>{if(u)l.push(n-u);u=n;if(l.length<40)return requestAnimationFrame(g);mirando=0;l.sort((a,b)=>a-b);if(document.hidden||l[24]<27)nLento=0;else if(++nLento>1)document.body.classList.add("flojo")};requestAnimationFrame(g)}
-if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Mus,Fx,acierta,mismo,numero,LCOLE,LMON,estado,vale,cambio,pinta,yo,llama:(f)=>eval(f)};
+if(LOCAL)window.prueba={P:()=>P,H:()=>H,O,Son,Mus,Fx,acierta,mismo,numero,LCOLE,LMON,estado,precio,premio,cambio,pinta,yo,llama:(f)=>eval(f)};
 
 }
 </script>

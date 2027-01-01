@@ -18,7 +18,7 @@ export const toca=async(p,a)=>{const[x,y]=await sitio(p,a);await p.mouse.click(x
 /* Señales de que un estilo se ha colado donde no era (lo de «París» en negro, 1.24-1.28, y las caras del boletín en rojo): letras que no se leen sobre su propio fondo, caras sin cara y sombras más grandes que la pantalla */
 export const raro=p=>p.evaluate(()=>{const n=c=>{const m=c.match(/[\d.]+/g).map(Number);return{r:m.slice(0,3),a:m[3]??1}},lu=r=>r.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),o=new Set,nom=e=>(e.className||e.tagName)+':'+e.textContent.trim().slice(0,20);
  for(const e of document.querySelectorAll('#app *,#hoja *,#lista *')){if(e.closest('.fant,[hidden]')||!e.getClientRects().length)continue;const s=getComputedStyle(e);
-  if(e.matches('.cara')&&!/url\(/.test(s.backgroundImage))o.add('SIN CARA '+nom(e.parentElement));
+  if(e.matches('.cara')&&!e.closest('.mesa')&&!/url\(/.test(s.backgroundImage))o.add('SIN CARA '+nom(e.parentElement));
   if(!e.closest('.cocip')&&s.boxShadow!=='none'&&s.boxShadow.match(/-?[\d.]+px/g).some(v=>Math.abs(parseFloat(v))>innerWidth))o.add('SOMBRA '+nom(e));
   if(s.textShadow==='none'&&s.position!=='absolute'&&[...e.childNodes].some(t=>t.nodeType===3&&t.data.trim())){let q=e,f;while(q&&q.id!=='app'){const z=getComputedStyle(q);if(z.backgroundImage!=='none')break;const c=n(z.backgroundColor);if(c.a>.9){f=c.r;break}q=q.parentElement}if(f){const a=lu(n(s.color).r),b=lu(f),k=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(k<2.6)o.add('NO SE LEE '+nom(e)+' '+k.toFixed(1))}}}
  return[...o]});
