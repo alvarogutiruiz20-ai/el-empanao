@@ -1,0 +1,10 @@
+/* Alguien entra a mitad de una apuesta y apuestan a que va a la sartén: los puntos tienen que seguir siendo números y se tiene que poder seguir apostando.  node llegan.mjs [dirección de otra versión] */
+import {b,er,mk,U} from './util.mjs';const DIR=process.argv[2]||U;
+const G=await mk(DIR,393,820,`localStorage.setItem("em_o",JSON.stringify({v:3,rul:true,comb:false,chop:false,piz:false,dirp:100,sar:false}))`);await G.click('[data-a="nueva:cole"]');await G.fill('#nombre','Álvaro');await G.click('[data-a=crea]');await G.waitForSelector('.qr');const url=G.url();
+const entra=async n=>{const p=await mk(url,393,820);await p.fill('#nombre',n);await p.click('[data-a=entra]');return p},ps=[await entra('Marta'),await entra('Dani')];await G.waitForFunction(()=>prueba.P().pl.length===3);await G.click('[data-a=empieza]');
+await G.evaluate(()=>{prueba.llama('(()=>{P.r=2;ronda();cambio()})()')});await G.waitForTimeout(500);for(const p of[G,...ps]){await p.fill('#resp','zzz');await p.click('.posit .bt')}
+await G.waitForFunction(()=>prueba.P().f==='directo');await entra('Nuevo');await G.waitForFunction(()=>prueba.P().pl.length===4);const M=ps[0];await M.waitForTimeout(700);
+await M.click('.fis .f10');await M.locator('[data-a^="directo:"].ft').last().click();await G.evaluate(()=>{prueba.H().fin=Date.now()});await G.waitForFunction(()=>prueba.P().f==='abre');await G.evaluate(()=>{prueba.llama('trasAbrir();cambio()')});await G.waitForTimeout(600);
+console.log('puntos',await G.evaluate(()=>prueba.P().pl.map(p=>p.n+' '+p.pts).join(', ')));
+await G.evaluate(()=>prueba.llama('(()=>{const g=P.pl.map(p=>p.id);escena("apuesta",{q:{n:"P",as:"Lengua"},pz:g[2],cu:{1:2.4,0:1.5},est:[0,0]},40);cambio()})()'));await M.waitForTimeout(4500);await M.click('.fis .f5');await M.waitForTimeout(200);const mon=await M.textContent('.monto b');await M.click('[data-a="apuesto:1"]');await M.waitForTimeout(700);
+const ok=await G.evaluate(()=>prueba.P().pl[1].ok);console.log(ok?'bien ':'PILLADO','apuesta siguiente: ficha',mon,'aceptada',ok,er);await b.close();

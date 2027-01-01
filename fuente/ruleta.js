@@ -48,7 +48,7 @@ function sitioEn(x,y,k=.25){const e=document.querySelector(".pano.vivo .pa");if(
 const tag=(a,n)=>`<b>×${pagaR(a)}</b> ${n?`ganas ${pun(gR(a,n))}`:"no cabe"}`;
 /* Lo que se lee arriba mientras apuntas: qué números cubre, por cuánto multiplica, lo que ganas y lo que cabe */
 const reza=(a,n,h)=>`<b>${nomS(a)}</b><span>${n?`Multiplica <b>×${pagaR(a)}</b>. Con ${pun(n)} ganas <b>${pun(gR(a,n))}</b>. Aquí cabe hasta ${pun(h)}.`:`Multiplica <b>×${pagaR(a)}</b>, pero ahí ya no cabe más.`}</span>`;
-let arr=null;const vivoP=()=>vivo()&&P.f==="ruleta"&&document.querySelector(".pano.vivo");
+let arr=null;const vivoP=()=>vivo()&&P.f==="ruleta"&&document.querySelector(".pano.vivo")||null;
 function alumbra(a){const o=vivoP();if(!o)return;const l=a?SITIO[a][0]:[];for(const e of o.querySelectorAll("[data-n]"))e.classList.toggle("on",l.includes(+e.dataset.n));for(const e of o.querySelectorAll("[data-s]"))e.classList.toggle("on",e.dataset.s===a);
  const m=o.querySelector(".marca");m.hidden=!a;if(a){const[x,y]=dondeS(a);m.style.left=x+"%";m.style.top=y+"%"}}
 function coge(e,n,de){const f=document.createElement("i");f.className="fi volad f"+colorF(n)*10;f.innerHTML=`<b>${pun(n)}</b><em></em>`;f.style.cssText="opacity:0";document.body.append(f);
@@ -66,7 +66,8 @@ const junta=l=>{const m=new Map;for(const[a,n]of l)m.set(a,r1((m.get(a)||0)+n));
 function apuntaF(){quiero({rb:junta(fs())})}
 function poneF(a,n,de){S.fs=de?fs().filter(x=>x[0]!==de):fs();S.fs=[...S.fs,[a,n]];S.nue=a;Son.toca("ficha",sumaR(S.fs));vibra(14);apuntaF();S.nue="";}
 function noCabe(l){const p=pj(yo),t=techo(p);aviso(sumaR(l)>=t-1e-9?t<4?"Ya está puesto todo lo que tienes.":"Ya están los 4 puntos puestos.":"Ahí no cabe más: es el tope de lo que se puede ganar.");mueve(document.querySelector(".pano.vivo .pa"),[{transform:"translateX(-.5rem)"},{transform:"translateX(.5rem)"},{transform:"none"}],180)}
-document.addEventListener("pointerdown",e=>{if(arr||e.button>0||!vivoP()||pj(yo).ok||!$("#salida").hidden)return;const f=e.target.closest(".cajon [data-f]"),pa=e.target.closest(".pano.vivo .pa");if(!f&&!pa)return;
+/* Un primer dedo nuevo quiere decir que el de antes ya no está: en iPhone, si la pantalla cambia con la ficha en la mano, el aviso de soltarla no llega y no se podía coger ninguna más */
+document.addEventListener("pointerdown",e=>{if(arr&&e.isPrimary)suelta(false);if(arr||e.button>0||!vivoP()||pj(yo).ok||!$("#salida").hidden)return;const f=e.target.closest(".cajon [data-f]"),pa=e.target.closest(".pano.vivo .pa");if(!f&&!pa)return;
  if(f){S.fsel=+f.dataset.f;for(const b of document.querySelectorAll(".cajon [data-f]"))b.setAttribute("aria-pressed",b===f);coge(e,S.fsel,"");Son.toca("tic")}
  else{const q=e.target.closest(".fp")?.dataset.p,s=q&&r1(fs().filter(x=>x[0]===q).reduce((a,x)=>a+x[1],0));coge(e,q?s:S.fsel||.5,q||"")}
  arr.pa=!!pa},{passive:true});

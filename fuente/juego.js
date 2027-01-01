@@ -5,7 +5,7 @@ let trozos=[],clave="",ultT=0;
 function pinta(){if(!v)return;const k0=vivo()?P.f+P.t:v;if(ultT!==k0){ultT=k0;S.voto=S.ac=S.ru="";S.mon=0;S.ulR=MIO.a?.ru||S.ulR;S.fs=null;S.da={};S.va=[];S.edita=false;S.chu=false;if(!P||P.f!=="sala")S.nota=false}
  const[c,fondo,...b]=(echado?V.fuera:V[v])(),a=$("#app"),nueva=k0!==clave,foco=document.activeElement?.id,quito=nueva&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"");
  const vi=nueva?traslado(fondo):0;if(nueva){vocea();APP?.color?.(...v==="inicio"?["#66472c","#7d4521"]:["#7a4a22","#7a4a22"])}efectos();a.className=c;pasaA(fondo,vi);document.body.classList.toggle("mon",P?!cole():modo==="monton");
- if(nueva){if(quito)document.activeElement.blur();funde(a);trozos=[];clave=k0;scrollTo(0,0);setTimeout(pulso,600)}
+ if(nueva){if(arr)suelta(false);if(quito)document.activeElement.blur();funde(a);trozos=[];clave=k0;scrollTo(0,0);setTimeout(pulso,600)}
  b.forEach((x,i)=>{const[h,o={}]=Array.isArray(x)?x:[x];if(trozos[i]===h)return;let d=a.children[i];if(!d){d=document.createElement("div");d.className="t "+(o.c||"");const de=(o.d??i*.05)+Math.max(0,vi-.1)+"s";d.style.animationDelay=de;d.style.setProperty("--d",de);a.append(d)}else{d.style.setProperty("--d","0s");d.classList.add("ya")}
   const f=d.querySelector(".caras"),sx=f?.scrollLeft;d.innerHTML=h;trozos[i]=h;if(sx&&d.querySelector(".caras"))d.querySelector(".caras").scrollLeft=sx;
   for(const e of d.querySelectorAll("textarea,input[type=text]")){if(e.id==="nombre")e.value=gente[0].n;if(e.id==="resp"&&S.resp?.[0]===P.t)e.value=S.resp[1]}
@@ -81,7 +81,7 @@ setInterval(()=>{const e=$("#reloj"),q=relojFin?Math.max(0,relojFin-Date.now()):
  if(e){const x=relojFin?String(s):"";if(e.textContent!==x)e.textContent=x;e.style.setProperty("--q",P.dur?q/(P.dur*1000):0);e.classList.toggle("ya",s<=5&&q>0)}document.body.classList.toggle("prisa",!!e&&s<=5&&q>0&&vivo()&&["preg","directo","pizarra"].includes(P.f)&&!pj(yo).ok);
  if(relojFin&&s!==ultS&&vivo()){if(P.f==="preg"&&s<=5&&s>0&&!pj(yo).ok)Son.toca("pita",5-s);else if(s<=5&&s>0&&["pizarra","sarten","vota","directo","ruleta","apuesta"].includes(P.f))Son.toca("tic")}ultS=s;
  if(vivo()&&P.f==="preg"&&relojFin&&s!==ultC){ultC=s;if(!daTiempo(relojFin)&&document.querySelector("[data-a=chuleta],[data-a^=\"copia:\"]"))pinta()}
- const nada=net&&!net.on(),p=!host&&P&&!echado&&v==="sala"&&Date.now()-visto>8000;
+ destraba();sordo();const nada=net&&!net.on()&&(host||Date.now()-tCo>6000),p=!host&&P&&!echado&&v==="sala"&&Date.now()-visto>8000;
  /* Si quien lleva la partida se queda sin internet, el reloj se para: nadie pierde tiempo por eso */
  if(host&&H?.fin&&nada&&P.f!=="sala"){H.fin+=Date.now()-tReloj;relojFin=H.fin}tReloj=Date.now();if(!nada)tNada=0;else tNada||=Date.now();
  const t=!sec||v!=="sala"||yendo||echado?"":nada&&Date.now()-tNada>1500?host&&P.f!=="sala"?"Te has quedado sin internet. El reloj está parado hasta que vuelva.":"Sin conexión. Buscando señal…":!nada&&p?`${P.pl[0]?.n||"Quien lleva la partida"} se ha quedado sin conexión. En cuanto vuelva, seguimos.`:"";if($("#net").textContent!==t)$("#net").textContent=t;

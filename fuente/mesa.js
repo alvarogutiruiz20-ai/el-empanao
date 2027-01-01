@@ -59,7 +59,7 @@ function acierta(q,s){if(!limpia(s,60))return false;if(q.ti==="num"){const n=num
 
 /* ── La partida ── */
 function empieza(){P.pl=P.pl.filter(p=>p.on);ajustes();limpiaPartida();H.us=disco.lee("us",[]);if(P.x.comb)escena("lista");else ronda()}
-function ronda(){const deCasa=["gira","recuento"].includes(P.f)&&P.tir;ajustes();P.r++;const x=P.x,n=vivos().length;P.av=false;
+function ronda(){const deCasa=["gira","recuento"].includes(P.f)&&P.tir;ajustes();P.r++;for(const p of P.pl)p.pts=+p.pts||0;const x=P.x,n=vivos().length;P.av=false;
  if(P.ven>1)P.ven--;else{P.ven=0;if(x.chop&&n>2&&P.r>=H.prox){P.ven=x.vent;P.av=true;H.cho=null;H.cr=P.r+dado(x.vent)}}
  H.resp={};H.rn={};H.w={};H.chs=[];H.va={};H.d={};H.ap={};H.no=[];H.ob=[];Object.assign(P,{pv:{},gan:null,emp:[],caz:null,mal:null,rotos:[],rdir:[],rows:[],sa:[],va:{},pz:"",rev:false,dir:false,sol:"",nadie:false});
  const q=H.q=saca();
@@ -83,7 +83,7 @@ function media(n){const l=P.pl.flatMap(p=>limpio(p.id)).filter(h=>h.n===n);retur
 function falla(i,q){let o=2,e=2;for(const h of limpio(i)){const w=q.as&&h.as===q.as?2:1;o+=w*h.f;e+=w*media(h.n)}return Math.min(.92,Math.max(.08,media(q.n)*o/e))}
 const cuota=p=>Math.min(9,Math.max(1.1,r1(.95/p))),lleva=i=>{const l=limpio(i);return[l.reduce((a,h)=>a+h.f,0),l.length]};
 /* Fichas de 0,2, de 0,5 y de 1, que se van sumando: hasta 4 de tus puntos, o los que tengas. A quien está a cero le fía 1 la casa: si pierde, no debe nada */
-const FICHAS=[.2,.5,1],techo=p=>p.pts<=0?1:Math.min(4,p.pts),cabe=(p,n)=>typeof n==="number"&&n>=.1&&n<=techo(p)&&r1(n)===n,gana=(n,c)=>Math.max(.1,r1(n*(c-1)));
+const FICHAS=[.2,.5,1],techo=p=>p.pts<=0?1:Math.min(4,p.pts),cabe=(p,n)=>typeof n==="number"&&n>=.1&&n<=techo(p)&&r1(n)===n,gana=(n,c)=>Math.max(.1,r1(n*((c||1.1)-1)));
 const paga=(g,de,a,ok,[x,n],c,fi)=>P.rdir.push({de,a,ok,x,n,c,g:ok?suma(g,de,gana(n,c)):fi?0:suma(g,de,-n)});
 /* En la pizarra es obligatorio apostar: quien estaba y no lo ha hecho pierde 1. A quien se le ha ido la conexión, no */
 function aPizarra(){const q=H.q;H.no=(H.ob||[]).filter(i=>i!==P.pz&&H.ap[i]==null&&pj(i).on&&(i===yo||Date.now()-(H.vis[i]||0)<8000));escena("pizarra",{q:{t:q.t,n:q.n,as:q.as,ti:q.ti}},(P.x.seg||30)+3)}
@@ -108,7 +108,7 @@ function validez(){let c=false;const n={};for(const i of P.sa){n[i]=Object.entri
  for(const i of[...P.sa])if(n[i]>=hacenFalta(i)){P.sa=P.sa.filter(x=>x!==i);const y=P.rows.find(r=>r.ids.includes(i));if(y.ids.length>1){y.ids=y.ids.filter(x=>x!==i);P.rows.push({t:y.t,ids:[i],ok:true,va:1})}else{y.ok=true;y.va=1}P.burr=P.burr.filter(b=>b.id!==i||b.q!==H.q.t);c=true}if(c)puntua();
  if(JSON.stringify(n)!==JSON.stringify(P.va)){P.va=n;c=true}return c}
 /* Suma o resta, sin bajar de cero. Devuelve lo que ha cambiado de verdad */
-const suma=(g,i,n)=>{const p=pj(i),a=p.pts,d=r1((p.pts=Math.max(0,r1(a+n)))-a);g[i]=r1((g[i]||0)+d);if(!g[i])delete g[i];return d};
+const suma=(g,i,n)=>{const p=pj(i),a=p.pts=+p.pts||0;n=+n||0;const d=r1((p.pts=Math.max(0,r1(a+n)))-a);g[i]=r1((g[i]||0)+d);if(!g[i])delete g[i];return d};
 function trasAbrir(){const g=P.gan={},cero=i=>pj(i).pts<=0,fia=Object.fromEntries(P.pl.map(p=>[p.id,cero(p.id)]));for(const y of P.rows)if(y.pt)for(const i of y.ids)suma(g,i,y.pt);
  if(P.pz){const f=P.sa.includes(P.pz);apunta(P.pz,f,true);for(const i in H.ap){if(!P.pl.some(p=>p.id===i))continue;const x=H.ap[i];paga(g,i,P.pz,!!x[0]===!f,x,P.cu[x[0]],fia[i])}for(const i of H.no||[])if(P.pl.some(p=>p.id===i)){P.rdir.push({de:i,a:P.pz,ok:false,no:1,g:suma(g,i,-1)})}if(f){suma(g,P.pz,-1);P.emp=[P.pz]}return resultado()}
  if(!P.rev)for(const p of vivos())apunta(p.id,P.sa.includes(p.id));
@@ -219,7 +219,7 @@ function recibe(m){if(!P||!m.id||P.fuera.includes(m.id))return;
  if((H.ult[m.id]||0)>=m.k)return;H.ult[m.id]=m.k;H.vis[m.id]=Date.now();(H.su??={})[m.id]=m.su;
  if(m.adios){const q=P.pl.find(x=>x.id===m.id);if(!q)return;H.vis[m.id]=0;if(P.f==="sala")P.pl=P.pl.filter(x=>x!==q);else q.on=false;mira();return cambio()} /* se ha salido */
  let p=P.pl.find(x=>x.id===m.id),c=false;const n=limpia(m.n,14);
- if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:INICIO,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);c=true}
+ if(!p){if(!n||P.pl.length>=16||P.f==="notas"||!/^[0-9a-f]{12}$/.test(m.id))return;const l=P.pl.map(x=>x.pts).sort((a,b)=>a-b);p={id:m.id,n,h:"",on:true,pts:P.r?l[l.length>>1]||0:INICIO,ok:false,c:[...Array(16).keys()].find(i=>!P.pl.some(x=>x.c===i))};let i=2;while(P.pl.some(x=>x.n===p.n))p.n=n+" "+i++;P.pl.push(p);if(P.f==="directo")P.cu={...P.cu,[p.id]:cuota(falla(p.id,H.q))};c=true}
  if(!p.on){p.on=true;c=true}
  if(!m.h&&p.h&&!m.fh){p.h="";c=true}
  for(const id of m.pide||[]){const f=H.fotos[id];if(f&&Date.now()-(H.env[id]||0)>1500){H.env[id]=Date.now();net?.di({ft:id,h:f.h,d:f.d})}}

@@ -15,8 +15,11 @@ let cajaV=null;function montaViaje(){if(cajaV)return cajaV;const d=cajaV=documen
  d.innerHTML=`<div class="mundo"><img class="fn" src="${ARTE.dentro}" alt=""><img class="fh" src="${ARTE.horno}" alt=""><img class="za" src="${ARTE.za_feliz}" alt=""><img class="cu" src="${ARTE.cuarto}" alt=""><i class="res"></i><div class="hoja3 n"><div><i></i><img src="${ARTE.pu_nev}" alt=""></div></div><div class="hoja3 h"><div><i></i><img src="${ARTE.pu_hor}" alt=""></div></div></div><i class="fog"></i><p></p>`;
  $("#fondo").after(d);d.onclick=()=>vj?.acaba(true);return d}
 /* Deja las imágenes descifradas antes de que hagan falta */
-const calienta=()=>{Son.afina();if(calma)return;for(const e of montaViaje().querySelectorAll("img"))e.decode?.().catch(()=>{})};
-function viaje(ida,den,rotulo){if(calma||!Element.prototype.animate||document.hidden)return 0;vj?.acaba();
+const calienta=()=>{Son.afina();if(calma||sinViaje)return;for(const e of montaViaje().querySelectorAll("img"))e.decode?.().catch(()=>{})};
+/* El viaje pide mucha memoria a la gráfica. En móviles muy justos, o si el anterior fue a tirones, se entra al horno con un fundido */
+let sinViaje=navigator.deviceMemory<=2||!!rato.lee("sinv",0);
+function vigila(yo){let u=0,n=0,g=0;const t0=performance.now(),f=t=>{if(u)g=Math.max(g,t-u);u=t;n++;if(vj===yo)return requestAnimationFrame(f);const s=(performance.now()-t0)/1000;if(!document.hidden&&s>1&&(n/s<14||g>900)){sinViaje=true;rato.pon("sinv",1)}};requestAnimationFrame(f)}
+function viaje(ida,den,rotulo){if(calma||sinViaje||document.body.classList.contains("flojo")||!Element.prototype.animate||document.hidden)return 0;vj?.acaba();
  const d=montaViaje(),q=s=>d.querySelector(s),G=guion(den),T=ida?DV:DR,N=70,w=innerWidth,h=innerHeight,an=[];d.hidden=false;d.style.opacity="";
  for(const[o,z,e]of[[NEV,G.zn,".fn"],[HOR,G.zh,".fh"]]){const k=Math.max(Math.max(w/o.iw,h/o.ih)/z,o.w/o.iw,o.h/o.ih),W=o.iw*k,H=o.ih*k,b=e===".fh"?Math.max(o.y+o.h,o.y+o.h/2+h/2/z):o.y+o.h/2+H/2;q(e).style.cssText=`width:${W}px;height:${H}px;left:${o.x+o.w/2-W/2}px;top:${b-H}px`}
  const pista=(e,f)=>an.push(q(e).animate(Array.from({length:N+1},(_,i)=>f(i/N*DV)),{duration:T*1000,direction:ida?"normal":"reverse",fill:"both",easing:"linear"}));
@@ -31,8 +34,8 @@ function viaje(ida,den,rotulo){if(calma||!Element.prototype.animate||document.hi
  if(ida){if(den)en(.5,()=>Son.toca("cierra"));en(.75,()=>Son.toca("vuelo"));en(1.93,()=>Son.toca("portón"));en(2.5,()=>{Son.toca("campanilla");vibra([40,50,90])})}else{en(2.45,()=>Son.toca("portón",1));en(1.8,()=>Son.toca("vuelo"));if(den)en(1,()=>Son.toca("nevera"))}
  const yo=vj={fin:Date.now()+T*1000,acaba(corta){if(vj!==yo)return;const resto=viajando();vj=null;clearTimeout(yo.r);ts.forEach(clearTimeout);document.body.classList.remove("envia");
   if(corta&&resto>.05)for(const x of $("#app").getAnimations?.({subtree:true})||[])try{x.currentTime+=resto*1000}catch{}
-  if(corta)efectos();const s=d.animate([{opacity:1},{opacity:0}],{duration:260,easing:"ease-out",fill:"forwards"});s.onfinish=()=>{if(!vj)d.hidden=true;s.cancel();if(!vj)an.forEach(a=>a.cancel())}}};
- yo.r=setTimeout(()=>yo.acaba(),T*1000);return T}
+  if(corta)efectos();const s=d.animate([{opacity:1},{opacity:0}],{duration:260,easing:"ease-out",fill:"forwards"});const ya=()=>{if(s.hecho)return;s.hecho=1;if(!vj)d.hidden=true;s.cancel();if(!vj)an.forEach(a=>a.cancel())};s.onfinish=ya;setTimeout(ya,600)}};
+ yo.r=setTimeout(()=>yo.acaba(),T*1000);vigila(yo);return T}
 /* ¿Toca viajar? Solo si van todos: a la ruleta y a apostar por quien sale a la pizarra. Quien apuesta porque quiere entra con un fundido */
 let dentroH=false;function traslado(k){if(k===sitio||v!=="sala"||!P||calmaSitio){if(vj&&(v!=="sala"||!P||k!==sitio))vj.acaba();if(k!=="horno")dentroH=false;return 0}
  if(k==="horno"){if(!["ruleta","apuesta"].includes(P.f))return 0;dentroH=true;return viaje(true,sitio==="dentro",P.f==="ruleta"?"<b>¡Al casino!</b>Jugáis todos":`<b>¡Al casino!</b>${P.pz===yo?"Sales a la pizarra":N(P.pz)+" sale a la pizarra"}`)}

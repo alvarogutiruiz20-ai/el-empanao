@@ -56,7 +56,7 @@ public class Principal extends Activity {
         baja();
         setContentView(caja);
         // Primero sale la cocina y después se monta el navegador, que tarda un rato: así no hay pantalla vacía al abrir.
-        caja.postDelayed(new Runnable() { public void run() { if (!isDestroyed()) monta(); } }, 32);
+        caja.postDelayed(new Runnable() { public void run() { if (!isDestroyed()) monta(casa()); } }, 32);
     }
 
     private static final int OSCURO = 0xff1d0f06;
@@ -92,7 +92,9 @@ public class Principal extends Activity {
         t.animate().alpha(0).setDuration(160).withEndAction(new Runnable() { public void run() { caja.removeView(t); t.setImageDrawable(null); } });
     }
 
-    private void monta() {
+    private long caida = 0;
+
+    private void monta(String sitio) {
         web = new WebView(this);
         web.setBackgroundColor(0xff7a4a22);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
@@ -115,10 +117,22 @@ public class Principal extends Activity {
         web.setWebViewClient(new WebViewClient() {
             // Dentro solo vive el juego. Cualquier otro enlace se queda fuera.
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return !url.startsWith(casa()); }
+            // Si el móvil se queda sin memoria y cierra el navegador de dentro, se abre otro en la misma partida en vez de quedarse parado o cerrarse la app.
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                if (v != web) return true;
+                String u = v.getUrl();
+                boolean seguido = System.currentTimeMillis() - caida < 15000;
+                caida = System.currentTimeMillis();
+                web = null;
+                caja.removeView(v);
+                v.destroy();
+                if (!isDestroyed()) monta(u != null && u.startsWith(casa()) && !seguido ? u : casa());
+                return true;
+            }
         });
         web.addJavascriptInterface(new Puente(), "EmpanaoApp");
         caja.addView(web, 0, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        web.loadUrl(casa());
+        web.loadUrl(sitio);
     }
 
     private static String casa() { return "http://127.0.0.1:" + puerto + "/"; }

@@ -7,7 +7,10 @@ A=$(cd "$(dirname "$0")" && pwd); W="$A/../.."; T=$(mktemp -d)
 SDK=${SDK:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 mkdir "$T/assets" "$T/clases"
 cp "$W/index.html" "$W/icono.png" "$W/manifest.json" "$A/../arte/portada.webp" "$T/assets/"
-javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK" -d "$T/clases" "$A"/src/com/alvaro/empanao/*.java
+# RenderProcessGoneDetail existe desde Android 8, pero no en estas herramientas: se compila con un molde vacío que no va en la app
+mkdir -p "$T/molde/android/webkit" "$T/moldec"; echo 'package android.webkit; public class RenderProcessGoneDetail {}' > "$T/molde/android/webkit/RenderProcessGoneDetail.java"
+javac -nowarn -source 8 -target 8 -bootclasspath "$SDK" -d "$T/moldec" "$T/molde/android/webkit/RenderProcessGoneDetail.java"
+javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$SDK" -cp "$T/moldec" -d "$T/clases" "$A"/src/com/alvaro/empanao/*.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/clases"
 aapt package -f -M "$A/AndroidManifest.xml" -S "$A/res" -A "$T/assets" -I "$SDK" -F "$T/a.apk" \
   --min-sdk-version 26 --target-sdk-version 34 --version-code "$VERSION" --version-name "1.$VERSION"

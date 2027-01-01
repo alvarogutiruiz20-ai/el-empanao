@@ -50,10 +50,18 @@ function oye(p){if(p.ft){const q=P?.pl.find(x=>x.id===p.ft);if(q&&q.h===p.h&&/^d
   echado="adios";Son.toca("apaga");P=p;net?.fin();net=null;rato.pon("en",null);return pinta()}
  if(p.fuera?.includes(yo)){echado=true;Son.toca("puerta");P=p;return pinta()}
  const nueva=!P||P.t!==p.t;if(nueva)tF=Date.now()-(p.te||0);P=p;ponReloj();pinta();if(nueva)habla()}
-function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);habla();pinta()}
+let tQ=0;function quiero(o){if(MIO.t!==P.t){MIO.t=P.t;MIO.a={}}Object.assign(MIO.a,o);tQ=Date.now();habla();pinta()}
+/* Si lo que has hecho no le llega (o no le vale) a quien lleva la partida, no te quedas mirando: se vuelve a abrir para que lo hagas otra vez */
+const LLAVE={lista:"bo",directo:"d",apuesta:"ap",ruleta:"ru",otra:"ot"};
+function destraba(){const k=vivo()&&LLAVE[P.f];if(!k||hecho()[k]==null||pj(yo).ok||Date.now()-tQ<7000||!host&&visto<tQ+4500)return;if(k==="bo")S.l=MIO.a.bo||[];delete MIO.a[k];pinta();aviso("No ha llegado. Dale otra vez.")}
 const hecho=()=>MIO.t===P?.t?MIO.a:{};
+/* Hay veces que la conexión parece viva y no lo está (al volver de otra app, al pasar de la wifi a los datos). Si no llega nada, se tira y se abre otra: esperar a que se dé cuenta sola es casi un minuto pillado */
+let tVis=0,tCo=0,nCo=0,tSor=0;function sordo(){if(v!=="sala"||!P||!net?.on()||document.hidden||yendo||echado)return;const a=Date.now(),o=P.pl.filter(p=>p.id!==yo&&p.on),u=host?Math.max(0,...o.map(p=>H.vis[p.id]||0)):visto;if(host&&!o.length)return;
+ /* Me llega todo, pero a mí no me oyen: para quien lleva la partida estoy desconectado */
+ const mudo=!host&&P.pl.some(p=>p.id===yo&&!p.on);tSor=mudo?tSor||a:0;if(a-u<4000&&!mudo){nCo=0;return}
+ if(mudo?a-tSor<4000:a-Math.max(u,tVis)<(a-tVis<9000?3300:7000)||a-tCo<8000*2**Math.min(nCo,3))return;tCo=a;nCo++;net.corta?.()}
 let wl;async function despierta(){try{if(P&&!document.hidden&&(!wl||wl.released))wl=await navigator.wakeLock.request("screen")}catch{}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){habla();Mus.calla(.05);Son.F.fuego?.(0);setTimeout(()=>document.hidden&&Son.duerme(1),500);return}Son.duerme(0);if(host&&H)for(const p of P.pl)H.vis[p.id]=Date.now();despierta();habla()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){habla();Mus.calla(.05);Son.F.fuego?.(0);setTimeout(()=>document.hidden&&Son.duerme(1),500);return}Son.duerme(0);tVis=Date.now();if(host&&H)for(const p of P.pl)H.vis[p.id]=Date.now();despierta();habla()});
 
 /* ── Piezas ── */
 const bt=(t,a,o="",c="")=>`<button class="bt ${c}" data-a="${a}" ${o}>${t}</button>`,txt=(t,a)=>`<button class="txt" data-a="${a}">${t}</button>`;

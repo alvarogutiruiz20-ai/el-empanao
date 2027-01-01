@@ -18,13 +18,13 @@ const SERV=LOCAL?["ws://127.0.0.1:9101","ws://127.0.0.1:9102"]:["wss://broker.em
 const WEB="https://alvarogutiruiz20-ai.github.io/el-empanao/",porWifi=()=>APP?!!P?.wifi:location.pathname==="/w";
 function redWifi(sec,host,llega,listo){let w,vivo=true,t=0;
  const abre=()=>{w=new WebSocket(`ws://${location.host}/ws/${sec}/${host?"h":"c"}`);w.onopen=listo;w.onmessage=e=>{try{llega(JSON.parse(e.data))}catch(x){console.error(x)}};w.onclose=()=>{if(vivo)t=setTimeout(abre,1200)}};abre();
- return{on:()=>w.readyState===1,fin(){vivo=false;clearTimeout(t);w.close();APP?.wifi(false)},di(o){if(w.readyState===1)w.send(JSON.stringify(o))}}}
+ return{on:()=>w.readyState===1,corta(){clearTimeout(t);w.onclose=w.onmessage=null;w.close();abre()},fin(){vivo=false;clearTimeout(t);w.close();APP?.wifi(false)},di(o){if(w.readyState===1)w.send(JSON.stringify(o))}}}
 async function red(sec,host,llega,listo){
  if(APP)APP.wifi(porWifi());
  if(porWifi())return redWifi(sec,host,llega,listo);
  const te=new TextEncoder,h=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(s+sec)));
  const sala="empanao/"+hex(await h("sala:")).slice(0,32),key=await crypto.subtle.importKey("raw",await h("clave:"),"AES-GCM",false,["encrypt","decrypt"]),oye=sala+(host?"/c":"/h"),dice=sala+(host?"/h":"/c");
- librerias();const cs=SERV.map(u=>{const c=mqtt.connect(u,{clientId:"em"+azar(9),reconnectPeriod:2500,connectTimeout:9000,keepalive:30,clean:true,queueQoSZero:false});
+ librerias();const cs=SERV.map(u=>{const c=mqtt.connect(u,{clientId:"em"+azar(9),reconnectPeriod:1500,connectTimeout:9000,keepalive:30,clean:true,queueQoSZero:false});
   c.on("connect",()=>{c.subscribe(oye,{qos:0});setTimeout(listo,150)});c.on("error",()=>{});
   c.on("message",async(_,d)=>{let o;try{d=new Uint8Array(d);o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12))))}catch{return}llega(o)});return c});
  return{on:()=>navigator.onLine!==false&&cs.some(c=>c.connected),corta(){cs.forEach(c=>c.stream?.destroy?.())},fin(){cs.forEach(c=>c.end(true))},
