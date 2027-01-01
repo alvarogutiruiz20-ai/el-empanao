@@ -3,8 +3,8 @@
  pv: lo que solo enseña el móvil de cada uno (la pregunta del chopped, la chuleta). */
 let P=null,H=null,net=null,sec="",host=false;
 /* Aquí gana quien más puntos tiene. Se empieza con 3 para poder apostar, van con un decimal y nunca bajan de 0 */
-const REGLAS=4,INICIO=3,NPT={P:1,E:2,B:3},r1=x=>Math.round(x*10)/10;
-const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,sube:true,piz:true,pizp:20,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
+const REGLAS=5,INICIO=3,NPT={P:1,E:2,G:2.5,B:3},r1=x=>Math.round(x*10)/10;
+const SERIE={tope:0,seg:30,sar:true,def:15,apu:30,gam:true,comb:true,chop:true,vent:3,tapar:1,pri:true,adul:false,sube:true,piz:true,pizp:20,chu:true,chun:1,rev:true,dir:true,dirp:20,val:true,valt:50,C:true,K:true,B:true,A:true,rul:false,rul1:false,rulc:50,rulp:80,ruln:3,lim:true,wifi:false};
 /* Lo que se toca en Ajustes vale mientras la app esté abierta; con «Guardar cambios» se queda para siempre */
 const guardado=()=>({...SERIE,...disco.lee("o",{}),v:REGLAS}),sinGuardar=()=>{const g=guardado();return Object.keys(g).some(k=>g[k]!==O[k])};
 let O={...SERIE,...disco.lee("o",{})};if(!(O.v>=3))O.tope=SERIE.tope;O.v=REGLAS;
@@ -28,12 +28,18 @@ function limpiaPartida(){Object.assign(P,{r:0,tir:0,nor:0,banca:[],ven:0,tapa:fa
 /* ── Preguntas ── */
 const LCOLE=COLE.trim().split("\n").map(l=>{const[n,as,t,r,ti,c]=l.split("|");return{n,as,t,r:r.split(";"),ti,c}}),LMON=MONTON.trim().split("\n").map(l=>{const[pk,ti,t,c]=l.split("|");return{pk,ti,t,c}});
 const packs=()=>{const l=["C","K","B","A"].filter(k=>P.x[k]);return l.length?l:["C","B"]};
-/* Cada vez más difícil (ajuste): según lo que lleve quien va ganando, de casi todo primaria a casi todo bachiller, pasando por la ESO. Nunca vuelve atrás */
-function nivelQ(){const m=Math.max(0,...P.pl.map(p=>p.pts)),x=H.dif=Math.min(1,Math.max(H.dif||0,(m-INICIO)/Math.max(1,P.x.tope-INICIO))),p=Math.max(0,.7-x),b=.05+.75*x**1.3,r=Math.random();return r<p?"P":r<p+b?"B":"E"}
-function saca(){const l=cole()?LCOLE:LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=cole()&&P.x.sube?nivelQ():uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
- if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>1400)H.us=H.us.slice(-1000);disco.pon("us",H.us);return x}
+/* Cada vez más difícil (ajuste): según lo que lleve quien va ganando, de casi todo primaria a casi todo bachiller, pasando por la ESO y la cultura general. Nunca vuelve atrás */
+/* Qué parte sale de cada nivel. x: ajustes; d: cuánto se ha avanzado, de 0 a 1. De fácil a difícil: primaria, ESO, cultura general, bachiller.
+   Modo adulto: lo que más, cultura general; luego ESO, luego primaria y lo que menos, bachiller */
+function niveles(x,d){if(x.adul)return x.sube?{P:.32*(1-d),E:.25,G:.43+.12*d,B:.2*d}:{P:.15,E:.25,G:.5,B:.1};if(!x.sube)return{P:.25,E:.25,G:.25,B:.25};const p=Math.max(0,.7-d),b=.05+.65*d**1.3,m=1-p-b,g=m*(.3+.4*d);return{P:p,E:m-g,G:g,B:b}}
+const sorteo=(l,r)=>{for(const k in l)if((r-=l[k])<0)return k;return"G"};
+/* En modo adulto no salen las de la ESO y bachiller que solo se saben si se acaban de estudiar */
+const ESTU=["Mates","Física y Química","Física","Química","Inglés"],apta=(q,x)=>!x.adul||q.n==="P"||q.n==="G"||!ESTU.includes(q.as)&&!(q.n==="B"&&q.as==="Biología");
+function nivelQ(){if(P.x.sube){const m=Math.max(0,...P.pl.map(p=>p.pts));H.dif=Math.min(1,Math.max(H.dif||0,(m-INICIO)/Math.max(1,P.x.tope-INICIO)))}return sorteo(niveles(P.x,H.dif||0),Math.random())}
+function saca(){const l=cole()?LCOLE.filter(q=>apta(q,P.x)):LMON.filter(q=>packs().includes(q.pk)),k=cole()?"n":"pk",g=cole()?nivelQ():uno([...new Set(l.map(q=>q[k]))]);let us=new Set(H.us),q=l.filter(x=>x[k]===g&&!us.has(x.t));
+ if(!q.length){H.us=H.us.filter(t=>!l.some(x=>x.t===t&&x[k]===g));q=l.filter(x=>x[k]===g)}const x=uno(q);H.us.push(x.t);if(H.us.length>3000)H.us=H.us.slice(-2400);disco.pon("us",H.us);return x}
 /* Al chopped, casi siempre una parecida para que su respuesta cuele como fallo; a veces, una bestia del mismo tipo */
-function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(cole()?LCOLE:LMON.filter(x=>packs().includes(x.pk))).filter(x=>x.ti===q.ti&&x.t!==q.t&&x.t!==q.c&&!(cole()&&acierta(q,x.r[0])));return l.length?uno(l):{...q,t:q.c||q.t}}
+function paraChopped(q){if(q.c&&Math.random()<.74)return{...q,t:q.c};const l=(cole()?LCOLE.filter(x=>apta(x,P.x)):LMON.filter(x=>packs().includes(x.pk))).filter(x=>x.ti===q.ti&&x.t!==q.t&&x.t!==q.c&&!(cole()&&acierta(q,x.r[0])));return l.length?uno(l):{...q,t:q.c||q.t}}
 
 /* ── ¿Es lo mismo? Sin tildes, sin artículos, con alguna falta de ortografía ── */
 const PAL="cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve treinta".split(" ");
@@ -78,7 +84,7 @@ function cierra(){if(P.dir)escena("directo",{cu:Object.fromEntries(P.pl.map(p=>[
 /* ── Las cuotas: lo probable que es que alguien falle, según lo que ha pasado en esta partida ──
  Parte de lo que suele fallarse en ese nivel, se corrige con lo que lleva fallado el grupo y luego con lo que lleva cada uno.
  En Cole, lo de la misma asignatura cuenta doble. Con pocos datos manda el punto de partida */
-const DIF={P:.28,E:.45,B:.6},limpio=i=>(H.hist[i]||[]).filter(h=>!h.c);
+const DIF={P:.28,E:.45,G:.5,B:.6},limpio=i=>(H.hist[i]||[]).filter(h=>!h.c);
 function media(n){const l=P.pl.flatMap(p=>limpio(p.id)).filter(h=>h.n===n);return(l.reduce((a,h)=>a+h.f,0)+10*(DIF[n]||.38))/(l.length+10)}
 function falla(i,q){let o=2,e=2;for(const h of limpio(i)){const w=q.as&&h.as===q.as?2:1;o+=w*h.f;e+=w*media(h.n)}return Math.min(.92,Math.max(.08,media(q.n)*o/e))}
 const cuota=p=>Math.min(9,Math.max(1.1,r1(.95/p))),lleva=i=>{const l=limpio(i);return[l.reduce((a,h)=>a+h.f,0),l.length]};

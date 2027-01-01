@@ -4,7 +4,8 @@
    PRON: d si se puede elegir el cómo; n [mínimo, máximo, con cuál empieza, de cuánto en cuánto]; x qué extra lleva; m si es de la mesa; c si solo es de Cole; fin si no se sabe hasta el final */
 const PRON={tot:{d:1,n:[1,15,5,1]},aci:{d:1,n:[1,20,6,1]},seg:{n:[2,8,2,1]},ace:{n:[2,10,3,1]},lim:{n:[1,10,3,1]},niv:{c:1,d:1,n:[1,8,2,1],x:"n"},asi:{c:1,d:1,n:[1,4,1,1],x:"a"},piz:{c:1},emp:{d:1,n:[1,8,2,1]},cho:{},pto:{d:1,n:[5,80,15,5],fin:1},gan:{fin:1},fin:{fin:1},mas:{x:"p",fin:1},
  tod:{m:1,d:1,n:[1,6,1,1]},nad:{m:1,d:1,n:[1,8,1,1]},dur:{m:1,d:1,n:[5,40,15,1]}};
-const ASIG=[...new Set(LCOLE.map(q=>q.as))].filter(a=>LCOLE.filter(q=>q.as===a).length>=8).sort((a,b)=>a.localeCompare(b));
+/* Las 16 asignaturas de las que más preguntas hay con los ajustes puestos */
+const asigV={};const asigs=()=>asigV[+!!P.x.adul]??=(()=>{const n={};for(const q of LCOLE)if(apta(q,P.x))n[q.as]=(n[q.as]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).slice(0,16).sort((a,b)=>a.localeCompare(b))})();
 const sirve=k=>!(PRON[k].c&&!cole()||k==="cho"&&!P.x.chop||k==="piz"&&!P.x.piz||["tod","nad"].includes(k)&&P.pl.length<3);
 /* ¿Ha salido ya? [1 sí, 0 todavía no se sabe, -1 no; cuántas lleva]. h: lo que ha ido fallando y acertando esa persona; c: cómo va la mesa */
 function va([k,,n,d,x],h,fin,c){const cu=v=>d>0?[v>=n?1:fin?-1:0,Math.min(v,n)]:[v>n?-1:fin?d<0||v===n?1:-1:0,v],si=(b,v=0)=>[b?1:fin?-1:0,v],al=b=>[fin?b?1:-1:0,0],q=f=>{let t=0;for(const y of h)if(f(y))t++;return t},ra=f=>{let m=0,s=0;for(const y of h){s=!!y.f===f?s+1:0;if(s>m)m=s}return[m>=n?1:fin?-1:0,m>=n?n:s]};
@@ -16,7 +17,7 @@ function va([k,,n,d,x],h,fin,c){const cu=v=>d>0?[v>=n?1:fin?-1:0,Math.min(v,n)]:
 const estado=(x,fin)=>va(x,H.hist[x[1]]||[],fin,{p:pj(x[1]).pts,q:pj(x[4]).pts,mx:maximo(),mn:minimo(),r:P.r,tod:H.mesa?.tod||0,nad:H.mesa?.nad||0});
 const falta1=l=>l.some(x=>[x[1],...(PRON[x[0]].x==="p"?[x[4]]:[])].some(i=>i!=="*"&&!P.pl.some(p=>p.id===i&&p.on)));
 function legal(l,de){if(!Array.isArray(l)||l.length>6)return false;const hay=i=>i!==de&&P.pl.some(p=>p.id===i),v=new Set;return l.every(x=>{const k=Array.isArray(x)&&x[0],o=Object.hasOwn(PRON,k)&&PRON[k];if(!o||!sirve(k)||v.has(clave3(x)))return false;v.add(clave3(x));const[,id,n,d,e]=x;
- return(o.m?id==="*":hay(id))&&(o.n?Number.isInteger(n)&&n>=o.n[0]&&n<=o.n[1]:n===0)&&(o.d?[1,0,-1].includes(d):d===1)&&(o.x==="n"?["P","E","B"].includes(e):o.x==="a"?ASIG.includes(e):o.x==="p"?P.pl.some(p=>p.id===e)&&e!==id:e==="")})}
+ return(o.m?id==="*":hay(id))&&(o.n?Number.isInteger(n)&&n>=o.n[0]&&n<=o.n[1]:n===0)&&(o.d?[1,0,-1].includes(d):d===1)&&(o.x==="n"?["P","E","G","B"].includes(e):o.x==="a"?asigs().includes(e):o.x==="p"?P.pl.some(p=>p.id===e)&&e!==id:e==="")})}
 const clave3=x=>x[0]+x[1]+x[4];
 
 /* ── Lo que paga ──
@@ -25,10 +26,10 @@ const clave3=x=>x[0]+x[1]+x[4];
    Salen las mismas partidas en todos los móviles porque el azar arranca de lo mismo */
 const SIM=900;let mun=null;
 function mundo(){const ids=P.pl.map(p=>p.id),x=P.x,cl=P.modo+ids.join()+JSON.stringify(x);if(mun?.cl===cl)return mun;let s=7;for(const c of cl)s=Math.imul(s,31)+c.charCodeAt(0)|0;
- const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},C=cole(),M={},as={};for(const n of"PEB")as[n]=LCOLE.filter(q=>q.n===n).map(q=>q.as);
+ const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},C=cole(),M={},as={};for(const n of"PEGB")as[n]=LCOLE.filter(q=>q.n===n&&apta(q,x)).map(q=>q.as);
  return mun={cl,ids,az,C,x,as,l:[],precios:{},nota:(f,n,a,e,p,z)=>M[f+n+a+e+p+z]??={f,n,as:a,e,p,z}}}
 function juega1(m){const{az,C,x,ids}=m,N=ids.length,h=ids.map(()=>[]),pt=ids.map(()=>INICIO),u=ids.map(()=>.55+.9*az()),top=x.tope;let r=0,tod=0,nad=0,dif=0,lp=0,ven=0,prox=2+(az()*2|0),rul=x.rul?top*(x.rulc||50)/100:1e9;const su=(i,n)=>{pt[i]=Math.max(0,pt[i]+n)};
- while(Math.max(...pt)<top&&r<60){r++;let n="",a="";if(C){if(x.sube){dif=Math.min(1,Math.max(dif,(Math.max(...pt)-INICIO)/(top-INICIO)));const p=Math.max(0,.7-dif),b=.05+.75*dif**1.3,q=az();n=q<p?"P":q<p+b?"B":"E"}else n="PEB"[az()*3|0];a=m.as[n][az()*m.as[n].length|0]}
+ while(Math.max(...pt)<top&&r<60){r++;let n="",a="";if(C){if(x.sube)dif=Math.min(1,Math.max(dif,(Math.max(...pt)-INICIO)/(top-INICIO)));n=sorteo(niveles(x,dif),az());a=m.as[n][az()*m.as[n].length|0]}
   if(x.chop&&N>2&&!ven&&r>=prox){ven=x.vent}const f=i=>az()<Math.min(.95,(C?DIF[n]:.36)*u[i])?1:0,val=C?x.pri?NPT[n]:1:0;
   /* lo que se gana y se pierde apostando por el camino, a ojo */
   const jue=(i,q)=>{if(az()<q){const b=Math.min(4,Math.max(pt[i],1),.5+az()*3);su(i,az()<.44?b*1.15:-b)}};

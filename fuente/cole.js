@@ -1,6 +1,6 @@
 /* Versión Cole. Una pregunta por línea:
    nivel|asignatura|pregunta|respuesta;otras formas de decirla|tipo|pregunta parecida para el chopped (se puede dejar vacía)
-   Nivel: P primaria, E ESO, B bachiller. Tipo: num, año, sitio, persona, animal, cosa, palabra.
+   Nivel: P primaria, E ESO, G cultura general, B bachiller. Tipo: num, año, sitio, persona, animal, cosa, palabra.
    Si no hay pregunta parecida, al chopped le sale otra cualquiera del mismo tipo. */
 const COLE=`
 P|Mates|¿Cuánto es 7 por 8?|56|num|¿Cuánto es 6 por 9?
@@ -635,6 +635,516 @@ E|Tecnología|¿Qué salta en el cuadro de la luz cuando hay un cortocircuito?|d
 E|Tecnología|¿Qué herramienta se usa para apretar un tornillo?|destornillador;atornillador|cosa|¿Qué herramienta se usa para clavar un clavo?
 E|Tecnología|¿Cómo se llama la rueda con dientes que engancha con otra?|engranaje;piñon;rueda dentada|cosa|¿Cómo se llama la rueda con una cuerda para subir peso?
 E|Tecnología|¿Quién fundó Apple y sacó el iPhone?|Steve Jobs;Jobs|persona|¿Quién fundó Microsoft?
+G|Cine y tele|¿Cómo se llama el barco de la película de Leonardo DiCaprio y Kate Winslet?|Titanic|cosa|¿Cómo se llama el robot dorado de «La guerra de las galaxias»?
+G|Cine y tele|¿Quién dirigió «Mujeres al borde de un ataque de nervios»?|Almodóvar;Pedro Almodóvar|persona|¿Quién dirigió «Los otros» y «Mar adentro»?
+G|Cine y tele|¿Quién dirigió «Mar adentro» y «Los otros»?|Amenábar;Alejandro Amenábar|persona|¿Quién dirigió «Todo sobre mi madre»?
+G|Cine y tele|¿Quién dirigió «E.T.» y «Tiburón»?|Spielberg;Steven Spielberg|persona|¿Quién dirigió «Psicosis» y «Los pájaros»?
+G|Cine y tele|¿Quién dirigió «Psicosis»?|Hitchcock;Alfred Hitchcock|persona|¿Quién dirigió «E.T.»?
+G|Cine y tele|¿Cómo se llama el arqueólogo del látigo y el sombrero?|Indiana Jones;Indiana;Indi|persona|¿Cómo se llama el boxeador de Sylvester Stallone?
+G|Cine y tele|¿Cómo se llama el boxeador que hace Sylvester Stallone?|Rocky;Rocky Balboa;Balboa|persona|¿Cómo se llama el soldado que hace Sylvester Stallone?
+G|Cine y tele|¿Quién es el padre de Luke Skywalker?|Darth Vader;Vader;Anakin;Anakin Skywalker|persona|¿Quién es el maestro verde y pequeñito de «La guerra de las galaxias»?
+G|Cine y tele|¿Cómo se llama el agente 007?|James Bond;Bond|persona|¿Cómo se llama el agente torpe del zapatófono?
+G|Cine y tele|¿Cómo se llama el mafioso al que da vida Marlon Brando en «El padrino»? Di el apellido.|Corleone;Vito Corleone;don Vito;don Corleone|persona|¿Cómo se llama el mafioso de Chicago al que pillaron por no pagar impuestos?
+G|Cine y tele|¿Qué actriz española ganó el Óscar por «Vicky Cristina Barcelona»?|Penélope Cruz;Penélope|persona|¿Qué actriz española salía en «Ay, Carmela»?
+G|Cine y tele|¿Qué actor español ganó el Óscar por «No es país para viejos»?|Javier Bardem;Bardem|persona|¿Qué actor malagueño hizo de El Zorro?
+G|Cine y tele|¿Qué actor malagueño hizo de El Zorro?|Antonio Banderas;Banderas|persona|¿Qué actor español hizo de malo en «No es país para viejos»?
+G|Cine y tele|¿En qué serie salían el Luisma, la Paz y Mauricio Colmenero?|Aída|palabra|¿En qué serie vivían Juan Cuesta y Emilio el portero?
+G|Cine y tele|¿En qué serie vivían Juan Cuesta y Emilio el portero?|Aquí no hay quien viva;ANHQV|palabra|¿En qué serie vivían Amador y Antonio Recio?
+G|Cine y tele|¿Qué vende Antonio Recio, el de «La que se avecina»?|pescado;marisco;mariscos;pescado y marisco|cosa|¿Qué fruta vende Fina en «La que se avecina»?
+G|Cine y tele|¿En qué serie salía la familia Alcántara?|Cuéntame;Cuéntame cómo pasó|palabra|¿En qué serie salía el doctor Nacho Martín con sus hijos?
+G|Cine y tele|¿En qué pueblo de Málaga se grabó «Verano azul»?|Nerja|sitio|¿En qué pueblo de Cádiz nació Rocío Jurado?
+G|Cine y tele|¿Cómo se llamaba el marinero viejo de «Verano azul»?|Chanquete|persona|¿Cómo se llamaba el gordito de «Verano azul»?
+G|Cine y tele|¿Cómo se llamaba la calabaza del «Un, dos, tres»?|Ruperta|persona|¿Cómo se llamaba la bota del «Un, dos, tres»?
+G|Cine y tele|¿Qué concurso presentaba Mayra Gómez Kemp?|Un, dos, tres;un dos tres;1, 2, 3;123;1 2 3;un dos tres responda otra vez|palabra|¿Qué concurso presentaba Carlos Sobera haciendo llamadas a un amigo?
+G|Cine y tele|¿Qué humorista decía «pecador de la pradera»?|Chiquito;Chiquito de la Calzada|persona|¿Qué humorista alto y con chistera hacía pareja con Coll?
+G|Cine y tele|¿Qué payasos preguntaban «¿Cómo están ustedes?»? Di a uno.|Gaby;Fofó;Miliki;Fofito;Milikito|persona|¿Qué humorista alto y con chistera hacía pareja con Coll?
+G|Cine y tele|¿Qué dúo hacía de empanadillas de Móstoles?|Martes y Trece;Martes y 13|persona|¿Qué dúo cómico formaban José Mota y Juan Muñoz?
+G|Cine y tele|¿Qué dúo cómico formaban José Mota y Juan Muñoz?|Cruz y Raya|persona|¿Qué dúo cómico formaban Josema Yuste y Millán Salcedo?
+G|Cine y tele|¿Quién presentaba «El hombre y la tierra»?|Félix Rodríguez de la Fuente;Rodríguez de la Fuente;Félix|persona|¿Quién presentaba «Al filo de lo imposible»?
+G|Cine y tele|¿Quién presentaba «¿Quién sabe dónde?», el de buscar desaparecidos?|Paco Lobatón;Lobatón|persona|¿Quién presentaba «Sorpresa, sorpresa»?
+G|Cine y tele|¿Cómo se llama el padre de Bart Simpson?|Homer;Homer Simpson;Homero|persona|¿Cómo se llama la madre de Bart Simpson?
+G|Cine y tele|¿De qué color es el pelo de Marge Simpson?|azul|palabra|¿De qué color es el gorro de Papá Pitufo?
+G|Cine y tele|¿Cómo se llama el vaquero de «Toy Story»?|Woody|persona|¿Cómo se llama el astronauta de «Toy Story»?
+G|Cine y tele|¿Qué pez busca su padre en la película de Pixar?|Nemo|persona|¿Cómo se llama el pez azul que se le olvida todo?
+G|Cine y tele|¿Cómo se llama el padre de Simba en «El rey león»?|Mufasa|persona|¿Cómo se llama el tío malo de Simba?
+G|Cine y tele|¿Cómo se llama el tío malo de «El rey león»?|Scar|persona|¿Cómo se llama el jabalí de «El rey león»?
+G|Cine y tele|¿Cuántos amigos salen de protagonistas en la serie «Friends»?|6|num|¿Cuántas temporadas tiene «Friends»?
+G|Cine y tele|¿Cómo se llama la abeja de los dibujos animados?|Maya;la abeja maya;abeja maya|persona|¿Cómo se llamaba el niño que se iba de los Apeninos a los Andes?
+G|Cine y tele|¿Cómo se llamaba el niño que se fue de los Apeninos a los Andes buscando a su madre?|Marco|persona|¿Cómo se llamaba la niña que vivía con su abuelito en los Alpes?
+G|Cine y tele|¿Cómo se llamaba la niña que vivía con su abuelito en los Alpes?|Heidi|persona|¿Cómo se llamaba la amiga de Heidi que iba en silla de ruedas?
+G|Cine y tele|¿Cómo se llama el perro de Heidi?|Niebla|animal|¿Cómo se llama el mono de Marco?
+G|Cine y tele|¿Cómo se llama el mono de Marco?|Amedio|animal|¿Cómo se llama el perro de Mickey?
+G|Cine y tele|¿Cómo se llama el coche fantástico?|KITT;Kit|persona|¿Cómo se llama el conductor del coche fantástico?
+G|Cine y tele|¿Cómo se llama el fortachón del «Equipo A», el de las cadenas de oro?|M. A.;MA;M.A.;Mr. T;M. A. Barracus;M.A. Baracus;Barracus;Baracus;eme a;mister t|persona|¿Cómo se llama el jefe del «Equipo A», el del puro?
+G|Cine y tele|¿Qué navaja llevaba siempre MacGyver?|suiza;navaja suiza;multiusos|palabra|¿Qué llevaba siempre Colombo puesto?
+G|Cine y tele|¿Qué prenda llevaba siempre el teniente Colombo?|gabardina|cosa|¿Qué llevaba siempre en la mano el jefe del «Equipo A»?
+G|Cine y tele|¿Qué película va de un parque lleno de dinosaurios?|Jurassic Park;Parque Jurásico|palabra|¿Qué película va de un tiburón en una playa?
+G|Cine y tele|¿En qué película baila John Travolta «You're the one that I want»?|Grease;Gris|palabra|¿En qué película baila John Travolta en una discoteca con traje blanco?
+G|Cine y tele|¿En qué película levanta Patrick Swayze a la chica al final del baile?|Dirty Dancing;Dirty Dancin|palabra|¿En qué película hace Patrick Swayze de fantasma?
+G|Cine y tele|¿Cómo se llama el mago bueno de «El señor de los anillos»?|Gandalf|persona|¿Cómo se llama el que dice «mi tesoro» en «El señor de los anillos»?
+G|Cine y tele|¿Cómo se llama el bicho que dice «mi tesoro»?|Gollum;Smeagol|persona|¿Cómo se llama el mago bueno de «El señor de los anillos»?
+G|Cine y tele|¿Cómo se llama el niño de «Solo en casa»?|Kevin|persona|¿Cómo se llama el niño que ve fantasmas en «El sexto sentido»?
+G|Cine y tele|¿Cómo se llama el que se juega el tipo por el actor en las películas?|especialista;doble;especialistas;dobles|palabra|¿Cómo se llama el que manda en un rodaje?
+G|Cine y tele|¿Cómo se llama el director de «El bueno, el feo y el malo»?|Sergio Leone;Leone|persona|¿Quién hacía de «el bueno» en «El bueno, el feo y el malo»?
+G|Cine y tele|¿Cómo se llaman los premios del cine español?|Goya|palabra|¿Cómo se llaman los premios del cine de Hollywood?
+G|Cine y tele|¿En qué ciudad dan los Óscar?|Los Ángeles;Hollywood|sitio|¿En qué ciudad española hay un festival de cine con la Concha de Oro?
+G|Cine y tele|¿En qué ciudad española dan la Concha de Oro?|San Sebastián;Donosti;Donostia|sitio|¿En qué ciudad española hay un festival de cine con la Biznaga de Oro?
+G|Cine y tele|¿Qué programa de cocina tiene a Jordi Cruz, Pepe y Samantha?|MasterChef|palabra|¿Qué programa presentaba Karlos Arguiñano?
+G|Cine y tele|¿Qué cocinero decía «Rico, rico y con fundamento»?|Arguiñano;Karlos Arguiñano|persona|¿Qué cocinero va a restaurantes a punto de cerrar a echar broncas en España?
+G|Música|¿Qué grupo cantaba «Hijo de la luna»?|Mecano|palabra|¿Qué grupo cantaba «Devuélveme a mi chica»?
+G|Música|¿Qué grupo cantaba «Devuélveme a mi chica», la de «sufre, mamón»?|Hombres G|palabra|¿Qué grupo cantaba «Hijo de la luna»?
+G|Música|¿Quién cantaba «Mediterráneo»?|Serrat;Joan Manuel Serrat|persona|¿Quién cantaba «Libre»?
+G|Música|¿Quién cantaba «Libre», con chaqueta y patillas?|Nino Bravo|persona|¿Quién cantaba «Mi gran noche»?
+G|Música|¿Quién canta «Mi gran noche»?|Raphael;Rafael|persona|¿Quién cantaba «Como una ola»?
+G|Música|¿Quién cantaba «Como una ola»?|Rocío Jurado;la Jurado;la mas grande|persona|¿Quién cantaba «La gata bajo la lluvia»?
+G|Música|¿Quién cantaba «La gata bajo la lluvia»?|Rocío Dúrcal;Durcal|persona|¿Quién cantaba «Marinero de luces»?
+G|Música|¿Quién cantaba «Marinero de luces»?|Isabel Pantoja;Pantoja;la Pantoja|persona|¿Quién cantaba «Se nos rompió el amor»?
+G|Música|¿Quién canta «Soy un truhan, soy un señor»?|Julio Iglesias|persona|¿Quién canta «Y nos dieron las diez»?
+G|Música|¿Quién canta «Y nos dieron las diez»?|Sabina;Joaquín Sabina|persona|¿Quién canta «Soy un truhan, soy un señor»?
+G|Música|¿De qué provincia es Joaquín Sabina?|Jaén|sitio|¿De qué provincia era Camarón?
+G|Música|¿Quién canta «Corazón partío»?|Alejandro Sanz|persona|¿Quién canta «Bulería»?
+G|Música|¿Quién ganó por España el festival de Eurovisión con el «La, la, la»?|Massiel|persona|¿Quién cantó «Vivo cantando» en Eurovisión?
+G|Música|¿Qué canción del verano cantaban Los del Río en los noventa?|Macarena;la macarena|palabra|¿Qué canción del verano cantaban Las Ketchup?
+G|Música|¿De qué pueblo de Sevilla son Los del Río?|Dos Hermanas|sitio|¿De qué pueblo de Cádiz era Rocío Jurado?
+G|Música|¿De qué pueblo de Cádiz era Rocío Jurado?|Chipiona|sitio|¿De qué pueblo de Cádiz era Camarón?
+G|Música|¿De dónde era Camarón?|San Fernando;la Isla;Isla de León;Cádiz|sitio|¿De dónde era Lola Flores?
+G|Música|¿De qué ciudad era Lola Flores?|Jerez;Jerez de la Frontera|sitio|¿De qué ciudad era Camarón?
+G|Música|¿A quién llamaban «la Faraona»?|Lola Flores|persona|¿A quién llamaban «la más grande»?
+G|Música|¿Quién era el guitarrista de Algeciras que tocaba «Entre dos aguas»?|Paco de Lucía|persona|¿Quién cantaba con Paco de Lucía y era de San Fernando?
+G|Música|¿Quién era el rey del rock?|Elvis;Elvis Presley;Presley|persona|¿Quién era el rey del pop?
+G|Música|¿Quién era el rey del pop?|Michael Jackson;Jackson|persona|¿Quién era el rey del rock?
+G|Música|¿Quién cantaba «Like a Virgin»?|Madonna|persona|¿Quién cantaba «I Will Always Love You» en «El guardaespaldas»?
+G|Música|¿Quién cantaba la canción de «El guardaespaldas»?|Whitney Houston|persona|¿Quién cantaba la canción de «Titanic»?
+G|Música|¿Quién cantaba la canción de «Titanic»?|Céline Dion;Dion|persona|¿Quién cantaba la canción de «El guardaespaldas»?
+G|Música|¿Cómo se llamaba el cantante de Queen?|Freddie Mercury;Mercury;Freddy|persona|¿Cómo se llamaba el cantante de Nirvana?
+G|Música|¿Qué grupo canta «Bohemian Rhapsody»?|Queen;los queen|palabra|¿Qué grupo canta «Satisfaction»?
+G|Música|¿Qué grupo inglés sacaba la lengua en el logotipo?|Rolling Stones;los Rolling;Rolling|palabra|¿Qué grupo inglés cruzaba un paso de cebra en la portada de un disco?
+G|Música|¿Qué grupo cruzaba un paso de cebra en la portada de un disco?|Beatles;los beatles;los bitels|palabra|¿Qué grupo sacó «The Wall»?
+G|Música|¿De qué país era el grupo ABBA?|Suecia|sitio|¿De qué país es el grupo U2?
+G|Música|¿De qué país era Bob Marley?|Jamaica|sitio|¿De qué país es Shakira?
+G|Música|¿De qué país es Shakira?|Colombia|sitio|¿De qué país es Julio Iglesias?
+G|Música|¿De qué país es el tango?|Argentina;Uruguay|sitio|¿De qué país es la samba?
+G|Música|¿De qué país es el fado?|Portugal|sitio|¿De qué país es la ranchera?
+G|Música|¿De qué país son los mariachis?|México|sitio|¿De qué país es el fado?
+G|Música|¿De qué país es la samba?|Brasil|sitio|¿De qué país es la salsa de la Habana?
+G|Música|¿En qué ciudad es el concierto de Año Nuevo que echan por la tele?|Viena|sitio|¿En qué ciudad de Italia está el teatro de La Scala?
+G|Música|¿Qué compositor gaditano hizo «El amor brujo»?|Falla;Manuel de Falla|persona|¿Qué compositor ciego hizo el «Concierto de Aranjuez»?
+G|Música|¿Quién compuso el «Concierto de Aranjuez»?|Rodrigo;Joaquín Rodrigo;maestro rodrigo|persona|¿Quién compuso «El amor brujo»?
+G|Música|¿Cómo se llama el baile típico de la Feria de Sevilla?|sevillanas|palabra|¿Cómo se llama el baile típico de Cataluña que se hace en corro?
+G|Música|¿Cómo se llama el baile catalán en corro?|sardana|palabra|¿Cómo se llama el baile típico de Aragón?
+G|Música|¿Cómo se llama el baile típico de Aragón?|jota|palabra|¿Cómo se llama el baile típico de Madrid, en una baldosa?
+G|Música|¿Cómo se llama el baile típico de Madrid, el de la baldosa?|chotis|palabra|¿Cómo se llama el baile típico de Galicia?
+G|Música|¿Cuál es el instrumento típico de Galicia?|gaita|cosa|¿Cuál es el instrumento típico del flamenco, con cuerdas?
+G|Música|¿Con qué se toca una batería?|baquetas;palos;palillos|cosa|¿Con qué se toca un violín?
+G|Música|¿Cómo se llama el que manda con la batuta en una orquesta?|director;director de orquesta|palabra|¿Cómo se llama el que toca el piano?
+G|Deportes|¿Cuántas veces ha ganado Rafa Nadal Roland Garros?|14|num|¿Cuántos Tours ganó Miguel Induráin?
+G|Deportes|¿Cuántos Tours ganó Miguel Induráin?|5|num|¿Cuántas veces ganó Rafa Nadal Roland Garros?
+G|Deportes|¿De qué isla es Rafa Nadal?|Mallorca|sitio|¿De qué comunidad es Fernando Alonso?
+G|Deportes|¿De qué comunidad es Fernando Alonso?|Asturias|sitio|¿De qué comunidad es Miguel Induráin?
+G|Deportes|¿De qué comunidad es Miguel Induráin?|Navarra|sitio|¿De qué isla es Rafa Nadal?
+G|Deportes|¿Qué ciclista español ganó cinco Tours seguidos?|Induráin;Miguel Induráin|persona|¿Qué ciclista español subía como un águila y era de Toledo?
+G|Deportes|¿A qué ciclista llamaban «el Águila de Toledo»?|Bahamontes;Federico Martín Bahamontes|persona|¿Qué ciclista de Segovia ganó el Tour en 1988?
+G|Deportes|¿Quién marcó el gol de la final del Mundial de Sudáfrica?|Iniesta;Andrés Iniesta|persona|¿Quién marcó el gol de la final de la Eurocopa de 2008?
+G|Deportes|¿Quién marcó el gol de la final de la Eurocopa de 2008?|Torres;Fernando Torres;el niño torres|persona|¿Quién marcó el gol de la final del Mundial de Sudáfrica?
+G|Deportes|¿Contra qué país ganó España la final del Mundial de 2010?|Holanda;Países Bajos|sitio|¿Contra qué país ganó España la Eurocopa de 2008?
+G|Deportes|¿Qué seleccionador ganó el Mundial con España?|Del Bosque;Vicente del Bosque|persona|¿Qué seleccionador ganó la Eurocopa de 2008 con España?
+G|Deportes|¿Qué seleccionador, al que llamaban el Sabio de Hortaleza, ganó la Eurocopa de 2008?|Luis Aragonés;Aragonés|persona|¿Qué seleccionador ganó el Mundial de 2010 con España?
+G|Deportes|¿Contra qué país metió España doce goles en 1983?|Malta|sitio|¿En qué ciudad jugó España contra Malta en 1983?
+G|Deportes|¿Cómo se llamaba la mascota del Mundial de España 82?|Naranjito|persona|¿Cómo se llamaba la mascota de los Juegos de Barcelona 92?
+G|Deportes|¿Cómo se llamaba la mascota de las Olimpiadas de Barcelona 92?|Cobi|persona|¿Cómo se llamaba la mascota de la Expo de Sevilla?
+G|Deportes|¿De qué país era Maradona?|Argentina|sitio|¿De qué país era Pelé?
+G|Deportes|¿De qué país era Pelé?|Brasil|sitio|¿De qué país era Johan Cruyff?
+G|Deportes|¿De qué país es Cristiano Ronaldo?|Portugal|sitio|¿De qué país es Zidane?
+G|Deportes|¿De qué equipo es la afición del «manque pierda»?|Betis;Real Betis;Real Betis Balompié|palabra|¿De qué equipo es la afición que celebra en Cibeles?
+G|Deportes|¿En qué fuente celebra los títulos el Real Madrid?|Cibeles|sitio|¿En qué fuente celebra los títulos el Atlético de Madrid?
+G|Deportes|¿En qué fuente celebra los títulos el Atlético de Madrid?|Neptuno|sitio|¿En qué fuente celebra los títulos el Real Madrid?
+G|Deportes|¿Cómo se llama el campo del Sevilla?|Sánchez-Pizjuán;Ramón Sánchez-Pizjuán;Pizjuan;Sanchez Pizjuan|sitio|¿Cómo se llama el campo del Betis?
+G|Deportes|¿Cómo se llama el campo del Barcelona?|Camp Nou;Nou Camp;Spotify Camp Nou|sitio|¿Cómo se llama el campo del Real Madrid?
+G|Deportes|¿Cómo se llama el campo del Real Madrid?|Santiago Bernabéu;Bernabéu|sitio|¿Cómo se llama el campo del Athletic de Bilbao?
+G|Deportes|¿Cómo se llama el campo del Athletic de Bilbao?|San Mamés|sitio|¿Cómo se llama el campo del Barcelona?
+G|Deportes|¿De qué ciudad es el Recreativo, el equipo más antiguo de España?|Huelva|sitio|¿De qué ciudad es el Xerez?
+G|Deportes|¿Qué boxeador se llamaba antes Cassius Clay?|Muhammad Ali;Mohamed Ali;Ali|persona|¿Qué boxeador le arrancó un trozo de oreja a otro?
+G|Deportes|¿Qué boxeador le arrancó de un mordisco un trozo de oreja a otro?|Mike Tyson;Tyson|persona|¿Qué boxeador se llamaba antes Cassius Clay?
+G|Deportes|¿Quién es el hombre más rápido del mundo, el jamaicano?|Usain Bolt;Bolt|persona|¿Qué nadador americano tiene más oros olímpicos que nadie?
+G|Deportes|¿Qué nadador americano es quien más oros olímpicos ha ganado?|Phelps;Michael Phelps|persona|¿Qué jamaicano es el hombre más rápido del mundo?
+G|Deportes|¿Qué jugador de baloncesto llevaba el 23 en los Chicago Bulls?|Michael Jordan;Jordan|persona|¿Qué hermano de Marc también jugaba en la NBA y pasó por los Lakers?
+G|Deportes|¿Qué español ganó dos anillos de la NBA con los Lakers?|Pau Gasol;Gasol|persona|¿Qué jugador de baloncesto llevaba el 23 en los Chicago Bulls?
+G|Deportes|¿En qué deporte corre Marc Márquez?|motos;motociclismo;moto;MotoGP|palabra|¿En qué deporte corre Carlos Sainz hijo?
+G|Deportes|¿A qué piloto de motos de Zamora le daba miedo el 13 y decía «12 + 1»?|Ángel Nieto;Nieto|persona|¿Qué piloto asturiano ganó dos Mundiales de Fórmula 1?
+G|Deportes|¿En qué circuito de Cádiz corren las motos?|Jerez;circuito de jerez|sitio|¿En qué ciudad está el circuito de Montmeló?
+G|Deportes|¿De qué deporte es el Masters de Augusta, donde te ponen una chaqueta verde?|golf|palabra|¿De qué deporte es Wimbledon?
+G|Deportes|¿De qué deporte es Wimbledon?|tenis|palabra|¿De qué deporte es el Masters de Augusta?
+G|Deportes|¿De qué deporte era Severiano Ballesteros?|golf|palabra|¿De qué deporte era Manolo Santana?
+G|Deportes|¿De qué color es el maillot del líder del Tour de Francia?|amarillo|palabra|¿De qué color es el maillot del líder de la Vuelta a España?
+G|Deportes|¿De qué color es ahora el maillot del líder de la Vuelta a España?|rojo|palabra|¿De qué color es el maillot del líder del Tour?
+G|Deportes|¿De qué color es el maillot del líder del Giro de Italia?|rosa|palabra|¿De qué color es el maillot del líder del Tour?
+G|Deportes|¿Cuántos agujeros tiene un campo de golf completo?|18|num|¿Cuántos jugadores juegan a la vez un partido de pádel?
+G|Deportes|¿Cuántos jugadores hay en total en una pista de pádel?|4|num|¿Cuántos agujeros tiene un campo de golf?
+G|Deportes|¿Cuántos bolos hay que tirar en la bolera para hacer un pleno?|10|num|¿Cuántas bolas de colores tiene el billar americano, sin la blanca?
+G|Deportes|¿Qué pieza del ajedrez se mueve en forma de L?|caballo|palabra|¿Qué pieza del ajedrez se mueve solo en diagonal?
+G|Deportes|¿Cuántas casillas tiene un tablero de ajedrez?|64|num|¿Cuántas piezas tiene cada jugador en el ajedrez?
+G|Cocina|¿De qué está hecho el hummus?|garbanzos;garbanzo|cosa|¿De qué está hecho el guacamole?
+G|Cocina|¿De qué fruta se hace el guacamole?|aguacate|cosa|¿De qué fruta se hace la sidra?
+G|Cocina|¿De qué fruta se hace la sidra?|manzana|cosa|¿De qué fruta se hace el vino?
+G|Cocina|¿De qué se hace el vino?|uva|cosa|¿De qué se hace la cerveza?
+G|Cocina|¿De qué cereal se hace casi siempre la cerveza?|cebada;malta;malta de cebada|cosa|¿De qué cereal se hacen las palomitas?
+G|Cocina|¿De qué se hacen las palomitas?|maíz|cosa|¿De qué se hace el sushi, además del pescado?
+G|Cocina|¿Qué lleva siempre la tortilla española, además de huevo y aceite?|patata;papa;patatas;papas|cosa|¿Qué lleva el salmorejo de blanco y rosa por encima?
+G|Cocina|¿De qué ciudad es el salmorejo?|Córdoba|sitio|¿De qué comunidad es la paella?
+G|Cocina|¿De qué comunidad es la paella?|Valencia;Comunidad Valenciana|sitio|¿De qué comunidad es la fabada?
+G|Cocina|¿De qué comunidad es la fabada?|Asturias|sitio|¿De qué comunidad es el pulpo a feira?
+G|Cocina|¿De qué comunidad es el pulpo a feira?|Galicia|sitio|¿De qué comunidad es la ensaimada?
+G|Cocina|¿De dónde es la ensaimada?|Mallorca;Baleares;Islas Baleares|sitio|¿De dónde es la crema catalana?
+G|Cocina|¿De qué islas es el mojo picón?|Canarias|sitio|¿De qué islas es la sobrasada?
+G|Cocina|¿De qué provincia es el jamón de Jabugo?|Huelva|sitio|¿De qué provincia es el jamón de Trevélez?
+G|Cocina|¿De qué provincia es el jamón de Trevélez?|Granada|sitio|¿De qué provincia es el jamón de Jabugo?
+G|Cocina|¿De qué provincia es el vino de Jerez?|Cádiz|sitio|¿De qué comunidad es el vino de Rioja?
+G|Cocina|¿De qué pueblo de Sevilla son los mantecados más famosos?|Estepa|sitio|¿De qué pueblo de Sevilla son Los del Río?
+G|Geografía|¿En qué pueblo de Málaga están los dólmenes y el Torcal?|Antequera|sitio|¿En qué pueblo de Málaga está la cueva más famosa?
+G|Cocina|¿Qué dulce se come el día de Reyes?|roscón;roscon de reyes;rosco;rosca|cosa|¿Qué dulce se come en Semana Santa, hecho con pan?
+G|Cocina|¿Qué dulce se hace en Semana Santa con pan, leche y huevo?|torrijas|cosa|¿Qué dulce duro de almendra se come en Navidad?
+G|Cocina|¿De qué fruto seco es el turrón?|almendra|cosa|¿De qué fruto seco son las marrons glacés?
+G|Cocina|¿De qué fruto seco es la Nutella?|avellana|cosa|¿De qué fruto seco es el turrón?
+G|Cocina|¿Cuántas uvas se comen en Nochevieja?|12|num|¿Cuántos huevos hay en media docena?
+G|Cocina|¿Qué lleva un café bombón, además de café?|leche condensada|cosa|¿Qué lleva un carajillo, además de café?
+G|Cocina|¿Qué le falta a un café solo para ser un cortado?|leche;un poco de leche;gota de leche|cosa|¿Qué lleva un carajillo además de café?
+G|Cocina|¿Con qué se hace el rebujito? Manzanilla o fino con…|Sprite;7up;seven up;seven;gaseosa;Casera;refresco de lima;lima limon;limonada|cosa|¿Con qué se hace el calimocho? Vino con…
+G|Cocina|¿Con qué se hace el calimocho? Vino con…|cola;Coca-Cola;coca cola;cocacola;Pepsi|cosa|¿Con qué se hace el tinto de verano? Vino con…
+G|Cocina|¿Qué llevan las croquetas por dentro, sea cual sea el sabor?|bechamel;besamel|cosa|¿Qué lleva la mayonesa, además de aceite?
+G|Cocina|¿Qué lleva la mayonesa, además de aceite?|huevo;huevos|cosa|¿Qué lleva el alioli, además de aceite?
+G|Cocina|¿Qué lleva el alioli, además de aceite?|ajo|cosa|¿Qué lleva la mayonesa, además de aceite?
+G|Cocina|¿De qué animal son los callos?|ternera;vaca;cerdo|animal|¿De qué animal es el chorizo?
+G|Cocina|¿De qué animal es el rabo de toro que te ponen en muchos bares?|toro;vaca;buey;ternera|animal|¿De qué animal es el chorizo?
+G|Cocina|¿De qué pescado son las anchoas?|boquerón;boquerones;bocarte|animal|¿De qué pescado es la mojama?
+G|Cocina|¿De qué pescado es la mojama?|atún|animal|¿De qué pescado son las anchoas?
+G|Cocina|¿Qué pescado se pesca en las almadrabas de Cádiz?|atún;atun rojo|animal|¿Qué pescado se pone en espetos en Málaga?
+G|Cocina|¿Qué pescado se pone en los espetos de Málaga?|sardina|animal|¿Qué pescado se pesca en las almadrabas de Cádiz?
+G|Cocina|¿De qué pescado sale el caviar?|esturión|animal|¿De qué pescado son las huevas del sushi, las naranjas?
+G|Cocina|¿Qué especia pone el arroz amarillo y vale un dineral?|azafrán|cosa|¿Qué especia se le pone al arroz con leche por encima?
+G|Cocina|¿Qué especia se echa por encima del arroz con leche?|canela|cosa|¿Qué especia pone el arroz amarillo?
+G|Cocina|¿Qué especia roja lleva el chorizo?|pimentón|cosa|¿Qué especia negra está en todas las mesas al lado de la sal?
+G|Cocina|¿De qué país es la pizza?|Italia|sitio|¿De qué país es el sushi?
+G|Cocina|¿De qué país es el sushi?|Japón|sitio|¿De qué país son los tacos?
+G|Cocina|¿De qué país son los tacos?|México|sitio|¿De qué país es la musaca?
+G|Cocina|¿De qué país es la musaca?|Grecia|sitio|¿De qué país es la pizza?
+G|Cocina|¿De qué país es el cuscús?|Marruecos;Argelia;Túnez|sitio|¿De qué país es el curry?
+G|Cocina|¿De qué país es el queso gouda?|Holanda;Países Bajos|sitio|¿De qué país es el queso feta?
+G|Cocina|¿De qué país es el queso feta?|Grecia|sitio|¿De qué país es el queso gouda?
+G|Cocina|¿De qué país es el queso gruyer?|Suiza|sitio|¿De qué país es el queso parmesano?
+G|Cocina|¿Con leche de qué animal se hace el queso manchego?|oveja|animal|¿Con leche de qué animal se hace la mozzarella buena?
+G|Cocina|¿Con leche de qué animal se hace la mozzarella de las buenas?|búfala;bufalo|animal|¿Con leche de qué animal se hace el queso manchego?
+G|Cocina|¿De qué se hace el tofu?|soja|cosa|¿De qué se hace el hummus?
+G|Cocina|¿De qué planta sale el tequila?|agave;ágave azul;pita;maguey|cosa|¿De qué planta sale el ron?
+G|Cocina|¿De qué planta sale el ron?|caña de azúcar;caña|cosa|¿De qué planta sale el tequila?
+G|Cocina|¿De qué país es el vodka más famoso?|Rusia;Polonia|sitio|¿De qué país es el whisky más famoso?
+G|Cocina|¿Cómo se llama cocinar algo en agua muy caliente?|hervir;cocer;cocido;escalfar|palabra|¿Cómo se llama cocinar algo en mucho aceite muy caliente?
+G|Cocina|¿Qué se le echa al cocido que son redondos y amarillos?|garbanzos|cosa|¿Qué se le echa a la fabada que son blancas y grandes?
+G|Cocina|¿Qué fruta amarga se usa para la mermelada inglesa y crece en las calles de Sevilla?|naranja;naranja amarga|cosa|¿Qué fruta crece en la Costa Tropical de Granada y es verde y con pepitas negras?
+G|Cocina|¿Qué fruta verde con pepitas negras se cultiva en Almuñécar?|chirimoya|cosa|¿Qué fruta amarga crece en las calles de Sevilla?
+G|Cocina|¿Qué fruta da Huelva a montones y es roja?|fresa;fresón|cosa|¿Qué fruta se cultiva en Canarias y es amarilla?
+G|Cocina|¿Qué fruta es famosa en Canarias?|plátano;platano de canarias|cosa|¿Qué fruta es famosa en Huelva?
+G|Refranes|«A quien madruga, Dios le…»|ayuda|palabra|«Más vale tarde que…»
+G|Refranes|«Más vale pájaro en mano que ciento…»|volando|palabra|«Ojos que no ven, corazón que no…»
+G|Refranes|«Ojos que no ven, corazón que no…»|siente|palabra|«Más vale pájaro en mano que ciento…»
+G|Refranes|«En boca cerrada no entran…»|moscas|animal|«Perro ladrador, poco…»
+G|Refranes|«Perro ladrador, poco…»|mordedor|palabra|«A caballo regalado no le mires el…»
+G|Refranes|«A caballo regalado no le mires el…»|diente;dentado;dientes|cosa|«En casa del herrero, cuchillo de…»
+G|Refranes|«En casa del herrero, cuchillo de…»|palo;madera|cosa|«De tal palo, tal…»
+G|Refranes|«De tal palo, tal…»|astilla|cosa|«En casa del herrero, cuchillo de…»
+G|Refranes|«Cuando el río suena, agua…»|lleva|palabra|«Agua que no has de beber, déjala…»
+G|Refranes|«Agua que no has de beber, déjala…»|correr|palabra|«Cuando el río suena, agua…»
+G|Refranes|«Camarón que se duerme, se lo lleva la…»|corriente|palabra|«A palabras necias, oídos…»
+G|Refranes|«A palabras necias, oídos…»|sordos|palabra|«A lo hecho…»
+G|Refranes|«A lo hecho…»|pecho|palabra|«Al mal tiempo, buena…»
+G|Refranes|«Al mal tiempo, buena…»|cara|palabra|«A lo hecho…»
+G|Refranes|«Dime con quién andas y te diré quién…»|eres|palabra|«Quien mal anda, mal…»
+G|Refranes|«Quien mal anda, mal…»|acaba|palabra|«Dime con quién andas y te diré quién…»
+G|Refranes|«No por mucho madrugar amanece más…»|temprano|palabra|«A quien madruga, Dios le…»
+G|Refranes|«Quien fue a Sevilla perdió su…»|silla|cosa|«Año de nieves, año de…»
+G|Refranes|«Año de nieves, año de…»|bienes|palabra|«En abril, aguas…»
+G|Refranes|«En abril, aguas…»|mil|palabra|«Año de nieves, año de…»
+G|Refranes|«Hasta el 40 de mayo no te quites el…»|sayo|cosa|«Zapatero, a tus…»
+G|Refranes|«Cría cuervos y te sacarán los…»|ojos|cosa|«Aunque la mona se vista de seda, mona se…»
+G|Refranes|«Aunque la mona se vista de seda, mona se…»|queda|palabra|«Cría cuervos y te sacarán los…»
+G|Refranes|«Gato escaldado del agua fría…»|huye;corre|palabra|«Cuando el gato no está, los ratones…»
+G|Refranes|«Cuando el gato no está, los ratones…»|bailan;hacen fiesta|palabra|«Gato escaldado del agua fría…»
+G|Refranes|«Más sabe el diablo por viejo que por…»|diablo|palabra|«Más vale maña que…»
+G|Refranes|«Más vale maña que…»|fuerza|palabra|«Más sabe el diablo por viejo que por…»
+G|Refranes|«Quien a buen árbol se arrima, buena sombra le…»|cobija|palabra|«A falta de pan, buenas son…»
+G|Refranes|«A falta de pan, buenas son…»|tortas|cosa|«Quien a buen árbol se arrima, buena sombra le…»
+G|Refranes|«Contigo, pan y…»|cebolla|cosa|«Las penas con pan son…»
+G|Refranes|«Las penas con pan son…»|menos|palabra|«Contigo, pan y…»
+G|Refranes|«No hay mal que por bien no…»|venga|palabra|«No hay mal que cien años…»
+G|Refranes|«No hay mal que cien años…»|dure|palabra|«No hay mal que por bien no…»
+G|Refranes|«Del dicho al hecho hay un…»|trecho;gran trecho;buen trecho|palabra|«Zapatero, a tus…»
+G|Refranes|«Zapatero, a tus…»|zapatos|cosa|«Del dicho al hecho hay un…»
+G|Refranes|«El que parte y reparte se lleva la mejor…»|parte|palabra|«La avaricia rompe el…»
+G|Refranes|«La avaricia rompe el…»|saco|cosa|«El que parte y reparte se lleva la mejor…»
+G|Refranes|«Dos no se pelean si uno no…»|quiere|palabra|«Cuatro ojos ven más que…»
+G|Refranes|«Cuatro ojos ven más que…»|dos|num|«A la tercera va la…»
+G|Refranes|«A la tercera va la…»|vencida|palabra|«Dos no se pelean si uno no…»
+G|Refranes|«Cada oveja con su…»|pareja|palabra|«Cada loco con su…»
+G|Refranes|«Cada loco con su…»|tema|palabra|«Cada oveja con su…»
+G|Refranes|«El hábito no hace al…»|monje|palabra|«El muerto al hoyo y el vivo al…»
+G|Refranes|«El muerto al hoyo y el vivo al…»|bollo|cosa|«El hábito no hace al…»
+G|Refranes|«Mal de muchos, consuelo de…»|tontos|palabra|«Piensa mal y…»
+G|Refranes|«Piensa mal y…»|acertarás|palabra|«Mal de muchos, consuelo de…»
+G|Refranes|«A rey muerto, rey…»|puesto|palabra|«Entre col y col…»
+G|Refranes|«Entre col y col…»|lechuga|cosa|«A rey muerto, rey…»
+G|Refranes|«Por la boca muere el…»|pez|animal|«Una golondrina no hace…»
+G|Refranes|«Una golondrina no hace…»|verano|palabra|«Por la boca muere el…»
+G|Refranes|«Donde hay patrón no manda…»|marinero|palabra|«En tierra de ciegos, el tuerto es el…»
+G|Refranes|«En tierra de ciegos, el tuerto es el…»|rey|palabra|«Donde hay patrón no manda…»
+G|Refranes|«Tanto va el cántaro a la fuente que al final se…»|rompe;quiebra|palabra|«Quien siembra vientos recoge…»
+G|Refranes|«Quien siembra vientos recoge…»|tempestades|palabra|«Tanto va el cántaro a la fuente que al final se…»
+G|Refranes|«El que no llora no…»|mama|palabra|«El que calla…»
+G|Refranes|«El que calla…»|otorga|palabra|«El que no llora no…»
+G|Refranes|«La curiosidad mató al…»|gato|animal|«Muerto el perro se acabó la…»
+G|Refranes|«Muerto el perro se acabó la…»|rabia|palabra|«La curiosidad mató al…»
+G|Refranes|«Dar gato por…»|liebre|animal|«Buscarle tres pies al…»
+G|Refranes|«Estar entre la espada y la…»|pared|cosa|«Tirar la casa por la…»
+G|Refranes|«Tirar la casa por la…»|ventana|cosa|«Estar entre la espada y la…»
+G|Refranes|«Se te ve el…», cuando se te nota la intención.|plumero;pluma|cosa|«Meter la…», cuando te equivocas.
+G|Geografía|¿De qué ciudad es la Semana Santa de la Macarena y el Gran Poder?|Sevilla|sitio|¿De qué ciudad es la Feria de Agosto?
+G|Geografía|¿En qué ciudad son las Fallas?|Valencia|sitio|¿En qué ciudad son los Sanfermines?
+G|Geografía|¿En qué ciudad son los Sanfermines?|Pamplona|sitio|¿En qué ciudad son las Fallas?
+G|Geografía|¿En qué ciudad andaluza son famosas las chirigotas?|Cádiz|sitio|¿En qué ciudad son famosos los patios con macetas?
+G|Geografía|¿En qué ciudad hay un concurso de patios con macetas?|Córdoba|sitio|¿En qué ciudad son famosas las chirigotas?
+G|Geografía|¿En qué pueblo se tiran tomates en agosto?|Buñol|sitio|¿En qué pueblo está la Virgen del Rocío?
+G|Geografía|¿En qué provincia está la aldea del Rocío?|Huelva|sitio|¿En qué provincia está la Virgen de la Cabeza?
+G|Geografía|¿En qué ciudad está el Acueducto más famoso de España?|Segovia|sitio|¿En qué ciudad está la Torre del Oro?
+G|Geografía|¿En qué ciudad está la Puerta de Alcalá?|Madrid|sitio|¿En qué ciudad está el parque Güell?
+G|Geografía|¿En qué ciudad está el parque Güell?|Barcelona|sitio|¿En qué ciudad está la Puerta de Alcalá?
+G|Geografía|¿En qué ciudad está el museo Guggenheim de España?|Bilbao|sitio|¿En qué ciudad está la playa de la Concha?
+G|Geografía|¿En qué ciudad está la playa de la Concha?|San Sebastián;Donosti;Donostia|sitio|¿En qué ciudad está el museo Guggenheim?
+G|Geografía|¿En qué ciudad está la basílica del Pilar?|Zaragoza|sitio|¿En qué ciudad está la catedral donde acaba el Camino?
+G|Geografía|¿En qué ciudad acaba el Camino de Santiago?|Santiago;Santiago de Compostela|sitio|¿En qué ciudad está la basílica del Pilar?
+G|Geografía|¿En qué ciudad están las murallas medievales más famosas de España?|Ávila|sitio|¿En qué ciudad está el acueducto romano más famoso?
+G|Geografía|¿En qué ciudad española hay un teatro romano que todavía se usa en un festival?|Mérida|sitio|¿En qué ciudad están las murallas medievales más famosas?
+G|Geografía|¿En qué ciudad están las Casas Colgadas?|Cuenca|sitio|¿En qué ciudad de Málaga está el puente sobre un tajo?
+G|Geografía|¿En qué pueblo de Málaga hay un puente altísimo sobre un tajo?|Ronda|sitio|¿En qué ciudad están las Casas Colgadas?
+G|Geografía|¿En qué pueblo de Cádiz se juntan el Atlántico y el Mediterráneo y hace un viento de locos?|Tarifa|sitio|¿En qué pueblo de Cádiz se cogen los barcos para Ceuta?
+G|Geografía|¿Desde qué ciudad de Cádiz salen los barcos para Ceuta?|Algeciras|sitio|¿En qué pueblo de Cádiz hace siempre mucho viento?
+G|Geografía|¿Qué dos ciudades españolas están en África? Di una.|Ceuta;Melilla|sitio|¿Qué ciudad inglesa está pegada a Cádiz?
+G|Geografía|¿Qué territorio inglés está pegado a La Línea?|Gibraltar|sitio|¿Qué ciudad española está al otro lado del Estrecho?
+G|Geografía|¿Qué animales viven sueltos en el Peñón de Gibraltar?|monos;macacos|animal|¿Qué felino está protegido en Doñana?
+G|Geografía|¿Qué ciudad tiene canales con góndolas?|Venecia|sitio|¿Qué ciudad tiene canales, bicicletas y un barrio rojo?
+G|Geografía|¿En qué ciudad está la Fontana de Trevi?|Roma|sitio|¿En qué ciudad hay góndolas?
+G|Geografía|¿En qué ciudad está el Big Ben?|Londres|sitio|¿En qué ciudad está la Puerta de Brandeburgo?
+G|Geografía|¿En qué ciudad está la Puerta de Brandeburgo?|Berlín|sitio|¿En qué ciudad está el Big Ben?
+G|Geografía|¿En qué ciudad está la Plaza Roja?|Moscú|sitio|¿En qué ciudad está la plaza de San Marcos?
+G|Geografía|¿En qué ciudad está la Sirenita sentada en una roca?|Copenhague|sitio|¿En qué ciudad está el niño de bronce haciendo pis?
+G|Geografía|¿En qué ciudad está la estatua del niño haciendo pis?|Bruselas|sitio|¿En qué ciudad está la Sirenita?
+G|Geografía|¿En qué ciudad está el Cristo Redentor?|Río de Janeiro;Río|sitio|¿En qué ciudad está la Estatua de la Libertad?
+G|Geografía|¿En qué ciudad está la Ópera que parece unas velas blancas?|Sídney;Sydney|sitio|¿En qué ciudad está el edificio más alto del mundo?
+G|Geografía|¿En qué ciudad está el Burj Khalifa, el edificio altísimo?|Dubái|sitio|¿En qué ciudad está el Empire State?
+G|Geografía|¿En qué ciudad está el puente Golden Gate?|San Francisco|sitio|¿En qué ciudad está el puente de Brooklyn?
+G|Geografía|¿En qué ciudad están los casinos en medio del desierto de Nevada?|Las Vegas;Vegas|sitio|¿En qué ciudad está el cartel de Hollywood?
+G|Geografía|¿En qué ciudad está el Muro de las Lamentaciones?|Jerusalén|sitio|¿En qué ciudad está la Kaaba?
+G|Geografía|¿En qué ciudad está la mezquita de Santa Sofía y el Gran Bazar?|Estambul|sitio|¿En qué ciudad está la plaza de Yamaa el Fna?
+G|Geografía|¿En qué ciudad de Marruecos está la plaza con encantadores de serpientes?|Marrakech;Marraquech;Marrakesh|sitio|¿En qué ciudad está el Gran Bazar?
+G|Geografía|¿En qué país está la Gran Muralla?|China|sitio|¿En qué país está el monte Fuji?
+G|Geografía|¿En qué país está el monte Fuji?|Japón|sitio|¿En qué país está la Gran Muralla?
+G|Geografía|¿En qué país está Petra, la ciudad tallada en la roca?|Jordania|sitio|¿En qué país está Machu Picchu?
+G|Geografía|¿En qué país están los fiordos más famosos?|Noruega|sitio|¿En qué país están los géiseres y el volcán que paró los aviones en 2010?
+G|Geografía|¿De qué país es la isla de Madeira?|Portugal|sitio|¿De qué país es la isla de Creta?
+G|Geografía|¿De qué país es la isla de Creta?|Grecia|sitio|¿De qué país es la isla de Madeira?
+G|Geografía|¿De qué país es la isla de Cerdeña?|Italia|sitio|¿De qué país es la isla de Córcega?
+G|Geografía|¿De qué país es la isla de Córcega?|Francia|sitio|¿De qué país es la isla de Cerdeña?
+G|Geografía|¿En qué país de Europa se conduce por la izquierda? Di uno.|Inglaterra;Reino Unido;Irlanda;Malta;Chipre;Gran Bretaña|sitio|¿En qué país de Europa se paga en coronas? Di uno.
+G|Geografía|¿Qué país tiene una bandera cuadrada, roja con una cruz blanca?|Suiza|sitio|¿Qué país tiene una bandera blanca con un círculo rojo?
+G|Geografía|¿Qué país tiene la bandera azul, blanca y roja en vertical?|Francia|sitio|¿Qué país tiene la bandera verde, blanca y roja en vertical?
+G|Geografía|¿Cuántas estrellas tiene la bandera de Estados Unidos?|50|num|¿Cuántas estrellas tiene la bandera de Europa?
+G|Geografía|¿Cuántas estrellas tiene la bandera de la Unión Europea?|12|num|¿Cuántas estrellas tiene la bandera de Estados Unidos?
+G|Geografía|¿De qué colores es la bandera de Andalucía?|verde y blanca;blanca y verde;verde y blanco;blanco y verde;verde blanca verde;verde blanco verde;verdiblanca|palabra|¿De qué colores es la bandera de Aragón?
+G|Geografía|¿Cuántas horas menos son en Canarias?|1;una;una hora;1 hora|palabra|¿Cuántas horas menos son en Nueva York?
+G|Geografía|¿Cuántas horas menos son en Nueva York que en Madrid, casi todo el año?|6|num|¿Cuántas horas menos son en Canarias?
+G|Geografía|¿En qué isla canaria entró en erupción un volcán en 2021?|La Palma;Palma;isla de la palma|sitio|¿En qué isla canaria está el Teide?
+G|Historia|¿En qué mes fue el golpe de Estado de Tejero?|febrero|palabra|¿En qué mes murió Franco?
+G|Historia|¿Qué frase gritó Tejero al entrar en el Congreso? «Quieto todo el…»|mundo|palabra|¿Qué frase gritó Tejero después? «Se sienten,…»
+G|Historia|¿Quién fue rey de España justo después de Franco?|Juan Carlos;Juan Carlos I;Juan Carlos primero|persona|¿Quién fue el primer presidente de la democracia?
+G|Historia|¿De qué país es la reina Sofía?|Grecia|sitio|¿De qué país era Grace Kelly, la princesa de Mónaco?
+G|Historia|¿Qué presidente del Gobierno sevillano mandó de 1982 a 1996?|González;Felipe González|persona|¿Qué presidente del Gobierno llevaba bigote y veraneaba en Oropesa?
+G|Historia|¿Qué presidente del Gobierno llevaba bigote y era del PP?|Aznar;José María Aznar|persona|¿Qué presidente del Gobierno era gallego y con barba?
+G|Historia|¿Qué presidente del Gobierno era gallego, con barba y dejaba frases rarísimas?|Rajoy;Mariano Rajoy|persona|¿Qué presidente del Gobierno era de León y tenía las cejas de pico?
+G|Historia|¿Qué presidente del Gobierno puso la ley antitabaco y era de León?|Zapatero;José Luis Rodríguez Zapatero;Rodriguez Zapatero|persona|¿Qué presidente del Gobierno era gallego y con barba?
+G|Historia|¿Qué moneda teníamos en España antes del euro?|peseta|cosa|¿Qué moneda tenían en Francia antes del euro?
+G|Historia|¿Cuántas pesetas eran un duro?|5|num|¿Cuántas pesetas eran veinte duros?
+G|Historia|¿Cuántas pesetas eran veinte duros?|100|num|¿Cuántas pesetas eran un duro?
+G|Historia|¿Cuántas pesetas daban por un euro, redondeando?|166|num|¿Cuántas pesetas eran cinco duros?
+G|Historia|¿De qué país era la moneda que se llamaba marco?|Alemania|sitio|¿De qué país era la moneda que se llamaba lira?
+G|Historia|¿De qué país era la moneda que se llamaba lira?|Italia|sitio|¿De qué país era la moneda que se llamaba marco?
+G|Historia|¿Cómo se llamaba la mascota de la Expo de Sevilla?|Curro|persona|¿Cómo se llamaba la mascota de Barcelona 92?
+G|Historia|¿Qué tren rápido se estrenó en 1992 entre Madrid y Sevilla?|AVE;el ave|cosa|¿Qué feria mundial hubo en Sevilla en 1992?
+G|Historia|¿Cómo se llamaba el coche pequeño y redondo de SEAT de los años sesenta?|600;seiscientos;seat 600;seilla|cosa|¿Cómo se llamaba el coche de Citroën al que llamaban «dos caballos»?
+G|Historia|¿Cómo se llamaba la hija de Franco?|Carmen;Carmencita;Carmen Franco|persona|¿Cómo se llamaba el hermano aviador de Franco?
+G|Historia|¿De qué ciudad gallega era Franco?|Ferrol;El Ferrol|sitio|¿De qué ciudad andaluza era Felipe González?
+G|Historia|¿A qué presidente de Franco volaron con un coche bomba en 1973?|Carrero Blanco;Carrero;Luis Carrero Blanco|persona|¿Qué líder comunista volvió a España con una peluca?
+G|Historia|¿Qué líder comunista volvió a España con una peluca?|Carrillo;Santiago Carrillo|persona|¿A qué presidente de Franco mató ETA en 1973?
+G|Historia|¿Cómo se llamaba la cartilla con la que daban la comida en la posguerra?|racionamiento;cartilla de racionamiento|palabra|¿Cómo se llamaba el servicio que hacían los jóvenes un año en el cuartel?
+G|Historia|¿Cómo se llamaba lo de irse un año al cuartel obligado?|la mili;mili;servicio militar|palabra|¿Cómo se llamaba la cartilla con la que te daban la comida en la posguerra?
+G|Historia|¿A qué primera ministra inglesa llamaban la Dama de Hierro?|Thatcher;Margaret Thatcher|persona|¿Qué primer ministro inglés fumaba puros?
+G|Historia|¿Qué princesa inglesa murió en un túnel de París?|Diana;Lady Di;Diana de Gales;Lady Diana|persona|¿Qué actriz se hizo princesa de Mónaco?
+G|Historia|¿Qué actriz de Hollywood se hizo princesa de Mónaco?|Grace Kelly;Gracia;Grace;Gracia de Monaco|persona|¿Qué princesa inglesa murió en París?
+G|Historia|¿Cuántos hijos tuvo la reina Isabel II de Inglaterra?|4|num|¿Cuántos hijos tienen Felipe y Letizia?
+G|Historia|¿Cómo se llama el hijo mayor de la reina Isabel II de Inglaterra?|Carlos;Carlos III;Charles;Carlos tercero|persona|¿Cómo se llama el hijo mayor de Carlos de Inglaterra?
+G|Historia|¿A qué líder cubano le gustaban los puros y dar discursos de horas?|Fidel Castro;Castro;Fidel|persona|¿Qué médico argentino estaba en la Revolución cubana con una boina?
+G|Historia|¿Qué argentino con boina estuvo en la Revolución cubana?|Che Guevara;el Che;Che;Ernesto Guevara;Guevara|persona|¿Qué líder cubano daba discursos de horas?
+G|Historia|¿Quién fue la mujer más famosa de la política argentina, la de «No llores por mí»?|Evita;Eva Perón;Evita Peron;Eva Duarte|persona|¿Qué reina de Egipto se suicidó con una serpiente?
+G|Historia|¿Quién fue el primer presidente negro de Estados Unidos?|Obama;Barack Obama|persona|¿Quién era el presidente de Estados Unidos cuando las Torres Gemelas?
+G|Historia|¿Quién dijo «Tengo un sueño»?|Martin Luther King;Luther King|persona|¿Quién dijo «Un pequeño paso para el hombre»?
+G|Historia|¿Quién fue el primer hombre en viajar al espacio, un ruso?|Gagarin;Yuri Gagarin|persona|¿Quién fue el primer hombre en pisar la Luna?
+G|Historia|¿Cómo se llamaba la perra que mandaron los rusos al espacio?|Laika|animal|¿Cómo se llamaba la oveja que clonaron?
+G|Historia|¿Cómo se llamaba la oveja que clonaron?|Dolly|animal|¿Cómo se llamaba la perra que fue al espacio?
+G|Cine y tele|¿Qué bandolero hacía Sancho Gracia en la tele?|Curro Jiménez|persona|¿Qué bandolero cordobés de verdad se llamaba José María?
+G|Historia|¿Qué mote tenía José María, el bandolero de Jauja?|Tempranillo;Jose Maria el Tempranillo|persona|¿Qué bandolero hacía Sancho Gracia en la tele?
+G|Historia|¿Cómo se llamaba el marido de la reina Isabel II de Inglaterra?|Felipe;Felipe de Edimburgo;duque de edimburgo;Philip|persona|¿Cómo se llamaba la hermana de la reina Isabel II?
+G|Ciencia y salud|¿Qué vitamina tiene mucho la naranja y dicen que va bien para el resfriado?|C;vitamina c|palabra|¿Qué vitamina nos da tomar el sol?
+G|Ciencia y salud|¿Cuál es la temperatura normal del cuerpo, redondeando?|36;36,5;37;36.5|num|¿A cuántos grados se congela el agua?
+G|Ciencia y salud|¿A qué órgano le afecta la hepatitis?|hígado|cosa|¿A qué órgano le afecta la neumonía?
+G|Ciencia y salud|¿A qué órgano le afecta la neumonía?|pulmón;pulmones|cosa|¿A qué órgano le afecta la hepatitis?
+G|Ciencia y salud|¿Qué médico mira los ojos?|oculista;oftalmólogo|palabra|¿Qué médico mira la piel?
+G|Ciencia y salud|¿Qué médico mira la piel?|dermatólogo|palabra|¿Qué médico mira el corazón?
+G|Ciencia y salud|¿Qué médico mira el corazón?|cardiólogo|palabra|¿Qué médico mira a los niños?
+G|Ciencia y salud|¿Qué médico mira a los niños?|pediatra|palabra|¿Qué médico mira los ojos?
+G|Ciencia y salud|¿Qué médico mira la garganta, la nariz y los oídos?|otorrino;otorrinolaringólogo|palabra|¿Qué médico mira los huesos?
+G|Ciencia y salud|¿Qué les falta o no les funciona a los diabéticos?|insulina|palabra|¿Qué hormona sale cuando te dan un susto?
+G|Ciencia y salud|¿Qué no pueden comer los celíacos?|gluten|palabra|¿Qué no pueden tomar los intolerantes a la leche?
+G|Ciencia y salud|¿Qué azúcar les sienta mal a los intolerantes a la leche?|lactosa|palabra|¿Qué no pueden comer los celíacos?
+G|Ciencia y salud|¿De qué árbol sale la aspirina, de la corteza?|sauce|cosa|¿De qué árbol sale el corcho?
+G|Ciencia y salud|¿De qué árbol sale el corcho?|alcornoque|cosa|¿De qué árbol salen las bellotas?
+G|Ciencia y salud|¿Qué enfermedad hace olvidar a los mayores y lleva nombre de médico alemán?|Alzheimer|palabra|¿Qué enfermedad hace temblar las manos y lleva nombre de médico inglés?
+G|Ciencia y salud|¿Qué enfermedad hace temblar las manos y lleva nombre de médico inglés?|Parkinson|palabra|¿Qué enfermedad hace olvidar a los mayores?
+G|Ciencia y salud|¿Qué grupo de sangre puede recibir de todos?|AB+;AB positivo;AB|palabra|¿Qué grupo de sangre puede donar a todos?
+G|Ciencia y salud|¿Cómo se llama el miedo a los sitios cerrados?|claustrofobia|palabra|¿Cómo se llama el miedo a las alturas?
+G|Ciencia y salud|¿Cómo se llama el miedo a las arañas?|aracnofobia|palabra|¿Cómo se llama el miedo a los sitios cerrados?
+G|Ciencia y salud|¿Cómo se llama el que no come carne ni pescado ni huevos ni leche?|vegano;vegana|palabra|¿Cómo se llama el que no come carne pero sí huevos?
+G|Ciencia y salud|¿Cuántos meses dura el embarazo de una mujer?|9|num|¿Cuántos meses tienen 31 días?
+G|Ciencia y salud|¿Cuántos meses tienen 31 días?|7|num|¿Cuántos meses tienen 28 días como mínimo?
+G|Ciencia y salud|¿Cada cuántos años, más o menos, pasa el cometa Halley?|76;75|num|¿Cuántos años tiene un siglo?
+G|Ciencia y salud|¿Cómo se llama la estrella que marca el norte?|Polar;estrella polar|cosa|¿Cómo se llama el conjunto de estrellas con forma de carro?
+G|Ciencia y salud|¿Qué Osa del cielo tiene forma de carro grande?|Mayor;osa mayor|palabra|¿Qué Osa del cielo tiene la estrella Polar?
+G|Ciencia y salud|¿Qué luna hay cuando se ve entera?|llena;luna llena|palabra|¿Qué luna hay cuando no se ve nada?
+G|Ciencia y salud|¿Cómo se llama cuando la Luna tapa al Sol?|eclipse;eclipse solar;eclipse de sol|palabra|¿Cómo se llama una estrella con cola que pasa cada muchos años?
+G|Ciencia y salud|¿De qué metal son las latas de refresco?|aluminio|cosa|¿De qué metal son los cables de la luz por dentro?
+G|Ciencia y salud|¿De qué metal son los cables de la luz por dentro?|cobre|cosa|¿De qué metal son las latas de refresco?
+G|Ciencia y salud|¿De qué metal son las medallas del segundo?|plata|cosa|¿De qué metal son las medallas del tercero?
+G|Ciencia y salud|¿Cuántos quilates tiene el oro puro?|24|num|¿Cuántos quilates tiene el oro normal de las joyas en España?
+G|Ciencia y salud|¿Qué piedra preciosa es verde?|esmeralda|cosa|¿Qué piedra preciosa es roja?
+G|Ciencia y salud|¿Qué piedra preciosa es roja?|rubí|cosa|¿Qué piedra preciosa es azul?
+G|Ciencia y salud|¿Qué piedra preciosa es azul?|zafiro|cosa|¿Qué piedra preciosa es verde?
+G|Ciencia y salud|¿Qué animal hace las perlas?|ostra;ostras|animal|¿Qué animal hace la seda?
+G|Ciencia y salud|¿Qué animal hace la seda?|gusano;gusano de seda;oruga|animal|¿Qué animal hace las perlas?
+G|Animales|¿Cuántas vidas dicen que tiene un gato en España?|7|num|¿Cuántos años de perro dicen que es un año de persona?
+G|Animales|¿Cómo se llama el hijo de un burro y una yegua?|mulo;mula|animal|¿Cómo se llama el padre de un mulo?
+G|Animales|¿Cómo se llama el macho de la cabra?|cabrón;macho cabrío;chivo;cabro|animal|¿Cómo se llama el macho de la oveja?
+G|Animales|¿Cómo se llama el macho de la oveja?|carnero;morueco|animal|¿Cómo se llama el macho de la cabra?
+G|Animales|¿Cómo se llama el macho de la abeja, que no trabaja?|zángano|animal|¿Cómo se llama la abeja que manda?
+G|Animales|¿Qué animal duerme de pie y relincha?|caballo|animal|¿Qué animal duerme boca abajo?
+G|Animales|¿Qué animal es el rey de la selva?|león|animal|¿Qué animal es el mejor amigo del hombre?
+G|Animales|¿Qué animal es el mejor amigo del hombre?|perro|animal|¿Qué animal es el rey de la selva?
+G|Animales|¿Qué felino en peligro vive en Doñana y Sierra Morena?|lince;lince iberico|animal|¿Qué ave rosa vive en la laguna de Fuente de Piedra?
+G|Animales|¿Qué ave rosa vive en la laguna de Fuente de Piedra?|flamenco|animal|¿Qué ave trae a los niños de París?
+G|Animales|¿Qué ave trae a los niños de París?|cigüeña|animal|¿Qué ave repite lo que dices?
+G|Animales|¿Qué ave repite lo que dices?|loro;papagayo;cotorra;periquito|animal|¿Qué ave canta de noche y gira la cabeza del todo?
+G|Animales|¿Qué ave de noche gira la cabeza casi del todo?|búho;lechuza;mochuelo|animal|¿Qué ave mete la cabeza en la tierra, según dicen?
+G|Animales|¿Qué ave dicen que mete la cabeza en la tierra?|avestruz|animal|¿Qué ave gira la cabeza casi del todo?
+G|Animales|¿Qué ave pone los huevos en el nido de otra?|cuco|animal|¿Qué ave abre la cola en abanico?
+G|Animales|¿Qué ave abre la cola en abanico de colores?|pavo real|animal|¿Qué ave pone los huevos en el nido de otra?
+G|Animales|¿Qué bicho de las ratas transmitía la peste?|pulga|animal|¿Qué bicho transmite la malaria?
+G|Animales|¿Qué pez del Amazonas muerde en grupo?|piraña|animal|¿Qué pez se infla como un globo?
+G|Animales|¿Qué insecto hembra se come al macho, y parece que reza?|mantis;mantis religiosa;santateresa|animal|¿Qué insecto hace bolas de caca?
+G|Animales|¿Qué insecto hace bolas de caca?|escarabajo;escarabajo pelotero;pelotero|animal|¿Qué insecto parece que reza?
+G|Animales|¿De qué raza es el perro que salva gente en la nieve con un barril?|San Bernardo|animal|¿De qué raza era el perro policía de la tele, Rex?
+G|Animales|¿De qué raza era Rex, el perro policía de la tele?|pastor alemán|animal|¿De qué raza era Lassie?
+G|Marcas|¿De qué país es IKEA?|Suecia|sitio|¿De qué país es LEGO?
+G|Marcas|¿De qué país es LEGO?|Dinamarca|sitio|¿De qué país es IKEA?
+G|Marcas|¿De qué país es Zara?|España|sitio|¿De qué país es H&M?
+G|Marcas|¿Quién fundó Zara?|Amancio Ortega;Ortega;Amancio|persona|¿Quién fundó Microsoft?
+G|Marcas|¿Quién fundó Microsoft?|Bill Gates;Gates|persona|¿Quién fundó Facebook?
+G|Marcas|¿Quién fundó Facebook?|Zuckerberg;Mark Zuckerberg;Zuckerber|persona|¿Quién fundó Zara?
+G|Marcas|¿De qué país es la marca Ferrari?|Italia|sitio|¿De qué país es la marca BMW?
+G|Marcas|¿De qué país es la marca BMW?|Alemania|sitio|¿De qué país es la marca Renault?
+G|Marcas|¿De qué país es la marca Renault?|Francia|sitio|¿De qué país es la marca Volvo?
+G|Marcas|¿De qué país es la marca Volvo, de siempre?|Suecia|sitio|¿De qué país es la marca Toyota?
+G|Marcas|¿De qué país es la marca Toyota?|Japón|sitio|¿De qué país es la marca Samsung?
+G|Marcas|¿De qué país es la marca Samsung?|Corea del Sur;Corea|sitio|¿De qué país es la marca Toyota?
+G|Marcas|¿Qué animal sale en el logotipo de Ferrari?|caballo;caballo rampante|animal|¿Qué animal sale en el logotipo de Lamborghini?
+G|Marcas|¿Qué animal sale en el logotipo de Lamborghini?|toro|animal|¿Qué animal sale en el logotipo de Peugeot?
+G|Marcas|¿Qué animal sale en el logotipo de Peugeot?|león|animal|¿Qué animal sale en el logotipo de Ferrari?
+G|Marcas|¿Qué animal sale en el logotipo de Lacoste?|cocodrilo|animal|¿Qué animal sale en el logotipo de Playboy?
+G|Marcas|¿Cuántos aros tiene el logotipo de Audi?|4|num|¿Cuántas rayas lleva una zapatilla Adidas?
+G|Marcas|¿Cuántas rayas lleva una zapatilla Adidas?|3|num|¿Cuántos aros tiene el logotipo de Audi?
+G|Marcas|¿Qué marca de brandy tiene el toro negro de las carreteras?|Osborne|palabra|¿Qué marca de vino tiene una botella con chaquetilla roja y sombrero?
+G|Marcas|¿Qué marca de vino tiene una botella con chaqueta roja, sombrero y guitarra?|Tío Pepe;González Byass|palabra|¿Qué marca tiene el toro negro de las carreteras?
+G|Marcas|¿Qué dulce con palo es un invento español?|Chupa Chups;chupachups;chupachús;piruleta;caramelo con palo|cosa|¿Qué cosa de limpiar con palo es un invento español?
+G|Marcas|¿Qué cosa para limpiar el suelo es un invento español?|fregona|cosa|¿Qué dulce con palo es un invento español?
+G|Marcas|¿Qué pintor diseñó el logotipo de Chupa Chups?|Dalí;Salvador Dalí|persona|¿Qué pintor hizo la paloma de la paz?
+G|Marcas|¿Quién inventó el teléfono, según hemos oído siempre?|Bell;Graham Bell;Alexander Graham Bell;Meucci|persona|¿Quién inventó la bombilla, según hemos oído siempre?
+G|Marcas|¿Quién inventó la bombilla, según hemos oído siempre?|Edison;Thomas Edison;Thomas Alva Edison|persona|¿Quién inventó el teléfono, según hemos oído siempre?
+G|Marcas|¿Qué español de Cartagena hizo un submarino?|Isaac Peral;Peral|persona|¿Qué español inventó el autogiro?
+G|Marcas|¿Quiénes hicieron volar el primer avión? Di el apellido de los hermanos.|Wright;hermanos wright|persona|¿Qué hermanos inventaron el cine? Di el apellido.
+G|Marcas|¿Qué hermanos inventaron el cine? Di el apellido.|Lumière;hermanos lumiere|persona|¿Qué hermanos hicieron volar el primer avión? Di el apellido.
+G|Marcas|¿De qué color es la lata de la crema Nivea?|azul|palabra|¿De qué color es la lata de Coca-Cola normal?
+G|Arte y libros|¿Quién escribió «El código Da Vinci»?|Dan Brown;Brown|persona|¿Quién escribió «Los pilares de la Tierra»?
+G|Arte y libros|¿Quién escribió «Los pilares de la Tierra»?|Ken Follett;Follett;Follet|persona|¿Quién escribió «El código Da Vinci»?
+G|Arte y libros|¿Quién escribió «La sombra del viento»?|Ruiz Zafón;Carlos Ruiz Zafón;Zafón|persona|¿Quién escribió «El capitán Alatriste»?
+G|Arte y libros|¿Quién escribió «El capitán Alatriste»?|Pérez-Reverte;Arturo Pérez-Reverte;Reverte;Perez Reverte|persona|¿Quién escribió «La sombra del viento»?
+G|Arte y libros|¿Quién escribe las novelas de miedo de «It» y «El resplandor»?|Stephen King;King|persona|¿Quién escribió las novelas de Poirot?
+G|Arte y libros|¿Quién escribió las novelas del detective Poirot?|Agatha Christie;Christie;Agata Cristi|persona|¿Quién escribió las novelas de Sherlock Holmes?
+G|Arte y libros|¿Quién es el ayudante de Sherlock Holmes?|Watson;doctor Watson;el doctor watson|persona|¿Quién es el ayudante de Batman?
+G|Arte y libros|¿Quién es el ayudante de Batman?|Robin|persona|¿Quién es el ayudante de Sherlock Holmes?
+G|Arte y libros|¿Cómo se llama el amigo gordo de Astérix?|Obélix|persona|¿Cómo se llama el perro de Tintín?
+G|Arte y libros|¿Cómo se llama el perro de Tintín?|Milú|animal|¿Cómo se llama el perro de Obélix?
+G|Arte y libros|¿Quién es el compañero de Filemón?|Mortadelo|persona|¿Quién es el hermano de Zipi?
+G|Arte y libros|¿Quién es el hermano de Zipi?|Zape|persona|¿Quién es el compañero de Filemón?
+G|Arte y libros|¿Quién dibujaba a Mortadelo y Filemón?|Ibáñez;Francisco Ibáñez|persona|¿Quién dibujaba a Mafalda?
+G|Arte y libros|¿Quién dibujaba a Mafalda?|Quino|persona|¿Quién dibujaba a Mortadelo y Filemón?
+G|Arte y libros|¿Qué comida odia Mafalda?|sopa|cosa|¿Qué comida le da fuerza a Popeye?
+G|Arte y libros|¿Qué comida le da fuerza a Popeye?|espinacas;espinaca|cosa|¿Qué comida odia Mafalda?
+G|Arte y libros|¿Cómo se llama la novia de Popeye?|Olivia;Rosario;Oliva;Olivia Olivo|persona|¿Cómo se llama la novia de Mickey?
+G|Arte y libros|¿De qué planeta es Superman?|Krypton;Kripton|sitio|¿De qué ciudad es Batman?
+G|Arte y libros|¿Qué mineral verde deja sin fuerza a Superman?|kriptonita;criptonita|cosa|¿De qué planeta es Superman?
+G|Arte y libros|¿Qué le crece a Pinocho cuando miente?|nariz|cosa|¿Qué se pone Caperucita en la cabeza?
+G|Arte y libros|¿Cuántos ladrones iban con Alí Babá?|40|num|¿Cuántas noches contó cuentos Sherezade, además de mil?
+G|Arte y libros|¿En qué se convertía la carroza de Cenicienta a las doce?|calabaza|cosa|¿Con qué se pincha la Bella Durmiente?
+G|Arte y libros|¿Con qué se pincha la Bella Durmiente?|huso;rueca;aguja;aguja de la rueca|cosa|¿En qué se convertía la carroza de Cenicienta?
+G|Tradiciones|¿Cuántos signos tiene el zodiaco?|12|num|¿Cuántos días tiene una semana?
+G|Tradiciones|¿Qué signo del zodiaco es el del que nace el 15 de agosto?|Leo|palabra|¿Qué signo del zodiaco es el del que nace el 1 de enero?
+G|Tradiciones|¿Qué signo del zodiaco es el del que nace el 1 de enero?|Capricornio|palabra|¿Qué signo del zodiaco es el del que nace el 15 de agosto?
+G|Tradiciones|¿Qué signo del zodiaco es una balanza?|Libra|palabra|¿Qué signo del zodiaco son dos peces?
+G|Tradiciones|¿Qué signo del zodiaco son dos peces?|Piscis|palabra|¿Qué signo del zodiaco es una balanza?
+G|Tradiciones|¿Qué día es el de los Santos Inocentes? Di el día y el mes.|28 de diciembre;28/12;28-12|palabra|¿Qué día es el de los Enamorados? Di el día y el mes.
+G|Tradiciones|¿Qué día es el de los Enamorados? Di el día y el mes.|14 de febrero;14/2;14-2|palabra|¿Qué día es el de los Santos Inocentes? Di el día y el mes.
+G|Tradiciones|¿En qué mes es el Día de la Madre en España?|mayo|palabra|¿En qué mes es el Día del Padre en España?
+G|Tradiciones|¿En qué mes es el Día del Padre en España?|marzo|palabra|¿En qué mes es el Día de la Madre en España?
+G|Tradiciones|¿Qué santo es el Día del Padre?|San José;Jose|persona|¿Qué santo es el patrón de Madrid?
+G|Tradiciones|¿Qué santo es el patrón de Madrid?|San Isidro;Isidro|persona|¿Qué santo es el patrón de España?
+G|Tradiciones|¿Qué santo es el patrón de España?|Santiago;apostol santiago|persona|¿Qué santo es el patrón de Madrid?
+G|Tradiciones|¿Qué se entierra el Miércoles de Ceniza?|sardina|animal|¿Qué ave trae a los niños de París?
+G|Tradiciones|¿Cómo se llaman las figuras que se queman en Valencia?|fallas;ninots;ninot|palabra|¿Cómo se llama el que va debajo del paso en Semana Santa?
+G|Tradiciones|¿Cómo se llama el que lleva el paso por debajo en Semana Santa?|costalero|palabra|¿Cómo se llama el que va con capirote en Semana Santa?
+G|Tradiciones|¿Cómo se llama el que va con capirote en Semana Santa?|nazareno;penitente|palabra|¿Cómo se llama el que lleva el paso por debajo?
+G|Tradiciones|¿Cómo se llama lo que le cantan al paso desde un balcón?|saeta|palabra|¿Cómo se llama lo que se canta en Navidad?
+G|Tradiciones|¿Cómo se llama el grupo que canta en el carnaval de Cádiz haciendo gracia?|chirigota;comparsa;coro;cuarteto|palabra|¿Cómo se llama lo que se canta en Navidad?
+G|Tradiciones|¿Cuántos palos tiene la baraja española?|4|num|¿Cuántas cartas tiene una baraja española sin ochos ni nueves?
+G|Tradiciones|¿Cuántas cartas tiene una baraja española sin ochos ni nueves?|40|num|¿Cuántas cartas tiene una baraja de póquer, sin comodines?
+G|Tradiciones|¿Cuántas cartas tiene una baraja de póquer, sin comodines?|52|num|¿Cuántas cartas tiene una baraja española sin ochos ni nueves?
+G|Tradiciones|¿Cuántas fichas tiene un dominó?|28|num|¿Cuántas casillas tiene el juego de la oca?
+G|Tradiciones|¿Cuántas casillas tiene el juego de la oca?|63|num|¿Cuántas fichas tiene un dominó?
+G|Tradiciones|¿Qué número hay que sacar en el parchís para sacar ficha?|5|num|¿Cuántas casillas cuentas en el parchís cuando te comes a uno?
+G|Tradiciones|¿Cuántas casillas cuentas en el parchís cuando te comes una ficha?|20|num|¿Qué número hay que sacar en el parchís para sacar ficha?
+G|Tradiciones|¿Hasta qué número llega el bingo?|90|num|¿Hasta qué número llega la ruleta del casino?
+G|Tradiciones|¿Hasta qué número llega la ruleta del casino?|36|num|¿Hasta qué número llega el bingo?
+G|Tradiciones|¿Cómo se llama el premio más grande de la Lotería de Navidad?|el Gordo;Gordo|palabra|¿Cómo se llama la lotería del 6 de enero?
+G|Tradiciones|¿En qué día de diciembre es la Lotería de Navidad?|22|num|¿En qué día de diciembre es la Nochebuena?
+G|Tradiciones|¿Qué dice la gente cuando estornudas?|Jesús;salud|palabra|¿Qué dice la gente al brindar?
+G|Tradiciones|¿Cuántos años de matrimonio son las bodas de plata?|25|num|¿Cuántos años de matrimonio son las bodas de oro?
+G|Tradiciones|¿Cuántos años de matrimonio son las bodas de oro?|50|num|¿Cuántos años de matrimonio son las bodas de plata?
+G|Tradiciones|¿Qué animal da mala suerte si es negro y se te cruza?|gato|animal|¿Qué objeto da siete años de mala suerte si lo rompes?
+G|Tradiciones|¿Qué objeto da siete años de mala suerte si lo rompes?|espejo|cosa|¿Qué se te cae y da mala suerte, y hay que tirar un poco por encima del hombro?
+G|Tradiciones|¿Qué día de la semana da mala suerte si cae en 13, aquí en España?|martes|palabra|¿Qué día de la semana da mala suerte en Estados Unidos si cae en 13?
+G|Tradiciones|¿Cuántas hojas tiene el trébol de la suerte?|4|num|¿Cuántos años de mala suerte da romper un espejo?
 B|Mates|¿Cuál es la derivada de x²?|2x|palabra|¿Cuál es la derivada de 3x?
 B|Mates|¿Cuál es la derivada de una constante, por ejemplo de 7?|0;cero|num|¿Cuál es la derivada de x?
 B|Mates|¿Cuál es la derivada del seno de x?|cos x;coseno;cosx;cos;coseno de x;cos(x)|palabra|¿Cuál es la derivada del coseno de x?

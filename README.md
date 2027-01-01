@@ -12,7 +12,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
 
 ## Reglas en corto
 - **Gana quien más puntos tenga.** Se empieza con 3, van con un decimal, nunca bajan de 0 y se juega a 25 (o a 15, 40 o 60). Quien acaba con menos es El Empanao.
-- **Cole:** preguntas de primaria (1 punto), ESO (2) y bachiller (3). Quien falla no suma y va a la sartén. Con «Cada vez más difícil» (ajuste, puesto de serie) se empieza con las de primaria y se acaba con las de bachiller.
+- **Cole:** preguntas de primaria (1 punto), ESO (2), cultura general (2,5) y bachiller (3). Quien falla no suma y va a la sartén. Con «Cada vez más difícil» (ajuste, puesto de serie) se empieza con las de primaria y se acaba con las de bachiller. El «Modo adulto» (ajuste) saca sobre todo cultura general, luego ESO, luego primaria y muy poco bachiller, sin Mates, Física, Química ni Inglés de la ESO o bachiller.
 - **Montón:** no hay respuesta buena. Cada uno se lleva tantos puntos como gente haya puesto lo mismo. Quien va solo no suma y va a la sartén.
 - Todos los que van a la sartén caen juntos, se defienden en voz alta y los que se han librado votan la más mierda tocando su filete: pierde un punto (si empatan, los dos). Si caen todos, votan todos, pero no a sí mismos.
 - Se puede jugar sin sartén (en Ajustes): quien falla se empana y pierde un punto, y al final los que pierden se doran juntos.
@@ -44,7 +44,7 @@ Para volver atrás está la flecha de arriba o el botón de atrás del móvil. E
   - `pruebas/`: partidas simuladas con varios móviles. `equilibrio.mjs` juega cientos de golpe para ver cuánto duran y si las apuestas están equilibradas. `ruleta.mjs`, `cae.mjs` y `gira.mjs` prueban la ruleta.
 
 ## Cómo añadir preguntas
-- Cole: `nivel|asignatura|pregunta|respuesta;otra forma de decirla|tipo|pregunta para el chopped`. Nivel: P (primaria), E (ESO) o B (bachiller).
+- Cole: `nivel|asignatura|pregunta|respuesta;otra forma de decirla|tipo|pregunta para el chopped`. Nivel: P (primaria), E (ESO), G (cultura general) o B (bachiller).
 - Montón: `grupo|tipo|pregunta|pregunta para el chopped`. Con tipo `gente` se contesta tocando a alguien de la partida.
 
 ## Cómo se conecta
