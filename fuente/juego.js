@@ -49,7 +49,7 @@ let tE=0;function efectos(){clearTimeout(tE);if(vj){tE=setTimeout(efectos,viajan
   if(pv().ch)luego(P.av?3:.4,()=>{Son.toca("chopped");vibra([60,60,60,60,200])})}
  if(["directo","apuesta","ruleta"].includes(f))luego(.1,()=>Son.toca("casino"));
  if(f==="apuesta")luego(.9,()=>{Son.toca("escribe",(NIV[P.q.n]+P.q.as).length*.045+.2);tizas()});
- if(f==="ruleta"&&P.tir===1&&calma){cartel(`<img src="${ARTE.za_feliz}" alt=""><h2>¡Al casino!</h2><p>Jugáis todos. Arrastra tus fichas al tapete.</p>`,2300);vibra([120,60,120,60,300])}
+ if(f==="ruleta"&&P.tir===1&&calma){cartel(`<img src="${ARTE.za_feliz}" alt=""><h2>¡Al casino!</h2><p>Jugáis todos. Arrastra tus fichas al mantel.</p>`,2300);vibra([120,60,120,60,300])}
  if(f==="gira"){const se=P.t*3+P.tir,J=tiro(P.num,se),ve=TIRO.ve;luego(0,()=>{giraRueda(P.num,se);Son.toca("ruleta",J)});for(const t of J.golpes)luego(t,()=>vibra(18));luego(J.tq,()=>vibra(45));luego(ve,()=>{const y=P.rr.find(x=>x.de===yo);Son.toca(y?y.g>0?"premio":"rastrillo":"campana");if(y?.g>0){Fx.fiesta();vibra([80,40,80,40,200])}baja()});luego(ve+.8,baja);luego(ve+1.4,baja)}
  if(f==="recuento"){Son.toca("redoble",1.1);luego(1.4,()=>{Son.toca(P.vot.ok?"premio":"apaga")})}
  if(f==="pizarra"){Son.toca("goma");luego(.35,()=>{Son.toca("escribe",Math.min(3,P.q.t.length*.03+.2));tizas()})}
@@ -188,7 +188,7 @@ if(!APP){const arma=()=>{if(history.state!=="em"&&!yendo)history.pushState("em",
 const DIB={},cueceD=async k=>{if(DIB[k])return;const i=DIB[k]=new Image();i.src=await trae(k);await i.decode().catch(()=>{})},cuelga=async k=>{await cueceD(k);telon(k)},rato1=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,50);
 /* L1, en cuanto se abre: lo primero la conexión, que es lo único que para el móvil un momento (ahí no se nota, la portada se mueve sola), y luego lo de «Cómo se juega» y el sonido. L2, ya en la sala, esperando a la gente: lo de la partida. Todo a la vez en la portada llenaba la memoria de los móviles y se quedaban parados al cambiar de pantalla */
 {const L1=[traeLibrerias,...Array.from({length:4},()=>()=>Son.prepara()),()=>cuelga("dentro"),...["tr0","tm1","tr1","tm2","limon"].map(k=>()=>cueceD(k)),()=>cuelga("sarten"),...[["ejc",1],["ejm",2],["ejc",2],["ejl",0],["ejr",2],["ejc",5]].map(([i,n])=>()=>hornea(i,n)),...["fresa","pizarra","horno","aula"].map(k=>()=>trae(k).then(()=>telon(k)))],
- L2=["tr2","tr3","tr4","tm0","tm3","tm4","chopped","chuleta","papelplata","corona","za_ok","za_feliz","za_pena","ab_ceja","ab_risa","ab_furia","ru_cuenco","ru_plato","ru_luz","ru_bola"].map(k=>()=>cueceD(k));
+ L2=["tr2","tr3","tr4","tm0","tm3","tm4","chopped","chuleta","papelplata","corona","za_ok","za_feliz","za_pena","ab_ceja","ab_risa","ab_furia","ru_cuenco","ru_plato","ru_luz","ru_punta","ru_bola"].map(k=>()=>cueceD(k));
  let toque=0;addEventListener("pointerdown",()=>{toque=Date.now()},true);
  const va=async()=>{const L=L1.length?L1:v==="sala"?L2:null;if(L&&!L.length)return;if(!L||fant||Date.now()-toque<1100)return setTimeout(va,L?250:900);try{await L.shift()()}catch(e){console.error(e)}setTimeout(()=>rato1(va),40)};cargado.then(()=>setTimeout(()=>rato1(va),150))}
 /* Si dos pantallas seguidas van a tirones de verdad, se quitan los adornos que no paran */

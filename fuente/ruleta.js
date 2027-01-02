@@ -1,35 +1,40 @@
 /* ══ La ruleta que gira y el tapete donde se arrastran las fichas ══ */
 /* El viaje de la bola, calculado hacia atrás desde el número que ha salido: con los mismos datos sale el mismo viaje en todos los móviles.
- Ángulos en radianes, 0 arriba y a favor del reloj. El plato gira a favor y la bola al revés. Radios: 1 es el borde de la madera (ver hornear/ruleta.py) */
-const TIRO={fin:8.4,ve:7.9}; /* cuándo se para el plato y cuándo se canta el número */
+ Ángulos en radianes, 0 arriba y a favor del reloj. El plato gira a favor y la bola al revés. Radios: 1 es el borde de la madera (ver hornear/exprimidor.py) */
+const TIRO={fin:8.4,ve:7.9},RB=.915,RQ=.689; /* cuándo se para el plato y cuándo se canta el número. RB: por dónde corre el garbanzo; RQ: dónde se queda, en el agujero, pegado al número */
 function tiro(num,sem=1){let s=(sem*7919+num*104729)%233280;const az=()=>(s=(s*9301+49297)%233280)/233280,G=2*Math.PI/37,T=TIRO.fin,p=.9,w0=3.3,su=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
  const an=RUEDA.indexOf(num)*G,pl=t=>Math.PI-an-w0*T/(p+1)*Math.max(0,1-t/T)**(p+1); /* el número acaba delante */
  /* Botes: [dónde pega, contado en casillas desde la suya; radio; cuánto tarda en llegar el siguiente; altura] */
- const c0=6.5+(az()*4|0),B=[[c0,.532,.44+az()*.06,.15],[c0-4+(az()<.5?1:0),.512,.31,.085],[-.5,.494,.19,.04],[.42,.482,.12,.014],[0,.474,0,0]];
+ const c0=6.5+(az()*4|0),B=[[c0,.76,.44+az()*.06,.15],[c0-4+(az()<.5?1:0),.735,.31,.085],[-.5,.712,.19,.04],[.42,.698,.12,.014],[0,RQ,0,0]];
  const t1=5.5+az()*.35,td=t1-1.2,xk=.56;let t=t1;const ct=B.map(b=>{const y=t;t+=b[2];return y}),tq=ct.at(-1),wb=2.6,w1=11.5,f1=pl(t1)+an+B[0][0]*G;
- const suelo=r=>r>.775?.07:r>.655?.07*(r-.655)/.12:-.02;
+ const suelo=r=>r>.76?.02:r<.70?0:.02*(r-.70)/.06;
  function en(t){let f,r,h=0;
-  if(t<t1){const u=t1-t;f=f1+wb*u+(w1-wb)*u**2.25/(2.25*t1**1.25);const x=(t-td)/(t1-td);r=.818+(t<td?.004*Math.sin(t*19)*su(t/td):0);if(x>0){r-=(.818-B[0][1])*x**1.8;const k=(x-xk)/.3;if(k>0&&k<1){const q=Math.sin(Math.PI*k);r+=.045*q;h=.07*q}}}
+  if(t<t1){const u=t1-t;f=f1+wb*u+(w1-wb)*u**2.25/(2.25*t1**1.25);const x=(t-td)/(t1-td);r=RB+(t<td?.004*Math.sin(t*19)*su(t/td):0);if(x>0){r-=(RB-B[0][1])*x**1.8;const k=(x-xk)/.3;if(k>0&&k<1){const q=Math.sin(Math.PI*k);r+=.045*q;h=.07*q}}}
   else if(t<tq){let i=0;while(t>=ct[i+1])i++;const a=B[i],b=B[i+1],u=(t-ct[i])/a[2];f=pl(t)+an+(a[0]+(b[0]-a[0])*u)*G;h=a[3]*4*u*(1-u);r=a[1]+(b[1]-a[1])*u+h*.3}
-  else{const u=t-tq;r=.474;f=pl(t)+an+.16*G*Math.sin(u*26)*Math.exp(-u*7)}
+  else{const u=t-tq;r=RQ;f=pl(t)+an+.16*G*Math.sin(u*26)*Math.exp(-u*7)}
   return{f,r,h,z:suelo(r)+h}}
  return{pl,en,td,t1,tq,golpes:[td+xk*(t1-td),...ct.slice(0,4)]}}
-/* La cámara: entra tumbada, se acerca a ver los botes y se echa atrás al cantar el número. [segundo, inclinación, tamaño, subida] */
-const CAM=[[0,50,.94,0],[3.6,47,1,0],[5.1,43,1.04,-1],[6.5,30,1.52,-19],[7.9,27,1.6,-21],[8.9,43,1,0]];
-const camara=t=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),k=u*u*(3-2*u);return[1,2,3].map(j=>a[j]+(b[j]-a[j])*k)};
+/* La cámara: siempre con la misma inclinación, la de los dibujos (43 grados, sin perspectiva), se acerca a ver los botes y se echa atrás al cantar el número. [segundo, tamaño, subida] */
+const INC=43*Math.PI/180,CAM=[[0,.94,0],[3.6,1,0],[5.1,1.04,-1],[6.5,1.5,-22],[7.9,1.58,-24],[8.9,1,0]];
+const camara=t=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],u=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),k=u*u*(3-2*u);return[1,2].map(j=>a[j]+(b[j]-a[j])*k)};
 const AMP=1.5; /* se dibuja más grande y se encoge, para que al acercarse no se vea borroso */
-const ruletaH=(num,c="",x="")=>`<div class="rul ${c}" ${num!=null?`data-num="${num}"`:""}><div class="cam"><i class="canto"></i><i class="canto dos2"></i><img class="cue" src="${ARTE.ru_cuenco}" alt=""><img class="pla" src="${ARTE.ru_plato}" alt=""><img class="luz" src="${ARTE.ru_luz}" alt=""><i class="diana"></i><i class="somb"></i>${[3,2,1].map(i=>`<img class="bolita es" style="--e:${i}" src="${ARTE.ru_bola}" alt="">`).join("")}<img class="bolita" src="${ARTE.ru_bola}" alt=""></div>${x}</div>`;
+/* La punta son 24 dibujos, en 6 x 4, de sus 36 grados: cada gajo es igual que el de al lado */
+const PUN=24,puntaT=a=>{const k=Math.floor(((a/(Math.PI/5)%1+1)%1)*PUN)%PUN;return`translate(${(-k%6*100/6).toFixed(3)}%,${-(k/6|0)*25}%)`};
+const ruletaH=(num,c="",x="")=>`<div class="rul ${c}" ${num!=null?`data-num="${num}"`:""}><div class="cam"><i class="canto"></i><img class="cue" src="${ARTE.ru_cuenco}" alt=""><img class="pla" src="${ARTE.ru_plato}" alt=""><img class="luz" src="${ARTE.ru_luz}" alt=""><i class="diana"></i><i class="somb"></i><i class="pun"><img src="${ARTE.ru_punta}" alt=""></i>${[3,2,1].map(i=>`<img class="bolita es" style="--e:${i}" src="${ARTE.ru_bola}" alt="">`).join("")}<img class="bolita" src="${ARTE.ru_bola}" alt=""></div>${x}</div>`;
 /* Todo va por transformaciones ya calculadas, que las mueve la gráfica: aunque el móvil esté ocupado no da tirones */
-let girando=null;function giraRueda(num,sem,ya=0){girando=null;const R=document.querySelector(".rul[data-num]");if(!R)return null;const J=tiro(num,sem),c=R.querySelector(".cam"),W=c.offsetWidth/2,N=calma?0:ya,F=10,pasos=F*60,K={cam:[],pla:[],bol:[],som:[],mia:[]},mi=document.querySelector(".mias"),
+let girando=null;function giraRueda(num,sem,ya=0){girando=null;const R=document.querySelector(".rul[data-num]");if(!R)return null;const J=tiro(num,sem),c=R.querySelector(".cam"),W=c.offsetWidth/2,N=calma?0:ya,F=10,pasos=F*60,K={cam:[],pla:[],pun:[],bol:[],som:[],mia:[]},mi=document.querySelector(".mias"),
   /* Mientras gira hay sitio de sobra: la rueda baja a la mesa y al cantar el número sube para dejar ver quién gana */
   so=Math.max(0,Math.min(RM*24,innerHeight-(mi||R).getBoundingClientRect().bottom-RM*2.5)),ab=t=>{const u=Math.max(0,Math.min(1,(t-7.9)/1));return calma?0:1-u*u*(3-2*u)};
- for(let i=calma?pasos:0;i<=pasos;i++){const t=i/60,o=calma?0:i/pasos,[inc,ta,su]=camara(calma?F:t),b=J.en(t),co=Math.cos(inc*Math.PI/180),tn=Math.tan(inc*Math.PI/180),x=Math.sin(b.f)*b.r*W,y=-Math.cos(b.f)*b.r*W,ex=1+Math.max(0,b.h)*1.6;
-  if(calma||i%3===0)K.cam.push({offset:o,transform:`translateY(${(su*W*2/100+so*.55*ab(t)).toFixed(1)}px) rotateX(${inc.toFixed(2)}deg) scale(${(ta/AMP).toFixed(4)})`});
+ let rod=0,fa,pa;for(let i=calma?pasos:0;i<=pasos;i++){const t=i/60,o=calma?0:i/pasos,[ta,su]=camara(calma?F:t),b=J.en(t),co=Math.cos(INC),tn=Math.tan(INC),x=Math.sin(b.f)*b.r*W,y=-Math.cos(b.f)*b.r*W,ex=1+Math.max(0,b.h)*1.6;
+  if(t<J.tq)rod+=Math.min(.34,Math.abs(b.f-(fa??b.f))*b.r/.085);fa=b.f;
+  const pu=puntaT(J.pl(t));if(pu!==pa){pa=pu;K.pun.push({offset:o,transform:pu,easing:"steps(1,end)"})}
+  if(calma||i%3===0)K.cam.push({offset:o,transform:`translateY(${(su*W*2/100+so*.55*ab(t)).toFixed(1)}px) scale(${(ta/AMP).toFixed(4)},${(ta/AMP*co).toFixed(4)})`});
   if(!calma&&i%3===0)K.mia.push({offset:o,transform:`translateY(${(so*ab(t)).toFixed(1)}px)`});
   if(i%2===0)K.pla.push({offset:o,transform:`rotate(${J.pl(t).toFixed(4)}rad)`});
-  K.bol.push({offset:o,transform:`translate(${x.toFixed(1)}px,${(y-(b.z+.028)*W*tn).toFixed(1)}px) scale(${ex.toFixed(3)},${(ex/co).toFixed(3)})`});
+  K.bol.push({offset:o,transform:`translate(${x.toFixed(1)}px,${(y-(b.z+.04)*W*tn).toFixed(1)}px) scale(${ex.toFixed(3)},${(ex/co).toFixed(3)}) rotate(${rod.toFixed(2)}rad)`});
   if(calma||i%2===0)K.som.push({offset:o,opacity:(.62-Math.min(.4,b.h*3)).toFixed(2),transform:`translate(${(x+b.h*W*.35+W*.008).toFixed(1)}px,${(y+b.h*W*.3+W*.01).toFixed(1)}px) scale(${(1+b.h*2.4).toFixed(3)})`})}
- const L=[[c,K.cam],[R.querySelector(".pla"),K.pla],[R.querySelector(".somb"),K.som],...[...R.querySelectorAll(".bolita")].map(e=>[e,+e.style.getPropertyValue("--e")&&!calma?K.bol.filter((_,i)=>i%2===0):K.bol,(+e.style.getPropertyValue("--e")||0)*22])];
+ if(!calma)K.pun.push({...K.pun.at(-1),offset:1});
+ const L=[[c,K.cam],[R.querySelector(".pla"),K.pla],[R.querySelector(".pun img"),K.pun],[R.querySelector(".somb"),K.som],...[...R.querySelectorAll(".bolita")].map(e=>[e,+e.style.getPropertyValue("--e")&&!calma?K.bol.filter((_,i)=>i%2===0):K.bol,(+e.style.getPropertyValue("--e")||0)*22])];
  if(mi&&!calma)L.push([mi,K.mia]);
  if(calma){for(const[e,k]of L){const{offset,...z}=k[0];Object.assign(e.style,z)}return J}
  girando={num,sem,t0:performance.now()-N,W};

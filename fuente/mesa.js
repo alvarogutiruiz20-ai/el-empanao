@@ -162,7 +162,7 @@ const siSale=(l,k)=>r1(l.reduce((s,[a,n])=>s+(SITIO[a][0].includes(k)?gR(a,n):0)
 function hueco(l,a,p){const m=limite();let n=r1(techo(p)-sumaR(l));if(m)for(const k of SITIO[a][0])n=Math.min(n,(m-siSale(l,k))/(pagaR(a)-1));return Math.max(0,Math.floor(n*10+1e-6)/10)}
 function legalR(l,p){if(!Array.isArray(l)||!l.length||l.length>40)return false;const s=[];for(const x of l){if(!Array.isArray(x)||!hayS(x[0])||typeof x[1]!=="number"||x[1]<.1||r1(x[1])!==x[1]||x[1]>hueco(s,x[0],p)+1e-9)return false;s.push([x[0],x[1]])}return s}
 function ruleta(){H.ru={};H.rb={};H.ot={};escena("ruleta",{tir:P.tir+1,gan:null,fic:{}},paraApostar()+(P.tir?0:4))}
-/* No va más. Vale lo que cada uno tenga puesto en el tapete aunque no haya dado a listo; a quien no ha puesto nada, la zanahoria le pone 1 al rojo. Quien está a cero, mira */
+/* No va más. Vale lo que cada uno tenga puesto en el tapete aunque no haya dado a listo; a quien no ha puesto nada, Cuki le pone 1 al rojo. Quien está a cero, mira */
 function gira(){const num=dado(37),g=P.gan={},rr=[];for(const p of P.pl){let x=H.ru[p.id]||legalR(H.rb[p.id],p),c=0;if(!x){if(!p.on||p.pts<=0)continue;x=[["r",Math.min(1,p.pts)]];c=1}
   const n=sumaR(x),b=x.filter(y=>SITIO[y[0]][0].includes(num)),k=r1(b.reduce((s,y)=>s+y[1]+gR(...y),0)-n);rr.push({de:p.id,l:x,n,b,c,g:suma(g,p.id,k)})}
  rr.sort((a,b)=>b.g-a.g);P.banca=rr.filter(x=>x.g>0&&pj(x.de).pts>=P.x.tope).map(x=>x.de);tapa();escena("gira",{num,rr,fic:{}})}

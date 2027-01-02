@@ -1,4 +1,4 @@
-/* La zanahoria en cada pantalla y el viaje a la pizarra, a su velocidad; y tocar para saltárselo */
+/* Cuki en cada pantalla y el viaje a la pizarra, a su velocidad; y tocar para saltárselo */
 import {b,er,U} from './util.mjs';import fs from 'fs';const D='/tmp/cuki';fs.mkdirSync(D,{recursive:true});
 const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,hasTouch:true});await c.addInitScript(`localStorage.setItem("em_o",JSON.stringify({v:3,tope:40,rul:true,comb:false}))`);const p=await c.newPage();p.setDefaultTimeout(9000);await p.goto(U);await p.click('[data-a="nueva:cole"]');await p.fill('#nombre','Álvaro');await p.click('[data-a=crea]');await p.waitForSelector('.qr');
 const e=s=>p.evaluate(s=>prueba.llama(s),s),f=n=>p.screenshot({path:`${D}/${n}.png`}),w=t=>p.waitForTimeout(t);

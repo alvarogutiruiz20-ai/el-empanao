@@ -6,8 +6,8 @@ def texto(*p): return open(os.path.join(AQUI, *p), encoding='utf8').read()
 def dato(tipo, *p): return 'data:%s;base64,%s' % (tipo, base64.b64encode(open(os.path.join(AQUI, *p), 'rb').read()).decode())
 def foto(n): return dato('image/webp', 'arte', n + '.webp')
 css = texto('estilo.css')
-for k, n in {'LILITA': 'lilita-one-latin-400-normal', 'MANO': 'patrick-hand-latin-400-normal', 'NUNITO': 'nunito-latin-wght-normal'}.items(): css = css.replace('%%' + k + '%%', dato('font/woff2', 'tipografias', n + '.woff2'))
-enjs = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'ab_furia', 'ab_risa', 'ab_ceja', 'tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'tm0', 'tm1', 'tm2', 'tm3', 'tm4', 'chopped', 'papelplata', 'corona', 'fresa', 'limon', 'chuleta', 'empanao', 'cocina', 'portada', 'dentro', 'sarten', 'pizarra', 'horno', 'za_ok', 'za_feliz', 'za_pena', 'ru_cuenco', 'ru_plato', 'ru_luz', 'ru_bola', 'cuarto', 'pu_nev', 'pu_hor', 'aula']
+for k, n in {'LILITA': 'lilita-one-latin-400-normal', 'MANO': 'patrick-hand-latin-400-normal', 'NUNITO': 'nunito-latin-wght-normal', 'CIFRAS': 'lobster-cifras'}.items(): css = css.replace('%%' + k + '%%', dato('font/woff2', 'tipografias', n + '.woff2'))
+enjs = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'ab_furia', 'ab_risa', 'ab_ceja', 'tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'tm0', 'tm1', 'tm2', 'tm3', 'tm4', 'chopped', 'papelplata', 'corona', 'fresa', 'limon', 'chuleta', 'empanao', 'cocina', 'portada', 'dentro', 'sarten', 'pizarra', 'horno', 'za_ok', 'za_feliz', 'za_pena', 'ru_cuenco', 'ru_plato', 'ru_luz', 'ru_punta', 'ru_bola', 'pa_tela', 'pa_ro', 'pa_rov', 'pa_ne', 'pa_nev', 'pa_ze', 'pa_zev', 'pa_cero', 'pa_num', 'pa_let', 'ch_2', 'ch_5', 'ch_10', 'cuarto', 'pu_nev', 'pu_hor', 'aula']
 # Los dibujos y las voces van como texto suelto, que el navegador no lee hasta que hace falta. Los de la portada, antes del programa, y el resto detrás: así la portada sale sin esperar a que llegue todo
 PRIMERO = ['portada', 'empanao', 'cocina']
 CAR = os.path.join(AQUI, 'voces', 'cuki'); vocesl = [n[:-4] for n in sorted(os.listdir(CAR)) if n.endswith('.mp3')]

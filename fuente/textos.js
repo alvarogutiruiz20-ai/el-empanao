@@ -12,7 +12,7 @@ rev:["Por copiones. Hoy aquí solo cobra el raro.","Donde va Vicente, va la gent
 roto:["Se te ha caído la compra al suelo.","Eso te pasa por apostar en vez de estudiar.","Ni para hacer la compra vales."],
 acaba:["¡A comer! A ver qué hay debajo del papel de aluminio.","Se acabó. Ahora vamos a ver quién está más hecho."],
 final:["{n}, con ese rebozado no te reconoce ni tu madre.","Lo de {n} no es un filete, es un edredón.","A {n}, que alguien le ponga limón, a ver si espabila."],
-/* La zanahoria, crupier del casino del horno. Siempre amable: ni ironías ni pullas */
+/* Cuki, la galleta crupier del casino del horno. Siempre amable: ni ironías ni pullas */
 cr_lista:["¿Qué creéis que va a pasar hoy? Apúntamelo.","Dime tus pronósticos, que yo te guardo la lista."],
 cr_una:["¡Me gusta! Con otra más paga mucho mejor.","Apuntada. Dime otra o pégala ya."],
 cr_vale:["¡Qué buena pinta tiene! Pégala cuando quieras.","Muy bien visto. ¿Otra más o la pegamos?"],
@@ -24,7 +24,7 @@ cr_como:["Arrastra una ficha y suéltala donde más te guste.","Lleva tus fichas
 cr_poco:["Buena manera de empezar.","Poquito a poco también se gana.","¡Me gusta! Con calma y buena letra."],
 cr_ficha:["Excelente elección.","¡Qué buen gusto tienes!","Muy bien visto.","Me encanta esa jugada.","Ahí hay muy buena pinta."],
 cr_todo:["¡Qué valiente! Te deseo toda la suerte.","¡Con todo! Cruzo los dedos por ti.","¡Vamos allá! Yo voy contigo."],
-cr_hecho:["Excelente elección. ¡Mucha suerte!","Apuntado. Ojalá salga el tuyo.","¡Listo! Cruzo las hojitas por ti.","Muy buena jugada. Vamos a ver qué dice la suerte."],
+cr_hecho:["Excelente elección. ¡Mucha suerte!","Apuntado. Ojalá salga el tuyo.","¡Listo! Cruzo las miguitas por ti.","Muy buena jugada. Vamos a ver qué dice la suerte."],
 cr_mira:["Tranquilidad, que lo vas a hacer genial.","Respira. ¡Tú puedes con esto!","Yo confío en ti."],
 cr_cero:["Esta la vemos juntos. ¡Ya verás cómo remontas!","Quédate conmigo, que en la próxima vuelves."],
 cr_gana:["¡Enhorabuena! Te lo mereces.","¡Bravo! Qué alegría me has dado.","¡Toma ya! Qué bien has jugado."],
